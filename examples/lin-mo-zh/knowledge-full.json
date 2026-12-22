@@ -1,0 +1,3804 @@
+{
+  "owner": "P_LINMO",
+  "people": [
+    {
+      "id": "P_LINMO",
+      "name": "林默",
+      "display_name": "林默",
+      "aliases": [
+        {
+          "text": "林默"
+        }
+      ],
+      "relation_to_owner": [],
+      "closeness": "owner",
+      "merged_from": [],
+      "accounts": [
+        "linmo"
+      ],
+      "is_owner": true,
+      "summary": "Mirrorborn 发起人与技术负责人。偏好纯 Python 标准库零依赖工具、一两句话直奔重点的沟通风格，坚持可审查的证据图谱与工作域/私人域物理隔离。",
+      "warmth": 4,
+      "life_sources": {
+        "routines": [
+          {
+            "id": "rt1",
+            "title": "上午深度编码时段（09:00–11:30）",
+            "summary": "优先处理架构与核心代码，日常沟通偏好异步文字而非临时拉会。",
+            "evidence": [
+              {
+                "message_id": "z02",
+                "quote": "清爽多了，左图 46% 右详情 54% 刚好。"
+              }
+            ]
+          },
+          {
+            "id": "rt2",
+            "title": "每晚复盘增量图谱 Diff",
+            "summary": "下班前浏览 delta-view-work.html，确认当天自动沉淀的新节点与新事实。",
+            "evidence": [
+              {
+                "message_id": "z02",
+                "quote": "把增量高亮单按钮和二次点击取消选中保留好就行。"
+              }
+            ]
+          },
+          {
+            "id": "rt3",
+            "title": "周四生态伙伴同步",
+            "summary": "与 Today AI、Muse、Distinct、OpenClaw 维护者对齐 Persona Pack 兼容规范。",
+            "evidence": [
+              {
+                "message_id": "z19",
+                "quote": "Today AI 已经可以直接挂载 persona-pack/work/"
+              }
+            ]
+          },
+          {
+            "id": "rt4",
+            "title": "周五零依赖与隐私门禁检查",
+            "summary": "每次打 tag 前运行 release_check.py 与跨平台标准库单测。",
+            "evidence": [
+              {
+                "message_id": "z06",
+                "quote": "release_check.py 也要对任何本地路径、私人邮箱和密钥 fail-closed。"
+              }
+            ]
+          }
+        ],
+        "threads": [
+          {
+            "id": "th1",
+            "title": "Mirrorborn v1.0 开源发布",
+            "summary": "交付 3 个正交 Skill、中英文高密度力导向图谱与一键粘贴安装 Prompt。",
+            "evidence": [
+              {
+                "message_id": "z14",
+                "quote": "把截图嵌进 README，release_check 零告警就可以发。"
+              }
+            ]
+          },
+          {
+            "id": "th2",
+            "title": "60 秒图谱与 Persona Pack 展示视频",
+            "summary": "与白露、苏昕合作制作多圈层力导向图谱与夜间 Delta 视图演示。",
+            "evidence": [
+              {
+                "message_id": "z30",
+                "quote": "重点展示多圈层力导向图谱、点击展开证据卡和夜间 Delta 高亮视图。"
+              }
+            ]
+          },
+          {
+            "id": "th3",
+            "title": "多 Personal Agent 生态零耦合挂载",
+            "summary": "验证 Today AI、Muse、Distinct、Claude Code、Codex 直接挂载只读 Markdown 目录。",
+            "evidence": [
+              {
+                "message_id": "z21",
+                "quote": "Muse Agent 首次挂载 CORE.md 和 people/*.md 一次跑通。"
+              }
+            ]
+          },
+          {
+            "id": "th4",
+            "title": "v1.1 macOS 桌面 Agent 联动探索",
+            "summary": "v1 发布后探索 macOS 语音+屏幕桌面 Agent 与 4 层 action-policy.md 联动。",
+            "evidence": [
+              {
+                "message_id": "z34",
+                "quote": "规划 Mirrorborn v1.1 的 macOS 语音+桌面端 Agent 联动原型。"
+              }
+            ]
+          }
+        ],
+        "commitments": [
+          {
+            "id": "cm1",
+            "title": "商用授权统一对接",
+            "summary": "开源采用 PolyForm Noncommercial 1.0.0，企业商用授权统一通过邮箱对接。",
+            "evidence": [
+              {
+                "message_id": "z16",
+                "quote": "个人免费但商用需授权的话，直接用 PolyForm Noncommercial 1.0.0 最规范。"
+              }
+            ]
+          },
+          {
+            "id": "cm2",
+            "title": "v0.2 留出集评测基准开源",
+            "summary": "v1 发布后联合王语开源语音风格还原度与增量合并评测集。",
+            "evidence": [
+              {
+                "message_id": "z10",
+                "quote": "补齐了夜间 Delta 增量合并与旧事实归档的回归测试集。"
+              }
+            ]
+          },
+          {
+            "id": "cm3",
+            "title": "元旦返乡团圆饭",
+            "summary": "12 月 30 日晚间航班回家过元旦（私人域，工作域已隔离）。",
+            "evidence": [
+              {
+                "message_id": "z28",
+                "quote": "买好了，30 号晚上到家。"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "P_SUXIN",
+      "name": "苏昕",
+      "display_name": "苏昕",
+      "aliases": [
+        {
+          "text": "苏昕"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "同事",
+          "label": "设计负责人"
+        }
+      ],
+      "closeness": "close",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_suxin"
+      ],
+      "is_owner": false,
+      "summary": "负责 Mirrorborn 力导向图谱、双语自适应 UI、编辑感配色与增量 Diff 视觉体系。",
+      "warmth": 4
+    },
+    {
+      "id": "P_ZHOU",
+      "name": "周扬",
+      "display_name": "周扬",
+      "aliases": [
+        {
+          "text": "周扬"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "同事",
+          "label": "基础架构"
+        }
+      ],
+      "closeness": "close",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_zhou"
+      ],
+      "is_owner": false,
+      "summary": "负责纯 Python 标准库流水线、跨平台 UTF-8 兼容与 64 项单元测试。",
+      "warmth": 4
+    },
+    {
+      "id": "P_CHEN",
+      "name": "陈序",
+      "display_name": "陈序",
+      "aliases": [
+        {
+          "text": "陈序"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "同事",
+          "label": "安全工程师"
+        }
+      ],
+      "closeness": "close",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_chen"
+      ],
+      "is_owner": false,
+      "summary": "负责 Tier 3 硬拦截规则、威胁建模与 release_check.py 发布前隐私门禁。",
+      "warmth": 3
+    },
+    {
+      "id": "P_LU",
+      "name": "陆川",
+      "display_name": "陆川",
+      "aliases": [
+        {
+          "text": "陆川"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "同事",
+          "label": "编译引擎"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_lu"
+      ],
+      "is_owner": false,
+      "summary": "负责域裁剪投影与 Persona Pack 编译性能优化，支持 250+ 节点毫秒级编译。",
+      "warmth": 3
+    },
+    {
+      "id": "P_WANG",
+      "name": "王语",
+      "display_name": "王语",
+      "aliases": [
+        {
+          "text": "王语"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "同事",
+          "label": "评测工程"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_wang"
+      ],
+      "is_owner": false,
+      "summary": "负责 v0.2 留出集评测基准与分身语气风格还原度指标。",
+      "warmth": 3
+    },
+    {
+      "id": "P_XIE",
+      "name": "谢明",
+      "display_name": "谢明",
+      "aliases": [
+        {
+          "text": "谢明"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "同事",
+          "label": "图谱物理"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_xie"
+      ],
+      "is_owner": false,
+      "summary": "负责力导向径向聚类斥力、节点丰富度缩放与 AABB 防遮挡算法。",
+      "warmth": 4
+    },
+    {
+      "id": "P_WEN",
+      "name": "温晴",
+      "display_name": "温晴",
+      "aliases": [
+        {
+          "text": "温晴"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "同事",
+          "label": "规范文档"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_wen"
+      ],
+      "is_owner": false,
+      "summary": "负责 corpus-v1、persona-pack-v1 与 action-policy-v1 技术规范撰写。",
+      "warmth": 4
+    },
+    {
+      "id": "P_HAN",
+      "name": "韩磊",
+      "display_name": "韩磊",
+      "aliases": [
+        {
+          "text": "韩磊"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "同事",
+          "label": "质量工程"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_han"
+      ],
+      "is_owner": false,
+      "summary": "负责夜间 Delta 增量合并、冲突裁决与旧事实归档回归测试集。",
+      "warmth": 3
+    },
+    {
+      "id": "P_LINN",
+      "name": "林宁",
+      "display_name": "林宁",
+      "aliases": [
+        {
+          "text": "林宁"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "同事",
+          "label": "视觉设计"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_linn"
+      ],
+      "is_owner": false,
+      "summary": "负责双语排版字号体系、胶囊增量标签与高分 README 展示截图。",
+      "warmth": 4
+    },
+    {
+      "id": "P_MA",
+      "name": "马骁",
+      "display_name": "马骁",
+      "aliases": [
+        {
+          "text": "马骁"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "同事",
+          "label": "CLI 体验"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_ma"
+      ],
+      "is_owner": false,
+      "summary": "负责一步渲染脚本、免安装体验与 Windows/macOS 命令行易用性。",
+      "warmth": 3
+    },
+    {
+      "id": "P_ZHU",
+      "name": "朱迪",
+      "display_name": "朱迪",
+      "aliases": [
+        {
+          "text": "朱迪"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "同事",
+          "label": "前端交互"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_zhu"
+      ],
+      "is_owner": false,
+      "summary": "负责 graph_view.html 弹窗阅读卡、搜索过滤与中英文瞬时重绘。",
+      "warmth": 4
+    },
+    {
+      "id": "P_BAI",
+      "name": "白露",
+      "display_name": "白露",
+      "aliases": [
+        {
+          "text": "白露"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "同事",
+          "label": "开发者关系"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_bai"
+      ],
+      "is_owner": false,
+      "summary": "新加入协助制作 60 秒交互图谱与 Persona Pack 开源展示视频。",
+      "warmth": 4
+    },
+    {
+      "id": "P_SHEN",
+      "name": "沈舟",
+      "display_name": "沈舟",
+      "aliases": [
+        {
+          "text": "沈舟"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "管理",
+          "label": "联合创始人"
+        }
+      ],
+      "closeness": "close",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_shen"
+      ],
+      "is_owner": false,
+      "summary": "主导 3 正交 Skill 模块化架构与开放生态战略定位。",
+      "warmth": 4
+    },
+    {
+      "id": "P_LINY",
+      "name": "林悦",
+      "display_name": "林悦",
+      "aliases": [
+        {
+          "text": "林悦"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "管理",
+          "label": "产品经理"
+        }
+      ],
+      "closeness": "close",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_liny"
+      ],
+      "is_owner": false,
+      "summary": "负责 v1.0 开源节奏、设计伙伴试点与场景优先级。",
+      "warmth": 3
+    },
+    {
+      "id": "P_QIN",
+      "name": "秦岚",
+      "display_name": "秦岚",
+      "aliases": [
+        {
+          "text": "秦岚"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "管理",
+          "label": "运营负责人"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_qin"
+      ],
+      "is_owner": false,
+      "summary": "负责商用授权流程对接与开源社区日常运作。",
+      "warmth": 3
+    },
+    {
+      "id": "P_DENG",
+      "name": "邓凯",
+      "display_name": "邓凯",
+      "aliases": [
+        {
+          "text": "邓凯"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "管理",
+          "label": "增长与传播"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_deng"
+      ],
+      "is_owner": false,
+      "summary": "负责开源发布叙事、README 传播结构与开发者社区推广。",
+      "warmth": 3
+    },
+    {
+      "id": "P_KANG",
+      "name": "康宁",
+      "display_name": "康宁",
+      "aliases": [
+        {
+          "text": "康宁"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "管理",
+          "label": "生态合作"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_kang"
+      ],
+      "is_owner": false,
+      "summary": "统筹各大 Personal Agent 运行时的兼容试点与联合发布。",
+      "warmth": 3
+    },
+    {
+      "id": "P_TANG",
+      "name": "唐宁",
+      "display_name": "唐宁",
+      "aliases": [
+        {
+          "text": "唐宁"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "合作",
+          "label": "Today AI 生态"
+        }
+      ],
+      "closeness": "close",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_tang"
+      ],
+      "is_owner": false,
+      "summary": "推动 Today AI 直接挂载 Mirrorborn Persona Pack 只读 Markdown 目录。",
+      "warmth": 4
+    },
+    {
+      "id": "P_DU",
+      "name": "杜衡",
+      "display_name": "杜衡",
+      "aliases": [
+        {
+          "text": "杜衡"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "合作",
+          "label": "Muse 引擎"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_du"
+      ],
+      "is_owner": false,
+      "summary": "验证 Muse Agent 零改造加载 CORE.md 与 people/*.md 人物卡。",
+      "warmth": 4
+    },
+    {
+      "id": "P_JIANG",
+      "name": "姜岚",
+      "display_name": "姜岚",
+      "aliases": [
+        {
+          "text": "姜岚"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "合作",
+          "label": "Distinct 架构"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_jiang"
+      ],
+      "is_owner": false,
+      "summary": "将每晚 mirrorborn-update 接入 Distinct 原生定时调度器。",
+      "warmth": 3
+    },
+    {
+      "id": "P_PENG",
+      "name": "彭越",
+      "display_name": "彭越",
+      "aliases": [
+        {
+          "text": "彭越"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "合作",
+          "label": "OpenClaw 核心"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_peng"
+      ],
+      "is_owner": false,
+      "summary": "在 OpenClaw 网关读取 action-policy.md 实现 Tier 2 强提醒审批。",
+      "warmth": 4
+    },
+    {
+      "id": "P_XU",
+      "name": "许墨",
+      "display_name": "许墨",
+      "aliases": [
+        {
+          "text": "许墨"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "合作",
+          "label": "IM 设计伙伴"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_xu"
+      ],
+      "is_owner": false,
+      "summary": "在飞书与 Telegram 实测 mirrorborn-act Tier 0 起草与语气还原。",
+      "warmth": 3
+    },
+    {
+      "id": "P_ZHAO",
+      "name": "赵明",
+      "display_name": "赵明",
+      "aliases": [
+        {
+          "text": "赵明"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "合作",
+          "label": "企业试点"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_zhao"
+      ],
+      "is_owner": false,
+      "summary": "企业研发总监，正在洽谈 v1.0 发布后的团队商用授权。",
+      "warmth": 2
+    },
+    {
+      "id": "P_FANG",
+      "name": "方舟",
+      "display_name": "方舟",
+      "aliases": [
+        {
+          "text": "方舟"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "合作",
+          "label": "本地模型伙伴"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_fang"
+      ],
+      "is_owner": false,
+      "summary": "在本地 RTX 5090 实测 Ollama + Persona Pack 纯离线低延迟运行。",
+      "warmth": 3
+    },
+    {
+      "id": "P_QIAO",
+      "name": "乔安",
+      "display_name": "乔安",
+      "aliases": [
+        {
+          "text": "乔安"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "合作",
+          "label": "macOS 桌面伙伴"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_qiao"
+      ],
+      "is_owner": false,
+      "summary": "探索 v1.1 的 macOS 语音+桌面 Agent 与 4 层置信协议联动。",
+      "warmth": 4
+    },
+    {
+      "id": "P_SUN",
+      "name": "孙远",
+      "display_name": "孙远",
+      "aliases": [
+        {
+          "text": "孙远"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "合作",
+          "label": "日历桥接伙伴"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_sun"
+      ],
+      "is_owner": false,
+      "summary": "构建只读空闲时段查询工具，支撑 Tier 1 日程约会类自动回复。",
+      "warmth": 3
+    },
+    {
+      "id": "P_WEI",
+      "name": "魏然",
+      "display_name": "魏然",
+      "aliases": [
+        {
+          "text": "魏然"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "合作",
+          "label": "Notion 适配"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_wei"
+      ],
+      "is_owner": false,
+      "summary": "试点用 Phase 0 动态理解 Notion 工作区与周会纪要导出。",
+      "warmth": 3
+    },
+    {
+      "id": "P_GU",
+      "name": "顾言",
+      "display_name": "顾言",
+      "aliases": [
+        {
+          "text": "顾言"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "顾问",
+          "label": "隐私架构顾问"
+        }
+      ],
+      "closeness": "close",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_gu"
+      ],
+      "is_owner": false,
+      "summary": "强调按授权域物理分目录隔离，避免单靠提示词约束导致越界。",
+      "warmth": 3
+    },
+    {
+      "id": "P_HE",
+      "name": "何清",
+      "display_name": "何清",
+      "aliases": [
+        {
+          "text": "何清"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "顾问",
+          "label": "开源法务顾问"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_he"
+      ],
+      "is_owner": false,
+      "summary": "协助选定 PolyForm Noncommercial 1.0.0 协议与商用授权条款。",
+      "warmth": 3
+    },
+    {
+      "id": "P_ZHENG",
+      "name": "郑教授",
+      "display_name": "郑教授",
+      "aliases": [
+        {
+          "text": "郑教授"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "顾问",
+          "label": "人机交互顾问"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_zheng"
+      ],
+      "is_owner": false,
+      "summary": "研究 4 层渐进自治与可视化证据链如何提升用户对数字分身的信任。",
+      "warmth": 3
+    },
+    {
+      "id": "P_WU",
+      "name": "吴教授",
+      "display_name": "吴教授",
+      "aliases": [
+        {
+          "text": "吴教授"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "顾问",
+          "label": "知识图谱顾问"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_wu"
+      ],
+      "is_owner": false,
+      "summary": "指导只追加证据记录与时间窗建模，防止画像长期漂移。",
+      "warmth": 3
+    },
+    {
+      "id": "P_YAO",
+      "name": "姚博士",
+      "display_name": "姚博士",
+      "aliases": [
+        {
+          "text": "姚博士"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "顾问",
+          "label": "语气建模顾问"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_yao"
+      ],
+      "is_owner": false,
+      "summary": "建议通过实时采样近期本人发言替代静态形容词来还原真实语气。",
+      "warmth": 4
+    },
+    {
+      "id": "P_SHI",
+      "name": "施博士",
+      "display_name": "施博士",
+      "aliases": [
+        {
+          "text": "施博士"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "顾问",
+          "label": "AI 安全政策"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_shi"
+      ],
+      "is_owner": false,
+      "summary": "撰写评述认可物理按域隔离是个人 Agent 隐私落地的实用范式。",
+      "warmth": 3
+    },
+    {
+      "id": "P_YE",
+      "name": "叶青",
+      "display_name": "叶青",
+      "aliases": [
+        {
+          "text": "叶青"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "社区",
+          "label": "开源维护者"
+        }
+      ],
+      "closeness": "close",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_ye"
+      ],
+      "is_owner": false,
+      "summary": "深度参与评审 Agent-as-Adapter Phase 0 数据自适配规范。",
+      "warmth": 4
+    },
+    {
+      "id": "P_GAO",
+      "name": "高远",
+      "display_name": "高远",
+      "aliases": [
+        {
+          "text": "高远"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "社区",
+          "label": "Skill 作者"
+        }
+      ],
+      "closeness": "close",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_gao"
+      ],
+      "is_owner": false,
+      "summary": "在 Claude Code 与 Codex 中验证了一键粘贴自适配安装 prompt。",
+      "warmth": 4
+    },
+    {
+      "id": "P_YAN",
+      "name": "严峻",
+      "display_name": "严峻",
+      "aliases": [
+        {
+          "text": "严峻"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "社区",
+          "label": "Obsidian 作者"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_yan"
+      ],
+      "is_owner": false,
+      "summary": "贡献了 Obsidian 双链笔记与会议纪要接入 Phase 0 的实践配方。",
+      "warmth": 4
+    },
+    {
+      "id": "P_LIANG",
+      "name": "梁夏",
+      "display_name": "梁夏",
+      "aliases": [
+        {
+          "text": "梁夏"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "社区",
+          "label": "双语排版评审"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_liang"
+      ],
+      "is_owner": false,
+      "summary": "在 Safari/Chrome/Edge 上排查中文字体渲染与零换行标签间距。",
+      "warmth": 4
+    },
+    {
+      "id": "P_CHENG",
+      "name": "程昱",
+      "display_name": "程昱",
+      "aliases": [
+        {
+          "text": "程昱"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "社区",
+          "label": "CI 贡献者"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_cheng"
+      ],
+      "is_owner": false,
+      "summary": "提交了 GitHub Pages 一键发布在线交互图谱的 Actions 模板。",
+      "warmth": 3
+    },
+    {
+      "id": "P_TIAN",
+      "name": "田野",
+      "display_name": "田野",
+      "aliases": [
+        {
+          "text": "田野"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "社区",
+          "label": "本地索引贡献"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_tian"
+      ],
+      "is_owner": false,
+      "summary": "探索万级消息语料的本地快速索引基准测试。",
+      "warmth": 3
+    },
+    {
+      "id": "P_MO",
+      "name": "莫凡",
+      "display_name": "莫凡",
+      "aliases": [
+        {
+          "text": "莫凡"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "社区",
+          "label": "提示词贡献者"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_mo"
+      ],
+      "is_owner": false,
+      "summary": "优化了移动端 Tier 2 高优先级审批卡片的摘要结构。",
+      "warmth": 3
+    },
+    {
+      "id": "P_SHENY",
+      "name": "沈悠",
+      "display_name": "沈悠",
+      "aliases": [
+        {
+          "text": "沈悠"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "社区",
+          "label": "可视化爱好者"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_sheny"
+      ],
+      "is_owner": false,
+      "summary": "建议了暖灰编辑感底色、缩放适配快捷键与脉冲选中动效。",
+      "warmth": 4
+    },
+    {
+      "id": "P_FAN",
+      "name": "范哲",
+      "display_name": "范哲",
+      "aliases": [
+        {
+          "text": "范哲"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "社区",
+          "label": "离线自托管"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_fan"
+      ],
+      "is_owner": false,
+      "summary": "验证了完全断网环境下的纯静态离线 HTML 图谱渲染。",
+      "warmth": 3
+    },
+    {
+      "id": "P_LUO",
+      "name": "罗茜",
+      "display_name": "罗茜",
+      "aliases": [
+        {
+          "text": "罗茜"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "社区",
+          "label": "播客主理人"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_luo"
+      ],
+      "is_owner": false,
+      "summary": "技术播客主理人，约访「可审查数字分身与个人记忆图谱」专题。",
+      "warmth": 4
+    },
+    {
+      "id": "P_SONG",
+      "name": "宋知",
+      "display_name": "宋知",
+      "aliases": [
+        {
+          "text": "宋知"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "朋友",
+          "label": "前同事"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_song"
+      ],
+      "is_owner": false,
+      "summary": "体验新版 50 人中文多圈层图谱并反馈了大量细节优化建议。",
+      "warmth": 4
+    },
+    {
+      "id": "P_ZHANG",
+      "name": "张策",
+      "display_name": "张策",
+      "aliases": [
+        {
+          "text": "张策"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "朋友",
+          "label": "创业校友"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_zhang"
+      ],
+      "is_owner": false,
+      "summary": "用自己的创始人笔记试跑了图谱，认为比向量库透明得多。",
+      "warmth": 4
+    },
+    {
+      "id": "P_YU",
+      "name": "余曼",
+      "display_name": "余曼",
+      "aliases": [
+        {
+          "text": "余曼"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "朋友",
+          "label": "设计老友"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_yu"
+      ],
+      "is_owner": false,
+      "summary": "帮忙评审了右侧紧凑标题行与点击弹窗阅读卡的信息密度。",
+      "warmth": 4
+    },
+    {
+      "id": "P_CAI",
+      "name": "蔡明",
+      "display_name": "蔡明",
+      "aliases": [
+        {
+          "text": "蔡明"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "朋友",
+          "label": "技术天使"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_cai"
+      ],
+      "is_owner": false,
+      "summary": "交流开源非商用协议与企业级私有化部署的商业化边界。",
+      "warmth": 3
+    },
+    {
+      "id": "P_REN",
+      "name": "任飞",
+      "display_name": "任飞",
+      "aliases": [
+        {
+          "text": "任飞"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "朋友",
+          "label": "资深架构师"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_ren"
+      ],
+      "is_owner": false,
+      "summary": "对比了 Markdown Persona Pack 与传统 RAG 记忆的长期维护成本。",
+      "warmth": 4
+    },
+    {
+      "id": "P_LINXI",
+      "name": "林溪",
+      "display_name": "林溪",
+      "aliases": [
+        {
+          "text": "小溪"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "家人",
+          "label": "妹妹"
+        }
+      ],
+      "closeness": "inner",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_linxi"
+      ],
+      "is_owner": false,
+      "summary": "林默的妹妹（私人家庭圈，工作域不可见）。",
+      "warmth": 5
+    },
+    {
+      "id": "P_MOM",
+      "name": "林母",
+      "display_name": "林母",
+      "aliases": [
+        {
+          "text": "妈妈"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "家人",
+          "label": "母亲"
+        }
+      ],
+      "closeness": "inner",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_mom"
+      ],
+      "is_owner": false,
+      "summary": "林默的母亲（私人家庭圈，工作域不可见）。",
+      "warmth": 5
+    },
+    {
+      "id": "P_LIU",
+      "name": "刘洋",
+      "display_name": "刘洋",
+      "aliases": [
+        {
+          "text": "刘洋"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "朋友",
+          "label": "大学室友"
+        }
+      ],
+      "closeness": "close",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_liu"
+      ],
+      "is_owner": false,
+      "summary": "大学室友，约了一月中旬崇礼滑雪（私人圈，工作域不可见）。",
+      "warmth": 5
+    },
+    {
+      "id": "P_ZHOU2",
+      "name": "周敏",
+      "display_name": "周敏",
+      "aliases": [
+        {
+          "text": "周敏"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "朋友",
+          "label": "羽毛球球友"
+        }
+      ],
+      "closeness": "close",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_zhou2"
+      ],
+      "is_owner": false,
+      "summary": "周末固定羽毛球搭子（私人圈，工作域不可见）。",
+      "warmth": 4
+    }
+  ],
+  "claims": [
+    {
+      "id": "ZR01",
+      "kind": "relation",
+      "subject": "P_LINMO",
+      "object": "P_SUXIN",
+      "predicate": "同事",
+      "value": "设计负责人，主导图谱与双语 UI",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z01",
+          "quote": "力导向图谱的节点丰富度缩放和双栏卡片间距"
+        }
+      ]
+    },
+    {
+      "id": "ZR02",
+      "kind": "relation",
+      "subject": "P_LINMO",
+      "object": "P_ZHOU",
+      "predicate": "同事",
+      "value": "基础架构与零依赖流水线",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z03",
+          "quote": "纯 Python 3.10 标准库零依赖脚本"
+        }
+      ]
+    },
+    {
+      "id": "ZR03",
+      "kind": "relation",
+      "subject": "P_LINMO",
+      "object": "P_CHEN",
+      "predicate": "同事",
+      "value": "安全与隐私门禁负责人",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z05",
+          "quote": "Tier 3 硬拦截规则已经锁死"
+        }
+      ]
+    },
+    {
+      "id": "ZR04",
+      "kind": "relation",
+      "subject": "P_LINMO",
+      "object": "P_LU",
+      "predicate": "同事",
+      "value": "编译引擎工程师",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z07",
+          "quote": "250+ 节点图谱的域裁剪和 Persona Pack 编译压到了 120ms 以内"
+        }
+      ]
+    },
+    {
+      "id": "ZR05",
+      "kind": "relation",
+      "subject": "P_LINMO",
+      "object": "P_WANG",
+      "predicate": "同事",
+      "value": "评测工程负责人",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z10",
+          "quote": "回归测试集"
+        }
+      ]
+    },
+    {
+      "id": "ZR06",
+      "kind": "relation",
+      "subject": "P_LINMO",
+      "object": "P_XIE",
+      "predicate": "同事",
+      "value": "图谱物理与防遮挡算法",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z08",
+          "quote": "调优了径向斥力和 AABB 标签防遮挡算法"
+        }
+      ]
+    },
+    {
+      "id": "ZR07",
+      "kind": "relation",
+      "subject": "P_LINMO",
+      "object": "P_WEN",
+      "predicate": "同事",
+      "value": "规范文档负责人",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z09",
+          "quote": "三份规范文档都定稿了"
+        }
+      ]
+    },
+    {
+      "id": "ZR08",
+      "kind": "relation",
+      "subject": "P_LINMO",
+      "object": "P_ZHU",
+      "predicate": "同事",
+      "value": "前端交互与弹窗阅读卡",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z02",
+          "quote": "把增量高亮单按钮和二次点击取消选中保留好"
+        }
+      ]
+    },
+    {
+      "id": "ZR09",
+      "kind": "relation",
+      "subject": "P_LINMO",
+      "object": "P_SHEN",
+      "predicate": "管理",
+      "value": "联合创始人",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z11",
+          "quote": "开源版本拆成 3 个正交 skill"
+        }
+      ]
+    },
+    {
+      "id": "ZR10",
+      "kind": "relation",
+      "subject": "P_LINMO",
+      "object": "P_LINY",
+      "predicate": "管理",
+      "value": "产品经理",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z13",
+          "quote": "中英文两套高密度合成图谱"
+        }
+      ]
+    },
+    {
+      "id": "ZR11",
+      "kind": "relation",
+      "subject": "P_LINMO",
+      "object": "P_QIN",
+      "predicate": "管理",
+      "value": "运营与商用授权对接",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z16",
+          "quote": "商用需授权"
+        }
+      ]
+    },
+    {
+      "id": "ZR12",
+      "kind": "relation",
+      "subject": "P_LINMO",
+      "object": "P_DENG",
+      "predicate": "管理",
+      "value": "增长与社区传播",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z14",
+          "quote": "把截图嵌进 README"
+        }
+      ]
+    },
+    {
+      "id": "ZR13",
+      "kind": "relation",
+      "subject": "P_LINMO",
+      "object": "P_KANG",
+      "predicate": "管理",
+      "value": "生态合作负责人",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z19",
+          "quote": "Today AI 已经可以直接挂载"
+        }
+      ]
+    },
+    {
+      "id": "ZR14",
+      "kind": "relation",
+      "subject": "P_LINMO",
+      "object": "P_GU",
+      "predicate": "顾问",
+      "value": "隐私隔离架构顾问",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z15",
+          "quote": "工作画像和私人画像一定要物理分目录隔离"
+        }
+      ]
+    },
+    {
+      "id": "ZR15",
+      "kind": "relation",
+      "subject": "P_LINMO",
+      "object": "P_HE",
+      "predicate": "顾问",
+      "value": "开源法务顾问",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z16",
+          "quote": "直接用 PolyForm Noncommercial 1.0.0 最规范"
+        }
+      ]
+    },
+    {
+      "id": "ZR16",
+      "kind": "relation",
+      "subject": "P_LINMO",
+      "object": "P_ZHENG",
+      "predicate": "顾问",
+      "value": "人机交互研究顾问",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z17",
+          "quote": "4 层渐进置信门禁"
+        }
+      ]
+    },
+    {
+      "id": "ZR17",
+      "kind": "relation",
+      "subject": "P_LINMO",
+      "object": "P_WU",
+      "predicate": "顾问",
+      "value": "知识图谱研究顾问",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z18",
+          "quote": "所有事实保留原始消息证据与时间窗"
+        }
+      ]
+    },
+    {
+      "id": "ZR18",
+      "kind": "relation",
+      "subject": "P_LINMO",
+      "object": "P_YAO",
+      "predicate": "顾问",
+      "value": "语气建模顾问",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z20",
+          "quote": "语气和本人几乎一致"
+        }
+      ]
+    },
+    {
+      "id": "ZR19",
+      "kind": "relation",
+      "subject": "P_LINMO",
+      "object": "P_TANG",
+      "predicate": "合作",
+      "value": "Today AI 生态负责人",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z19",
+          "quote": "Today AI 已经可以直接挂载 persona-pack/work/"
+        }
+      ]
+    },
+    {
+      "id": "ZR20",
+      "kind": "relation",
+      "subject": "P_LINMO",
+      "object": "P_DU",
+      "predicate": "合作",
+      "value": "Muse 运行时负责人",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z21",
+          "quote": "Muse Agent 首次挂载 CORE.md 和 people/*.md 一次跑通"
+        }
+      ]
+    },
+    {
+      "id": "ZR21",
+      "kind": "relation",
+      "subject": "P_LINMO",
+      "object": "P_JIANG",
+      "predicate": "合作",
+      "value": "Distinct 个人助理架构师",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z22",
+          "quote": "把每晚 mirrorborn-update 接进原生定时任务"
+        }
+      ]
+    },
+    {
+      "id": "ZR22",
+      "kind": "relation",
+      "subject": "P_LINMO",
+      "object": "P_PENG",
+      "predicate": "合作",
+      "value": "OpenClaw 核心维护者",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z23",
+          "quote": "直接读取 action-policy.md 来触发 Tier 2 强提醒审批"
+        }
+      ]
+    },
+    {
+      "id": "ZR23",
+      "kind": "relation",
+      "subject": "P_LINMO",
+      "object": "P_XU",
+      "predicate": "合作",
+      "value": "IM 设计伙伴",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z20",
+          "quote": "在飞书和 Telegram 测了 mirrorborn-act"
+        }
+      ]
+    },
+    {
+      "id": "ZR24",
+      "kind": "relation",
+      "subject": "P_LINMO",
+      "object": "P_ZHAO",
+      "predicate": "合作",
+      "value": "企业试点负责人",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z16",
+          "quote": "商用需授权"
+        }
+      ]
+    },
+    {
+      "id": "ZR25",
+      "kind": "relation",
+      "subject": "P_LINMO",
+      "object": "P_YE",
+      "predicate": "社区",
+      "value": "开源维护者",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z24",
+          "quote": "Agent-as-Adapter Phase 0 思路很赞"
+        }
+      ]
+    },
+    {
+      "id": "ZR26",
+      "kind": "relation",
+      "subject": "P_LINMO",
+      "object": "P_GAO",
+      "predicate": "社区",
+      "value": "Agent Skill 作者",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z25",
+          "quote": "一键粘贴自适配安装 prompt"
+        }
+      ]
+    },
+    {
+      "id": "ZR27",
+      "kind": "relation",
+      "subject": "P_LINMO",
+      "object": "P_YAN",
+      "predicate": "社区",
+      "value": "Obsidian 生态作者",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z26",
+          "quote": "Obsidian 笔记库和会议纪要接入 Phase 0"
+        }
+      ]
+    },
+    {
+      "id": "ZR28",
+      "kind": "relation",
+      "subject": "P_LINMO",
+      "object": "P_ZHANG",
+      "predicate": "朋友",
+      "value": "创业校友",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z33",
+          "quote": "比黑盒向量库直观太多了"
+        }
+      ]
+    },
+    {
+      "id": "ZR29",
+      "kind": "relation",
+      "subject": "P_LINMO",
+      "object": "P_CAI",
+      "predicate": "朋友",
+      "value": "技术天使老友",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z16",
+          "quote": "PolyForm Noncommercial 1.0.0"
+        }
+      ]
+    },
+    {
+      "id": "ZR30",
+      "kind": "relation",
+      "subject": "P_LINMO",
+      "object": "P_REN",
+      "predicate": "朋友",
+      "value": "资深架构师老友",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z33",
+          "quote": "比黑盒向量库直观太多了"
+        }
+      ]
+    },
+    {
+      "id": "ZR31",
+      "kind": "relation",
+      "subject": "P_LINMO",
+      "object": "P_LINXI",
+      "predicate": "家人",
+      "value": "妹妹",
+      "dimension": "家庭与生活",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z27",
+          "quote": "哥，元旦回家吃饭机票买好了吗？"
+        }
+      ]
+    },
+    {
+      "id": "ZR32",
+      "kind": "relation",
+      "subject": "P_LINMO",
+      "object": "P_MOM",
+      "predicate": "家人",
+      "value": "母亲",
+      "dimension": "家庭与生活",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z27",
+          "quote": "妈刚问我呢"
+        }
+      ]
+    },
+    {
+      "id": "ZR33",
+      "kind": "relation",
+      "subject": "P_LINMO",
+      "object": "P_LIU",
+      "predicate": "朋友",
+      "value": "大学室友",
+      "dimension": "家庭与生活",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z27",
+          "quote": "私人圈"
+        }
+      ]
+    },
+    {
+      "id": "ZR34",
+      "kind": "relation",
+      "subject": "P_LINMO",
+      "object": "P_ZHOU2",
+      "predicate": "朋友",
+      "value": "羽毛球球友",
+      "dimension": "家庭与生活",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z27",
+          "quote": "私人圈"
+        }
+      ]
+    },
+    {
+      "id": "ZR35",
+      "kind": "relation",
+      "subject": "P_LINXI",
+      "object": "P_MOM",
+      "predicate": "家人",
+      "value": "母女",
+      "dimension": "家庭与生活",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z27",
+          "quote": "妈刚问我呢"
+        }
+      ]
+    },
+    {
+      "id": "ZR36",
+      "kind": "relation",
+      "subject": "P_SUXIN",
+      "object": "P_ZHU",
+      "predicate": "协作",
+      "value": "共同打磨双栏图谱与弹窗阅读卡",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z01",
+          "quote": "双栏卡片间距"
+        }
+      ]
+    },
+    {
+      "id": "ZR37",
+      "kind": "relation",
+      "subject": "P_SUXIN",
+      "object": "P_XIE",
+      "predicate": "协作",
+      "value": "联调力导向物理参数与防遮挡标签",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z08",
+          "quote": "50 人多圈层密集群集也不糊字"
+        }
+      ]
+    },
+    {
+      "id": "ZR38",
+      "kind": "relation",
+      "subject": "P_SUXIN",
+      "object": "P_LINN",
+      "predicate": "协作",
+      "value": "制定编辑感色彩体系与胶囊增量徽章",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z31",
+          "quote": "翡翠绿（新增）与琥珀黄（更新）胶囊标签"
+        }
+      ]
+    },
+    {
+      "id": "ZR39",
+      "kind": "relation",
+      "subject": "P_ZHU",
+      "object": "P_XIE",
+      "predicate": "协作",
+      "value": "画布点击命中与力导向布局同步",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z08",
+          "quote": "调优了径向斥力和 AABB 标签防遮挡算法"
+        }
+      ]
+    },
+    {
+      "id": "ZR40",
+      "kind": "relation",
+      "subject": "P_ZHU",
+      "object": "P_LINN",
+      "predicate": "协作",
+      "value": "字号层级与高对比排版规范",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z31",
+          "quote": "高分 README 预览图"
+        }
+      ]
+    },
+    {
+      "id": "ZR41",
+      "kind": "relation",
+      "subject": "P_ZHOU",
+      "object": "P_CHEN",
+      "predicate": "协作",
+      "value": "共同维护 CI 与 release_check 隐私门禁",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z06",
+          "quote": "release_check.py 也要对任何本地路径、私人邮箱和密钥 fail-closed"
+        }
+      ]
+    },
+    {
+      "id": "ZR42",
+      "kind": "relation",
+      "subject": "P_ZHOU",
+      "object": "P_LU",
+      "predicate": "协作",
+      "value": "零依赖编译速度与 Windows UTF-8 兼容",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z07",
+          "quote": "编译压到了 120ms 以内"
+        }
+      ]
+    },
+    {
+      "id": "ZR43",
+      "kind": "relation",
+      "subject": "P_ZHOU",
+      "object": "P_HAN",
+      "predicate": "协作",
+      "value": "Delta 合并与归档自动化回归测试",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z10",
+          "quote": "夜间 Delta 增量合并与旧事实归档"
+        }
+      ]
+    },
+    {
+      "id": "ZR44",
+      "kind": "relation",
+      "subject": "P_ZHOU",
+      "object": "P_MA",
+      "predicate": "协作",
+      "value": "一步渲染 CLI 与免安装工作流",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z03",
+          "quote": "纯 Python 3.10 标准库零依赖脚本"
+        }
+      ]
+    },
+    {
+      "id": "ZR45",
+      "kind": "relation",
+      "subject": "P_LU",
+      "object": "P_HAN",
+      "predicate": "协作",
+      "value": "增量更新状态机边界测试",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z10",
+          "quote": "回归测试集"
+        }
+      ]
+    },
+    {
+      "id": "ZR46",
+      "kind": "relation",
+      "subject": "P_LU",
+      "object": "P_WANG",
+      "predicate": "协作",
+      "value": "共享语料格式用于 v0.2 评测集",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z07",
+          "quote": "Persona Pack 编译"
+        }
+      ]
+    },
+    {
+      "id": "ZR47",
+      "kind": "relation",
+      "subject": "P_WEN",
+      "object": "P_MA",
+      "predicate": "协作",
+      "value": "规范文档中的可复制命令示例",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z09",
+          "quote": "三份规范文档都定稿了"
+        }
+      ]
+    },
+    {
+      "id": "ZR48",
+      "kind": "relation",
+      "subject": "P_WEN",
+      "object": "P_CHEN",
+      "predicate": "协作",
+      "value": "梳理 Tier 0–3 安全门禁细则",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z05",
+          "quote": "Tier 3 硬拦截规则已经锁死"
+        }
+      ]
+    },
+    {
+      "id": "ZR49",
+      "kind": "relation",
+      "subject": "P_SUXIN",
+      "object": "P_YU",
+      "predicate": "朋友",
+      "value": "交流右侧紧凑标题行与弹窗信息密度",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z01",
+          "quote": "双栏卡片间距"
+        }
+      ]
+    },
+    {
+      "id": "ZR50",
+      "kind": "relation",
+      "subject": "P_SHEN",
+      "object": "P_LINY",
+      "predicate": "协作",
+      "value": "v1.0 发布范围与 3 正交 Skill 定位",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z11",
+          "quote": "开源版本拆成 3 个正交 skill"
+        }
+      ]
+    },
+    {
+      "id": "ZR51",
+      "kind": "relation",
+      "subject": "P_LINY",
+      "object": "P_DENG",
+      "predicate": "协作",
+      "value": "开源发布叙事与 README 视觉结构",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z14",
+          "quote": "把截图嵌进 README"
+        }
+      ]
+    },
+    {
+      "id": "ZR52",
+      "kind": "relation",
+      "subject": "P_LINY",
+      "object": "P_KANG",
+      "predicate": "协作",
+      "value": "生态试点排期与上线协同",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z13",
+          "quote": "中英文两套高密度合成图谱"
+        }
+      ]
+    },
+    {
+      "id": "ZR53",
+      "kind": "relation",
+      "subject": "P_QIN",
+      "object": "P_HE",
+      "predicate": "顾问",
+      "value": "PolyForm 非商用协议与商用授权模板",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z16",
+          "quote": "PolyForm Noncommercial 1.0.0"
+        }
+      ]
+    },
+    {
+      "id": "ZR54",
+      "kind": "relation",
+      "subject": "P_QIN",
+      "object": "P_ZHAO",
+      "predicate": "商务",
+      "value": "企业团队商用授权对接",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z16",
+          "quote": "商用需授权"
+        }
+      ]
+    },
+    {
+      "id": "ZR55",
+      "kind": "relation",
+      "subject": "P_KANG",
+      "object": "P_TANG",
+      "predicate": "协作",
+      "value": "Today AI 挂载 Persona Pack 试点",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z19",
+          "quote": "Today AI 已经可以直接挂载"
+        }
+      ]
+    },
+    {
+      "id": "ZR56",
+      "kind": "relation",
+      "subject": "P_KANG",
+      "object": "P_DU",
+      "predicate": "协作",
+      "value": "Muse 运行时兼容验证",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z21",
+          "quote": "Muse Agent 首次挂载"
+        }
+      ]
+    },
+    {
+      "id": "ZR57",
+      "kind": "relation",
+      "subject": "P_KANG",
+      "object": "P_JIANG",
+      "predicate": "协作",
+      "value": "Distinct 定时增量更新试点",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z22",
+          "quote": "接进原生定时任务"
+        }
+      ]
+    },
+    {
+      "id": "ZR58",
+      "kind": "relation",
+      "subject": "P_DENG",
+      "object": "P_LUO",
+      "predicate": "协作",
+      "value": "安排技术播客专题访谈",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z14",
+          "quote": "开源发布"
+        }
+      ]
+    },
+    {
+      "id": "ZR59",
+      "kind": "relation",
+      "subject": "P_TANG",
+      "object": "P_DU",
+      "predicate": "合作",
+      "value": "共同反馈只读 Markdown 目录规范",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z21",
+          "quote": "CORE.md 和 people/*.md"
+        }
+      ]
+    },
+    {
+      "id": "ZR60",
+      "kind": "relation",
+      "subject": "P_PENG",
+      "object": "P_XU",
+      "predicate": "协作",
+      "value": "飞书/Telegram Tier 0 起草与 Tier 2 审批联调",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z23",
+          "quote": "触发 Tier 2 强提醒审批"
+        }
+      ]
+    },
+    {
+      "id": "ZR61",
+      "kind": "relation",
+      "subject": "P_JIANG",
+      "object": "P_SUN",
+      "predicate": "协作",
+      "value": "接入日历空闲时段支撑 Tier 1 回复",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z22",
+          "quote": "原生定时任务"
+        }
+      ]
+    },
+    {
+      "id": "ZR62",
+      "kind": "relation",
+      "subject": "P_TANG",
+      "object": "P_WEI",
+      "predicate": "协作",
+      "value": "Notion 工作区 Phase 0 导入测试",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z19",
+          "quote": "只读 Markdown 目录"
+        }
+      ]
+    },
+    {
+      "id": "ZR63",
+      "kind": "relation",
+      "subject": "P_PENG",
+      "object": "P_CHEN",
+      "predicate": "协作",
+      "value": "对齐 OpenClaw 安全钩子与 Tier 3 硬拦截",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z23",
+          "quote": "读取 action-policy.md"
+        }
+      ]
+    },
+    {
+      "id": "ZR64",
+      "kind": "relation",
+      "subject": "P_CHEN",
+      "object": "P_GU",
+      "predicate": "顾问",
+      "value": "按域物理隔离威胁模型评审",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z15",
+          "quote": "物理分目录隔离"
+        }
+      ]
+    },
+    {
+      "id": "ZR65",
+      "kind": "relation",
+      "subject": "P_SUXIN",
+      "object": "P_ZHENG",
+      "predicate": "顾问",
+      "value": "渐进自治与可审查图谱交互体验研究",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z17",
+          "quote": "4 层渐进置信门禁"
+        }
+      ]
+    },
+    {
+      "id": "ZR66",
+      "kind": "relation",
+      "subject": "P_LU",
+      "object": "P_WU",
+      "predicate": "顾问",
+      "value": "只追加证据与时间窗知识图谱建模",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z18",
+          "quote": "保留原始消息证据与时间窗"
+        }
+      ]
+    },
+    {
+      "id": "ZR67",
+      "kind": "relation",
+      "subject": "P_WANG",
+      "object": "P_YAO",
+      "predicate": "顾问",
+      "value": "实时采样本人发言与风格一致性指标",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z20",
+          "quote": "语气和本人几乎一致"
+        }
+      ]
+    },
+    {
+      "id": "ZR68",
+      "kind": "relation",
+      "subject": "P_GU",
+      "object": "P_WU",
+      "predicate": "学术",
+      "value": "合写可审计个人记忆架构评述",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z18",
+          "quote": "避免画像在长期更新中静默漂移"
+        }
+      ]
+    },
+    {
+      "id": "ZR69",
+      "kind": "relation",
+      "subject": "P_YE",
+      "object": "P_GAO",
+      "predicate": "社区",
+      "value": "共同评审跨 Agent Skill 规范",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z25",
+          "quote": "一键粘贴自适配安装 prompt"
+        }
+      ]
+    },
+    {
+      "id": "ZR70",
+      "kind": "relation",
+      "subject": "P_YE",
+      "object": "P_YAN",
+      "predicate": "社区",
+      "value": "共创 Phase 0 笔记库与纪要接入配方",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z26",
+          "quote": "Obsidian 笔记库和会议纪要"
+        }
+      ]
+    },
+    {
+      "id": "ZR71",
+      "kind": "relation",
+      "subject": "P_ZHU",
+      "object": "P_LIANG",
+      "predicate": "协作",
+      "value": "中文字体渲染与零换行布局走查",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z02",
+          "quote": "左图 46% 右详情 54%"
+        }
+      ]
+    },
+    {
+      "id": "ZR72",
+      "kind": "relation",
+      "subject": "P_YE",
+      "object": "P_TIAN",
+      "predicate": "社区",
+      "value": "万级语料本地索引性能评测",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z24",
+          "quote": "Agent-as-Adapter Phase 0"
+        }
+      ]
+    },
+    {
+      "id": "ZR73",
+      "kind": "relation",
+      "subject": "P_GAO",
+      "object": "P_MO",
+      "predicate": "社区",
+      "value": "打磨移动端 Tier 2 审批卡片摘要",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z25",
+          "quote": "Claude Code 和 Codex"
+        }
+      ]
+    },
+    {
+      "id": "ZR74",
+      "kind": "relation",
+      "subject": "P_LINN",
+      "object": "P_SHENY",
+      "predicate": "社区",
+      "value": "暖灰编辑感配色与缩放快捷键讨论",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z31",
+          "quote": "胶囊标签"
+        }
+      ]
+    },
+    {
+      "id": "ZR75",
+      "kind": "relation",
+      "subject": "P_GU",
+      "object": "P_FAN",
+      "predicate": "社区",
+      "value": "纯断网静态离线 HTML 隐私核验",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z15",
+          "quote": "物理分目录隔离"
+        }
+      ]
+    },
+    {
+      "id": "ZR76",
+      "kind": "relation",
+      "subject": "P_ZHANG",
+      "object": "P_REN",
+      "predicate": "朋友",
+      "value": "对比 Markdown Persona Pack 与 RAG 记忆",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z33",
+          "quote": "比黑盒向量库直观太多了"
+        }
+      ]
+    },
+    {
+      "id": "ZR77",
+      "kind": "relation",
+      "subject": "P_SHEN",
+      "object": "P_CAI",
+      "predicate": "朋友",
+      "value": "交流非商用开源协议与商业化边界",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z16",
+          "quote": "PolyForm Noncommercial 1.0.0"
+        }
+      ]
+    },
+    {
+      "id": "ZF01",
+      "kind": "fact",
+      "subject": "P_LINMO",
+      "predicate": "工程原则",
+      "value": "核心脚本严格保持 Python 3.10+ 标准库零依赖，不引入重型三方框架",
+      "dimension": "工作与职业",
+      "topic": "architecture",
+      "time": {
+        "at": "2026-12-03"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z04",
+          "quote": "稳，坚持零依赖，千万别引入重框架。"
+        }
+      ]
+    },
+    {
+      "id": "ZF02",
+      "kind": "fact",
+      "subject": "P_LINMO",
+      "predicate": "隐私隔离架构",
+      "value": "每个授权域（work/public/full）编译为独立物理目录，不依赖单靠 prompt 约束",
+      "dimension": "项目与活动",
+      "topic": "security",
+      "time": {
+        "at": "2026-12-14"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z15",
+          "quote": "工作画像和私人画像一定要物理分目录隔离，千万别只靠 prompt 叮嘱。"
+        }
+      ]
+    },
+    {
+      "id": "ZF03",
+      "kind": "fact",
+      "subject": "P_LINMO",
+      "predicate": "开源协议选型",
+      "value": "采用 PolyForm Noncommercial 1.0.0：个人与研究免费，商用需事先获取授权",
+      "dimension": "工作与职业",
+      "topic": "licensing",
+      "time": {
+        "at": "2026-12-15"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z16",
+          "quote": "直接用 PolyForm Noncommercial 1.0.0 最规范。"
+        }
+      ]
+    },
+    {
+      "id": "ZF04",
+      "kind": "fact",
+      "subject": "P_LINMO",
+      "predicate": "图谱交互偏好",
+      "value": "敲定左图 46% + 右详情 54% 自适应双栏、增量高亮单按钮与二次点击取消选中",
+      "dimension": "项目与活动",
+      "topic": "graph-ui",
+      "time": {
+        "at": "2026-12-01"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z02",
+          "quote": "左图 46% 右详情 54% 刚好。把增量高亮单按钮和二次点击取消选中保留好就行。"
+        }
+      ]
+    },
+    {
+      "id": "ZF05",
+      "kind": "fact",
+      "subject": "P_LINMO",
+      "predicate": "零耦合生态策略",
+      "value": "通过 3 个正交 Skill 与一键粘贴引导，让任意 Personal Agent 零耦合接入",
+      "dimension": "项目与活动",
+      "topic": "architecture",
+      "time": {
+        "at": "2026-12-11"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z12",
+          "quote": "这样任何 personal agent 都能自己下载配好，不用耦合内部目录。"
+        }
+      ]
+    },
+    {
+      "id": "ZF06",
+      "kind": "fact",
+      "subject": "P_LINMO",
+      "predicate": "发布门禁要求",
+      "value": "要求 release_check.py 对本地路径、私人邮箱和密钥全部 fail-closed 拦截",
+      "dimension": "项目与活动",
+      "topic": "security",
+      "time": {
+        "at": "2026-12-05"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z06",
+          "quote": "release_check.py 也要对任何本地路径、私人邮箱和密钥 fail-closed。"
+        }
+      ]
+    },
+    {
+      "id": "ZF07",
+      "kind": "fact",
+      "subject": "P_LINMO",
+      "predicate": "首屏展示要求",
+      "value": "发布前将中英文高密度图谱截图嵌入 README 并确保门禁零告警",
+      "dimension": "项目与活动",
+      "topic": "launch",
+      "time": {
+        "at": "2026-12-12"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z14",
+          "quote": "把截图嵌进 README，release_check 零告警就可以发。"
+        }
+      ]
+    },
+    {
+      "id": "ZF08",
+      "kind": "fact",
+      "subject": "P_LINMO",
+      "predicate": "元旦返乡行程",
+      "value": "已预订 12 月 30 日晚间返乡航班回家吃元旦团圆饭",
+      "dimension": "生活与个人",
+      "topic": "personal",
+      "time": {
+        "at": "2026-12-19"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z28",
+          "quote": "买好了，30 号晚上到家。"
+        }
+      ]
+    },
+    {
+      "id": "ZF09",
+      "kind": "fact",
+      "subject": "P_SUXIN",
+      "predicate": "图谱视觉体系",
+      "value": "主导力导向节点丰富度缩放、暖灰编辑感底色与双栏自适应卡片层级",
+      "dimension": "项目与活动",
+      "topic": "graph-ui",
+      "time": {
+        "at": "2026-12-01"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z01",
+          "quote": "力导向图谱的节点丰富度缩放和双栏卡片间距我改完一版了"
+        }
+      ]
+    },
+    {
+      "id": "ZF10",
+      "kind": "fact",
+      "subject": "P_ZHOU",
+      "predicate": "零依赖流水线",
+      "value": "维护纯 Python 3.10+ 标准库编译脚本，Windows/macOS 64 项单测 0.4s 全绿",
+      "dimension": "工作与职业",
+      "topic": "architecture",
+      "time": {
+        "at": "2026-12-03"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z03",
+          "quote": "纯 Python 3.10 标准库零依赖脚本在 Windows 和 macOS 上 64 个单测全绿"
+        }
+      ]
+    },
+    {
+      "id": "ZF11",
+      "kind": "fact",
+      "subject": "P_CHEN",
+      "predicate": "Tier 3 硬拦截",
+      "value": "锁死密码管理器、支付结账页、系统提权框与破坏性删除命令的无条件拦截",
+      "dimension": "项目与活动",
+      "topic": "security",
+      "time": {
+        "at": "2026-12-05"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z05",
+          "quote": "Tier 3 硬拦截规则已经锁死"
+        }
+      ]
+    },
+    {
+      "id": "ZF12",
+      "kind": "fact",
+      "subject": "P_LU",
+      "predicate": "编译性能优化",
+      "value": "将 250+ 节点图谱的域裁剪与 Persona Pack 编译耗时压缩至 120ms 以内",
+      "dimension": "项目与活动",
+      "topic": "architecture",
+      "time": {
+        "at": "2026-12-06"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z07",
+          "quote": "250+ 节点图谱的域裁剪和 Persona Pack 编译压到了 120ms 以内。"
+        }
+      ]
+    },
+    {
+      "id": "ZF13",
+      "kind": "fact",
+      "subject": "P_XIE",
+      "predicate": "防遮挡物理算法",
+      "value": "调优径向斥力与 AABB 标签防遮挡算法，确保 50+ 节点高密度圈层清晰可读",
+      "dimension": "项目与活动",
+      "topic": "graph-ui",
+      "time": {
+        "at": "2026-12-07"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z08",
+          "quote": "调优了径向斥力和 AABB 标签防遮挡算法，50 人多圈层密集群集也不糊字。"
+        }
+      ]
+    },
+    {
+      "id": "ZF14",
+      "kind": "fact",
+      "subject": "P_WEN",
+      "predicate": "三份核心规范",
+      "value": "定稿 corpus-v1、persona-pack-v1 与 action-policy-v1 规范文档",
+      "dimension": "项目与活动",
+      "topic": "docs",
+      "time": {
+        "at": "2026-12-08"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z09",
+          "quote": "corpus-v1、persona-pack-v1 和 action-policy-v1 三份规范文档都定稿了。"
+        }
+      ]
+    },
+    {
+      "id": "ZF15",
+      "kind": "fact",
+      "subject": "P_HAN",
+      "predicate": "增量回归测试",
+      "value": "补齐夜间 Delta 增量合并与旧事实归档的自动化回归测试集",
+      "dimension": "项目与活动",
+      "topic": "architecture",
+      "time": {
+        "at": "2026-12-09"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z10",
+          "quote": "补齐了夜间 Delta 增量合并与旧事实归档的回归测试集。"
+        }
+      ]
+    },
+    {
+      "id": "ZF16",
+      "kind": "fact",
+      "subject": "P_WANG",
+      "predicate": "v0.2 评测基线",
+      "value": "准备基于多圈层合成语料的留出评测集，用于验证风格还原度与增量合并",
+      "dimension": "项目与活动",
+      "topic": "evals",
+      "time": {
+        "at": "2026-12-09"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z10",
+          "quote": "回归测试集"
+        }
+      ]
+    },
+    {
+      "id": "ZF17",
+      "kind": "fact",
+      "subject": "P_ZHU",
+      "predicate": "弹窗阅读卡",
+      "value": "实现紧凑标题行、点击弹窗阅读证据卡与中英文瞬时无刷新切换",
+      "dimension": "项目与活动",
+      "topic": "graph-ui",
+      "time": {
+        "at": "2026-12-01"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z02",
+          "quote": "左图 46% 右详情 54%"
+        }
+      ]
+    },
+    {
+      "id": "ZF18",
+      "kind": "fact",
+      "subject": "P_MA",
+      "predicate": "一步渲染体验",
+      "value": "将 render_graph_view.py 的 --corpus 设为可选，支持单命令从 knowledge.json 出图",
+      "dimension": "项目与活动",
+      "topic": "architecture",
+      "time": {
+        "at": "2026-12-03"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z03",
+          "quote": "零依赖脚本"
+        }
+      ]
+    },
+    {
+      "id": "ZF19",
+      "kind": "fact",
+      "subject": "P_SHEN",
+      "predicate": "三正交 Skill 架构",
+      "value": "主导拆分 mirrorborn-profile / update / act 三个正交 Skill，适配任意 Personal Agent",
+      "dimension": "工作与职业",
+      "topic": "architecture",
+      "time": {
+        "at": "2026-12-11"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z11",
+          "quote": "开源版本拆成 3 个正交 skill"
+        }
+      ]
+    },
+    {
+      "id": "ZF20",
+      "kind": "fact",
+      "subject": "P_LINY",
+      "predicate": "发布验收清单",
+      "value": "统筹中英文高密度示例集、一键粘贴引导与 v1.0 发布验收",
+      "dimension": "项目与活动",
+      "topic": "launch",
+      "time": {
+        "at": "2026-12-12"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z13",
+          "quote": "中英文两套高密度合成图谱、3 个 skill、外加一键安装引导"
+        }
+      ]
+    },
+    {
+      "id": "ZF21",
+      "kind": "fact",
+      "subject": "P_QIN",
+      "predicate": "商用授权对接",
+      "value": "统一处理 PolyForm Noncommercial 1.0.0 下的企业商用授权问询",
+      "dimension": "工作与职业",
+      "topic": "licensing",
+      "time": {
+        "at": "2026-12-15"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z16",
+          "quote": "个人免费但商用需授权"
+        }
+      ]
+    },
+    {
+      "id": "ZF22",
+      "kind": "fact",
+      "subject": "P_TANG",
+      "predicate": "Today AI 零代码挂载",
+      "value": "Today AI 已验证直接挂载 persona-pack/work/ 只读 Markdown 目录",
+      "dimension": "项目与活动",
+      "topic": "ecosystem",
+      "time": {
+        "at": "2026-12-17"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z19",
+          "quote": "Today AI 已经可以直接挂载 persona-pack/work/ 只读 Markdown 目录了。"
+        }
+      ]
+    },
+    {
+      "id": "ZF23",
+      "kind": "fact",
+      "subject": "P_DU",
+      "predicate": "Muse 兼容验证",
+      "value": "Muse Agent 首次挂载 CORE.md 与 people/*.md 人物卡一次跑通",
+      "dimension": "项目与活动",
+      "topic": "ecosystem",
+      "time": {
+        "at": "2026-12-18"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z21",
+          "quote": "Muse Agent 首次挂载 CORE.md 和 people/*.md 一次跑通。"
+        }
+      ]
+    },
+    {
+      "id": "ZF24",
+      "kind": "fact",
+      "subject": "P_JIANG",
+      "predicate": "Distinct 定时同步",
+      "value": "将每晚 mirrorborn-update 接入 Distinct 原生定时任务调度器",
+      "dimension": "项目与活动",
+      "topic": "ecosystem",
+      "time": {
+        "at": "2026-12-18"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z22",
+          "quote": "Distinct 个人助理已经把每晚 mirrorborn-update 接进原生定时任务了。"
+        }
+      ]
+    },
+    {
+      "id": "ZF25",
+      "kind": "fact",
+      "subject": "P_PENG",
+      "predicate": "OpenClaw 安全桥",
+      "value": "OpenClaw 网关直接解析 action-policy.md 触发 Tier 2 强提醒确认",
+      "dimension": "项目与活动",
+      "topic": "security",
+      "time": {
+        "at": "2026-12-18"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z23",
+          "quote": "OpenClaw 网关直接读取 action-policy.md 来触发 Tier 2 强提醒审批。"
+        }
+      ]
+    },
+    {
+      "id": "ZF26",
+      "kind": "fact",
+      "subject": "P_XU",
+      "predicate": "IM 起草实测",
+      "value": "在飞书与 Telegram 实测 mirrorborn-act Tier 0 起草模式，语气自然贴近本人",
+      "dimension": "项目与活动",
+      "topic": "ecosystem",
+      "time": {
+        "at": "2026-12-17"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z20",
+          "quote": "在飞书和 Telegram 测了 mirrorborn-act 的 Tier 0 起草模式"
+        }
+      ]
+    },
+    {
+      "id": "ZF27",
+      "kind": "fact",
+      "subject": "P_GU",
+      "predicate": "物理隔离建议",
+      "value": "强调工作域与私人域编译至完全独立物理目录，杜绝上下文串扰",
+      "dimension": "项目与活动",
+      "topic": "security",
+      "time": {
+        "at": "2026-12-14"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z15",
+          "quote": "工作画像和私人画像一定要物理分目录隔离"
+        }
+      ]
+    },
+    {
+      "id": "ZF28",
+      "kind": "fact",
+      "subject": "P_HE",
+      "predicate": "协议定稿建议",
+      "value": "建议采用 PolyForm Noncommercial 1.0.0 兼顾个人免费与商用授权保留",
+      "dimension": "工作与职业",
+      "topic": "licensing",
+      "time": {
+        "at": "2026-12-15"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z16",
+          "quote": "直接用 PolyForm Noncommercial 1.0.0 最规范。"
+        }
+      ]
+    },
+    {
+      "id": "ZF29",
+      "kind": "fact",
+      "subject": "P_ZHENG",
+      "predicate": "渐进自治研究",
+      "value": "验证 4 层置信门禁可大幅降低用户对行动型数字分身的控制焦虑",
+      "dimension": "项目与活动",
+      "topic": "security",
+      "time": {
+        "at": "2026-12-15"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z17",
+          "quote": "4 层渐进置信门禁能显著提升用户对数字分身的信任。"
+        }
+      ]
+    },
+    {
+      "id": "ZF30",
+      "kind": "fact",
+      "subject": "P_WU",
+      "predicate": "证据溯源建议",
+      "value": "建议所有事实保留原始消息证据与时间窗，避免长期更新静默漂移",
+      "dimension": "项目与活动",
+      "topic": "architecture",
+      "time": {
+        "at": "2026-12-16"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z18",
+          "quote": "所有事实保留原始消息证据与时间窗"
+        }
+      ]
+    },
+    {
+      "id": "ZF31",
+      "kind": "fact",
+      "subject": "P_YE",
+      "predicate": "Phase 0 评审认可",
+      "value": "高度认可 Agent-as-Adapter Phase 0 动态适配任意导出数据，摆脱平台绑定",
+      "dimension": "项目与活动",
+      "topic": "ecosystem",
+      "time": {
+        "at": "2026-12-19"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z24",
+          "quote": "Agent-as-Adapter Phase 0 思路很赞"
+        }
+      ]
+    },
+    {
+      "id": "ZF32",
+      "kind": "fact",
+      "subject": "P_GAO",
+      "predicate": "一键安装实测",
+      "value": "在 Claude Code 与 Codex 中一次跑通 README 顶部的一键粘贴自适配 Prompt",
+      "dimension": "项目与活动",
+      "topic": "launch",
+      "time": {
+        "at": "2026-12-19"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z25",
+          "quote": "在 Claude Code 和 Codex 里实测了一键粘贴自适配安装 prompt，一次成功。"
+        }
+      ]
+    },
+    {
+      "id": "ZF33",
+      "kind": "fact",
+      "subject": "P_YAN",
+      "predicate": "Obsidian 接入配方",
+      "value": "补充了 Obsidian 双链笔记与会议纪要接入 Phase 0 的实践模板",
+      "dimension": "项目与活动",
+      "topic": "ecosystem",
+      "time": {
+        "at": "2026-12-19"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z26",
+          "quote": "补充了 Obsidian 笔记库和会议纪要接入 Phase 0 的实践模板。"
+        }
+      ]
+    },
+    {
+      "id": "ZD01",
+      "kind": "relation",
+      "subject": "P_LINMO",
+      "object": "P_BAI",
+      "predicate": "同事",
+      "value": "开发者关系，负责 60 秒开源展示视频",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z29",
+          "quote": "协助制作 60 秒交互图谱与 Persona Pack 开源展示视频"
+        }
+      ],
+      "added_in": "D20261221"
+    },
+    {
+      "id": "ZD02",
+      "kind": "relation",
+      "subject": "P_BAI",
+      "object": "P_SUXIN",
+      "predicate": "协作",
+      "value": "配合打磨展示视频与 README 高分截图",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z31",
+          "quote": "高分 README 预览图都导出了"
+        }
+      ],
+      "added_in": "D20261221"
+    },
+    {
+      "id": "ZD03",
+      "kind": "relation",
+      "subject": "P_LINMO",
+      "object": "P_FANG",
+      "predicate": "合作",
+      "value": "本地模型硬件基准测试伙伴",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z32",
+          "quote": "本地 5090 跑 Ollama + Mirrorborn Persona Pack"
+        }
+      ],
+      "added_in": "D20261221"
+    },
+    {
+      "id": "ZD04",
+      "kind": "relation",
+      "subject": "P_FANG",
+      "object": "P_LU",
+      "predicate": "协作",
+      "value": "压测本地上下文窗口与编译包体积",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z32",
+          "quote": "首字延迟很低，纯离线可用"
+        }
+      ],
+      "added_in": "D20261221"
+    },
+    {
+      "id": "ZD05",
+      "kind": "relation",
+      "subject": "P_LINMO",
+      "object": "P_SONG",
+      "predicate": "朋友",
+      "value": "前同事，中文 50 人图谱体验评审",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z33",
+          "quote": "看到新的 50 人中文多圈层图谱"
+        }
+      ],
+      "added_in": "D20261221"
+    },
+    {
+      "id": "ZD06",
+      "kind": "relation",
+      "subject": "P_LINMO",
+      "object": "P_QIAO",
+      "predicate": "合作",
+      "value": "v1.1 macOS 语音+桌面 Agent 联动伙伴",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z34",
+          "quote": "macOS 语音+桌面端 Agent 联动原型"
+        }
+      ],
+      "added_in": "D20261221"
+    },
+    {
+      "id": "ZD07",
+      "kind": "relation",
+      "subject": "P_QIAO",
+      "object": "P_ZHENG",
+      "predicate": "顾问",
+      "value": "桌面端人工优先接管与悬浮引导交互",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z34",
+          "quote": "macOS 语音+桌面端 Agent 联动原型"
+        }
+      ],
+      "added_in": "D20261221"
+    },
+    {
+      "id": "ZD08",
+      "kind": "relation",
+      "subject": "P_YE",
+      "object": "P_CHENG",
+      "predicate": "社区",
+      "value": "GitHub Pages 在线图谱自动发布模板",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z35",
+          "quote": "GitHub Pages 一键发布在线交互图谱"
+        }
+      ],
+      "added_in": "D20261221"
+    },
+    {
+      "id": "ZD09",
+      "kind": "relation",
+      "subject": "P_GU",
+      "object": "P_SHI",
+      "predicate": "学术",
+      "value": "共推物理按域隔离隐私架构范式",
+      "dimension": "工作与职业",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z36",
+          "quote": "按域物理分目录隔离是个人 Agent 隐私落地的实用范式"
+        }
+      ],
+      "added_in": "D20261221"
+    },
+    {
+      "id": "ZD10",
+      "kind": "fact",
+      "subject": "P_BAI",
+      "predicate": "展示视频脚本",
+      "value": "重点演示 50+ 节点多圈层力导向图谱、点击展开证据卡与夜间 Delta 高亮视图",
+      "dimension": "项目与活动",
+      "topic": "launch",
+      "time": {
+        "at": "2026-12-21"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z30",
+          "quote": "重点展示多圈层力导向图谱、点击展开证据卡和夜间 Delta 高亮视图。"
+        }
+      ],
+      "added_in": "D20261221"
+    },
+    {
+      "id": "ZD11",
+      "kind": "fact",
+      "subject": "P_SUXIN",
+      "predicate": "胶囊徽章定稿",
+      "value": "导出翡翠绿（新增）与琥珀黄（更新）胶囊标签及高分 README 预览图",
+      "dimension": "项目与活动",
+      "topic": "graph-ui",
+      "time": {
+        "at": "2026-12-21"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z31",
+          "quote": "新版翡翠绿（新增）与琥珀黄（更新）胶囊标签和高分 README 预览图都导出了。"
+        }
+      ],
+      "added_in": "D20261221"
+    },
+    {
+      "id": "ZD12",
+      "kind": "fact",
+      "subject": "P_FANG",
+      "predicate": "本地离线实测",
+      "value": "在 RTX 5090 上验证 Ollama + Mirrorborn Persona Pack 纯离线低延迟运行",
+      "dimension": "项目与活动",
+      "topic": "ecosystem",
+      "time": {
+        "at": "2026-12-21"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z32",
+          "quote": "本地 5090 跑 Ollama + Mirrorborn Persona Pack 首字延迟很低，纯离线可用。"
+        }
+      ],
+      "added_in": "D20261221"
+    },
+    {
+      "id": "ZD13",
+      "kind": "fact",
+      "subject": "P_SONG",
+      "predicate": "高密度图谱反馈",
+      "value": "认可 50 人中文多圈层图谱与二次点击取消选中交互，显著优于黑盒向量记忆库",
+      "dimension": "兴趣与话题偏好",
+      "topic": "graph-ui",
+      "time": {
+        "at": "2026-12-21"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z33",
+          "quote": "比黑盒向量库直观太多了。"
+        }
+      ],
+      "added_in": "D20261221"
+    },
+    {
+      "id": "ZD14",
+      "kind": "fact",
+      "subject": "P_QIAO",
+      "predicate": "v1.1 桌面端原型",
+      "value": "规划 Mirrorborn v1.1 的 macOS 语音+桌面 Agent 与 action-policy.md 联动原型",
+      "dimension": "项目与活动",
+      "topic": "ecosystem",
+      "time": {
+        "at": "2026-12-21"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z34",
+          "quote": "正在规划 Mirrorborn v1.1 的 macOS 语音+桌面端 Agent 联动原型。"
+        }
+      ],
+      "added_in": "D20261221"
+    },
+    {
+      "id": "ZD15",
+      "kind": "fact",
+      "subject": "P_CHENG",
+      "predicate": "Pages 发布模板",
+      "value": "提交 GitHub Actions 模板实现在线交互 HTML 图谱一键部署到 GitHub Pages",
+      "dimension": "项目与活动",
+      "topic": "launch",
+      "time": {
+        "at": "2026-12-21"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z35",
+          "quote": "提了一个 GitHub Pages 一键发布在线交互图谱的 Actions 模板。"
+        }
+      ],
+      "added_in": "D20261221"
+    },
+    {
+      "id": "ZD16",
+      "kind": "fact",
+      "subject": "P_SHI",
+      "predicate": "隐私范式评述",
+      "value": "撰文认可按授权域物理分目录隔离是个人 Agent 隐私落地的实用范式",
+      "dimension": "项目与活动",
+      "topic": "security",
+      "time": {
+        "at": "2026-12-21"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z36",
+          "quote": "认可按域物理分目录隔离是个人 Agent 隐私落地的实用范式。"
+        }
+      ],
+      "added_in": "D20261221"
+    },
+    {
+      "id": "ZD17",
+      "kind": "fact",
+      "subject": "P_ZHOU",
+      "predicate": "Windows 编码兜底",
+      "value": "补齐 compile_persona_pack.py 与中文示例脚本在 Windows 控制台的 UTF-8 兼容",
+      "dimension": "项目与活动",
+      "topic": "architecture",
+      "time": {
+        "at": "2026-12-21"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z03",
+          "quote": "Windows 和 macOS 上 64 个单测全绿"
+        }
+      ],
+      "added_in": "D20261221"
+    },
+    {
+      "id": "ZD18",
+      "kind": "fact",
+      "subject": "P_LINY",
+      "predicate": "v1.0 发布放行",
+      "value": "确认中英文高密度图谱、3 个 Skill 与零失败隐私门禁均达 v1.0 发布标准",
+      "dimension": "项目与活动",
+      "topic": "launch",
+      "time": {
+        "at": "2026-12-21"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "z14",
+          "quote": "release_check 零告警就可以发"
+        }
+      ],
+      "added_in": "D20261221"
+    }
+  ],
+  "dyads": [
+    {
+      "person": "P_SUXIN",
+      "closeness": "close",
+      "registers": [
+        "直接",
+        "高频协作"
+      ],
+      "summary": "设计评审直奔重点，给明确视觉与交互约束。",
+      "warmth": {
+        "level": 4,
+        "label": "热情",
+        "reason": "肯定成果并快速收敛方案。",
+        "evidence": [
+          {
+            "message_id": "z02",
+            "quote": "清爽多了，左图 46% 右详情 54% 刚好。"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "message_id": "z02",
+          "quote": "清爽多了，左图 46% 右详情 54% 刚好。"
+        }
+      ]
+    },
+    {
+      "person": "P_ZHOU",
+      "closeness": "close",
+      "registers": [
+        "简短",
+        "工程向"
+      ],
+      "summary": "高信任度技术同步，言简意赅，坚持零依赖。",
+      "warmth": {
+        "level": 4,
+        "label": "热情",
+        "reason": "干脆利落，彼此默契。",
+        "evidence": [
+          {
+            "message_id": "z04",
+            "quote": "稳，坚持零依赖，千万别引入重框架。"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "message_id": "z04",
+          "quote": "稳，坚持零依赖，千万别引入重框架。"
+        }
+      ]
+    },
+    {
+      "person": "P_SHEN",
+      "closeness": "close",
+      "registers": [
+        "战略",
+        "高效"
+      ],
+      "summary": "联合创始人之间围绕 3 正交 Skill 与生态定位快速对齐。",
+      "warmth": {
+        "level": 4,
+        "label": "热情",
+        "reason": "产品直觉高度一致。",
+        "evidence": [
+          {
+            "message_id": "z12",
+            "quote": "对，这样任何 personal agent 都能自己下载配好"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "message_id": "z12",
+          "quote": "对，这样任何 personal agent 都能自己下载配好"
+        }
+      ]
+    },
+    {
+      "person": "P_GU",
+      "closeness": "close",
+      "registers": [
+        "严谨",
+        "隐私优先"
+      ],
+      "summary": "安全架构讨论强调物理隔离而非软约束。",
+      "warmth": {
+        "level": 3,
+        "label": "稳健",
+        "reason": "原则性强，直击本质。",
+        "evidence": [
+          {
+            "message_id": "z15",
+            "quote": "工作画像和私人画像一定要物理分目录隔离"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "message_id": "z15",
+          "quote": "工作画像和私人画像一定要物理分目录隔离"
+        }
+      ]
+    },
+    {
+      "person": "P_TANG",
+      "closeness": "close",
+      "registers": [
+        "合作",
+        "开放"
+      ],
+      "summary": "Today AI 生态对接顺畅，零改造跑通目录挂载。",
+      "warmth": {
+        "level": 4,
+        "label": "热情",
+        "reason": "反馈积极迅速。",
+        "evidence": [
+          {
+            "message_id": "z19",
+            "quote": "Today AI 已经可以直接挂载 persona-pack/work/ 只读 Markdown 目录了。"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "message_id": "z19",
+          "quote": "Today AI 已经可以直接挂载 persona-pack/work/ 只读 Markdown 目录了。"
+        }
+      ]
+    },
+    {
+      "person": "P_LINXI",
+      "closeness": "inner",
+      "registers": [
+        "轻松",
+        "家人"
+      ],
+      "summary": "家人日常闲聊与节假日返乡安排（工作域已物理隔离）。",
+      "warmth": {
+        "level": 5,
+        "label": "亲密",
+        "reason": "亲妹妹。",
+        "evidence": [
+          {
+            "message_id": "z28",
+            "quote": "买好了，30 号晚上到家。"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "message_id": "z28",
+          "quote": "买好了，30 号晚上到家。"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "ZRL01",
+      "title": "一两句话直奔结论，拒绝客套废话",
+      "principle": "日常工作回复控制在 1–2 句，先给肯定或明确约束，不写 AI 式套话。",
+      "profile_layer": "common",
+      "applies_to": "all",
+      "subclaims": [
+        {
+          "text": "给出明确设计或架构边界（例如零依赖、46/54 布局比例）。"
+        }
+      ]
+    },
+    {
+      "id": "ZRL02",
+      "title": "安全与隐私边界优先结构性物理隔离",
+      "principle": "工作域与私人域必须物理分目录编译，高风险操作统一交由 Tier 3 硬拦截。",
+      "profile_layer": "common",
+      "applies_to": "work",
+      "subclaims": [
+        {
+          "text": "所有外部承诺、排期拍板与商用报价均属于 Tier 2，需先起草并强提醒本人确认。"
+        }
+      ]
+    },
+    {
+      "id": "ZRL03",
+      "title": "坚持 Python 标准库零依赖",
+      "principle": "核心编译与渲染脚本不引入重型三方包，确保在任意 Agent 环境开箱即用。",
+      "profile_layer": "common",
+      "applies_to": "work",
+      "subclaims": [
+        {
+          "text": "仅使用 Python 3.10+ 标准库。"
+        }
+      ]
+    },
+    {
+      "id": "ZRL04",
+      "title": "无先例则宁可挂起确认，绝不臆测",
+      "principle": "当 Persona Pack 中缺少明确习惯先例时，立即降级至 Tier 2 等待本人决策。",
+      "profile_layer": "common",
+      "applies_to": "all",
+      "subclaims": [
+        {
+          "text": "起草回复前先采样当前对话中最近 5–8 条本人历史发言对齐语气。"
+        }
+      ]
+    }
+  ],
+  "queue": []
+}

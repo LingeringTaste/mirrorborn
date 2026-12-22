@@ -1,0 +1,563 @@
+{
+  "spec": "mirrorborn-persona-pack/v1",
+  "scope": "work",
+  "compiled_at": "2026-12-21T07:06:45+00:00",
+  "owner": {
+    "id": "P_ALEX",
+    "name": "Alex Chen"
+  },
+  "files": {
+    "core": "CORE.md",
+    "voice": "voice.md",
+    "action_policy": "action-policy.md"
+  },
+  "people": [
+    {
+      "id": "P_MAYA",
+      "name": "Maya Lin",
+      "aliases": [
+        "Maya"
+      ],
+      "relations": [
+        "colleague: Design Lead on Mirrorborn"
+      ],
+      "file": "people/maya-lin.md"
+    },
+    {
+      "id": "P_LIAM",
+      "name": "Liam Patel",
+      "aliases": [
+        "Liam"
+      ],
+      "relations": [
+        "colleague: Infra & Python Stdlib Lead"
+      ],
+      "file": "people/liam-patel.md"
+    },
+    {
+      "id": "P_CHLOE",
+      "name": "Chloe Wu",
+      "aliases": [
+        "Chloe"
+      ],
+      "relations": [
+        "colleague: Frontend & Graph UI Engineer"
+      ],
+      "file": "people/chloe-wu.md"
+    },
+    {
+      "id": "P_MARCUS",
+      "name": "Marcus Reed",
+      "aliases": [
+        "Marcus"
+      ],
+      "relations": [
+        "colleague: Security & Privacy Engineer"
+      ],
+      "file": "people/marcus-reed.md"
+    },
+    {
+      "id": "P_PRIYA",
+      "name": "Priya Nair",
+      "aliases": [
+        "Priya"
+      ],
+      "relations": [
+        "colleague: Eval & Voice Calibration Lead"
+      ],
+      "file": "people/priya-nair.md"
+    },
+    {
+      "id": "P_KENJI",
+      "name": "Kenji Sato",
+      "aliases": [
+        "Kenji"
+      ],
+      "relations": [
+        "colleague: Persona Pack Compiler Engineer"
+      ],
+      "file": "people/kenji-sato.md"
+    },
+    {
+      "id": "P_TARO",
+      "name": "Taro Watanabe",
+      "aliases": [
+        "Taro"
+      ],
+      "relations": [
+        "colleague: Graph Physics & Layout Engineer"
+      ],
+      "file": "people/taro-watanabe.md"
+    },
+    {
+      "id": "P_CLAIRE",
+      "name": "Claire Dupont",
+      "aliases": [
+        "Claire"
+      ],
+      "relations": [
+        "colleague: Spec & Documentation Lead"
+      ],
+      "file": "people/claire-dupont.md"
+    },
+    {
+      "id": "P_DEVON",
+      "name": "Devon Brooks",
+      "aliases": [
+        "Devon"
+      ],
+      "relations": [],
+      "file": "people/devon-brooks.md"
+    },
+    {
+      "id": "P_SANA",
+      "name": "Sana Al-Mansoor",
+      "aliases": [
+        "Sana"
+      ],
+      "relations": [],
+      "file": "people/sana-al-mansoor.md"
+    },
+    {
+      "id": "P_GABE",
+      "name": "Gabe Morales",
+      "aliases": [
+        "Gabe"
+      ],
+      "relations": [],
+      "file": "people/gabe-morales.md"
+    },
+    {
+      "id": "P_ELENA",
+      "name": "Elena Park",
+      "aliases": [
+        "Elena"
+      ],
+      "relations": [
+        "colleague: DevRel lead for interactive walkthrough"
+      ],
+      "file": "people/elena-park.md"
+    },
+    {
+      "id": "P_SOFIA",
+      "name": "Sofia Gomez",
+      "aliases": [
+        "Sofia"
+      ],
+      "relations": [
+        "leadership: Product Manager"
+      ],
+      "file": "people/sofia-gomez.md"
+    },
+    {
+      "id": "P_DAVID",
+      "name": "David Brooks",
+      "aliases": [
+        "David"
+      ],
+      "relations": [
+        "leadership: Co-founder"
+      ],
+      "file": "people/david-brooks.md"
+    },
+    {
+      "id": "P_HANNAH",
+      "name": "Hannah Cho",
+      "aliases": [
+        "Hannah"
+      ],
+      "relations": [
+        "leadership: Head of Operations"
+      ],
+      "file": "people/hannah-cho.md"
+    },
+    {
+      "id": "P_VICTOR",
+      "name": "Victor Novak",
+      "aliases": [
+        "Victor"
+      ],
+      "relations": [
+        "leadership: Head of Growth & Comms"
+      ],
+      "file": "people/victor-novak.md"
+    },
+    {
+      "id": "P_RACHEL",
+      "name": "Rachel Stern",
+      "aliases": [
+        "Rachel"
+      ],
+      "relations": [
+        "leadership: Ecosystem Partnerships Lead"
+      ],
+      "file": "people/rachel-stern.md"
+    },
+    {
+      "id": "P_ARIA",
+      "name": "Aria Rossi",
+      "aliases": [
+        "Aria"
+      ],
+      "relations": [
+        "collaborator: Today AI Ecosystem Lead"
+      ],
+      "file": "people/aria-rossi.md"
+    },
+    {
+      "id": "P_LUCAS",
+      "name": "Lucas Meyer",
+      "aliases": [
+        "Lucas"
+      ],
+      "relations": [
+        "collaborator: Muse Runtime Engineer"
+      ],
+      "file": "people/lucas-meyer.md"
+    },
+    {
+      "id": "P_AMARA",
+      "name": "Amara Okafor",
+      "aliases": [
+        "Amara"
+      ],
+      "relations": [
+        "collaborator: Distinct Agent Architect"
+      ],
+      "file": "people/amara-okafor.md"
+    },
+    {
+      "id": "P_DIEGO",
+      "name": "Diego Alvarez",
+      "aliases": [
+        "Diego"
+      ],
+      "relations": [
+        "collaborator: OpenClaw Core Maintainer"
+      ],
+      "file": "people/diego-alvarez.md"
+    },
+    {
+      "id": "P_MATEO",
+      "name": "Mateo Silva",
+      "aliases": [
+        "Mateo"
+      ],
+      "relations": [
+        "collaborator: IM Design Partner"
+      ],
+      "file": "people/mateo-silva.md"
+    },
+    {
+      "id": "P_ZARA",
+      "name": "Zara Ahmed",
+      "aliases": [
+        "Zara"
+      ],
+      "relations": [
+        "collaborator: Enterprise Pilot Lead"
+      ],
+      "file": "people/zara-ahmed.md"
+    },
+    {
+      "id": "P_ETHAN",
+      "name": "Ethan Cole",
+      "aliases": [
+        "Ethan"
+      ],
+      "relations": [
+        "collaborator: Local LLM hardware benchmark partner"
+      ],
+      "file": "people/ethan-cole.md"
+    },
+    {
+      "id": "P_NADIA",
+      "name": "Nadia Benali",
+      "aliases": [
+        "Nadia"
+      ],
+      "relations": [
+        "collaborator: macOS v1.1 voice+screen desktop agent partner"
+      ],
+      "file": "people/nadia-benali.md"
+    },
+    {
+      "id": "P_SORA",
+      "name": "Sora Takahashi",
+      "aliases": [
+        "Sora"
+      ],
+      "relations": [],
+      "file": "people/sora-takahashi.md"
+    },
+    {
+      "id": "P_EMIL",
+      "name": "Emil Lindqvist",
+      "aliases": [
+        "Emil"
+      ],
+      "relations": [],
+      "file": "people/emil-lindqvist.md"
+    },
+    {
+      "id": "P_NOAH",
+      "name": "Noah Kim",
+      "aliases": [
+        "Noah"
+      ],
+      "relations": [
+        "advisor: Privacy & Security Advisor"
+      ],
+      "file": "people/noah-kim.md"
+    },
+    {
+      "id": "P_EVELYN",
+      "name": "Dr. Evelyn Park",
+      "aliases": [
+        "Evelyn"
+      ],
+      "relations": [
+        "advisor: HCI Research Advisor"
+      ],
+      "file": "people/dr-evelyn-park.md"
+    },
+    {
+      "id": "P_OWEN",
+      "name": "Owen Grant",
+      "aliases": [
+        "Owen"
+      ],
+      "relations": [
+        "advisor: OSS Legal Advisor"
+      ],
+      "file": "people/owen-grant.md"
+    },
+    {
+      "id": "P_RAJ",
+      "name": "Prof. Raj Mehta",
+      "aliases": [
+        "Raj"
+      ],
+      "relations": [
+        "advisor: Knowledge Graph Advisor"
+      ],
+      "file": "people/prof-raj-mehta.md"
+    },
+    {
+      "id": "P_INGRID",
+      "name": "Ingrid Solberg",
+      "aliases": [
+        "Ingrid"
+      ],
+      "relations": [
+        "advisor: Voice & Style Advisor"
+      ],
+      "file": "people/ingrid-solberg.md"
+    },
+    {
+      "id": "P_HELENA",
+      "name": "Dr. Helena Vance",
+      "aliases": [
+        "Helena"
+      ],
+      "relations": [],
+      "file": "people/dr-helena-vance.md"
+    },
+    {
+      "id": "P_KAI",
+      "name": "Kai Zhang",
+      "aliases": [
+        "Kai"
+      ],
+      "relations": [
+        "community: OSS Maintainer"
+      ],
+      "file": "people/kai-zhang.md"
+    },
+    {
+      "id": "P_NINA",
+      "name": "Nina Kowalski",
+      "aliases": [
+        "Nina"
+      ],
+      "relations": [
+        "community: Agent Skills Author"
+      ],
+      "file": "people/nina-kowalski.md"
+    },
+    {
+      "id": "P_TOMAS",
+      "name": "Tomas Herrera",
+      "aliases": [
+        "Tomas"
+      ],
+      "relations": [
+        "community: Obsidian PKM Contributor"
+      ],
+      "file": "people/tomas-herrera.md"
+    },
+    {
+      "id": "P_YUKI",
+      "name": "Yuki Tanaka",
+      "aliases": [
+        "Yuki"
+      ],
+      "relations": [],
+      "file": "people/yuki-tanaka.md"
+    },
+    {
+      "id": "P_OSCAR",
+      "name": "Oscar Lind",
+      "aliases": [
+        "Oscar"
+      ],
+      "relations": [],
+      "file": "people/oscar-lind.md"
+    },
+    {
+      "id": "P_FATIMA",
+      "name": "Fatima Zahra",
+      "aliases": [
+        "Fatima"
+      ],
+      "relations": [],
+      "file": "people/fatima-zahra.md"
+    },
+    {
+      "id": "P_LEO",
+      "name": "Leo Rossi",
+      "aliases": [
+        "Leo"
+      ],
+      "relations": [],
+      "file": "people/leo-rossi.md"
+    },
+    {
+      "id": "P_MEILING",
+      "name": "Mei-Ling Zhou",
+      "aliases": [
+        "Mei-Ling"
+      ],
+      "relations": [],
+      "file": "people/mei-ling-zhou.md"
+    },
+    {
+      "id": "P_SAMIR",
+      "name": "Samir Haddad",
+      "aliases": [
+        "Samir"
+      ],
+      "relations": [],
+      "file": "people/samir-haddad.md"
+    },
+    {
+      "id": "P_CLARA",
+      "name": "Clara Jensen",
+      "aliases": [
+        "Clara"
+      ],
+      "relations": [],
+      "file": "people/clara-jensen.md"
+    },
+    {
+      "id": "P_BEN",
+      "name": "Ben Foster",
+      "aliases": [
+        "Ben"
+      ],
+      "relations": [
+        "friend: Former engineering teammate"
+      ],
+      "file": "people/ben-foster.md"
+    },
+    {
+      "id": "P_DANIEL",
+      "name": "Daniel Cho",
+      "aliases": [
+        "Daniel"
+      ],
+      "relations": [
+        "friend: Alumni Founder Peer"
+      ],
+      "file": "people/daniel-cho.md"
+    },
+    {
+      "id": "P_HANNA",
+      "name": "Hanna Berg",
+      "aliases": [
+        "Hanna"
+      ],
+      "relations": [],
+      "file": "people/hanna-berg.md"
+    },
+    {
+      "id": "P_KEVIN",
+      "name": "Kevin O'Brien",
+      "aliases": [
+        "Kevin"
+      ],
+      "relations": [
+        "friend: Technical Angel Peer"
+      ],
+      "file": "people/kevin-o-brien.md"
+    },
+    {
+      "id": "P_MINA",
+      "name": "Mina Park",
+      "aliases": [
+        "Mina"
+      ],
+      "relations": [
+        "friend: Staff Engineer Peer"
+      ],
+      "file": "people/mina-park.md"
+    }
+  ],
+  "topics": [
+    {
+      "topic": "architecture",
+      "count": 10,
+      "file": "topics/architecture.md"
+    },
+    {
+      "topic": "docs",
+      "count": 1,
+      "file": "topics/docs.md"
+    },
+    {
+      "topic": "ecosystem",
+      "count": 10,
+      "file": "topics/ecosystem.md"
+    },
+    {
+      "topic": "evals",
+      "count": 2,
+      "file": "topics/evals.md"
+    },
+    {
+      "topic": "graph-ui",
+      "count": 9,
+      "file": "topics/graph-ui.md"
+    },
+    {
+      "topic": "launch",
+      "count": 7,
+      "file": "topics/launch.md"
+    },
+    {
+      "topic": "licensing",
+      "count": 4,
+      "file": "topics/licensing.md"
+    },
+    {
+      "topic": "security",
+      "count": 7,
+      "file": "topics/security.md"
+    },
+    {
+      "topic": "team",
+      "count": 1,
+      "file": "topics/team.md"
+    }
+  ]
+}

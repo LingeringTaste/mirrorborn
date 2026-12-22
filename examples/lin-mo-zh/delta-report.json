@@ -1,0 +1,49 @@
+{
+  "version": "D20261221",
+  "new_people": [
+    {
+      "id": "P_BAI",
+      "name": "白露"
+    },
+    {
+      "id": "P_FANG",
+      "name": "方舟"
+    },
+    {
+      "id": "P_SONG",
+      "name": "宋知"
+    },
+    {
+      "id": "P_QIAO",
+      "name": "乔安"
+    },
+    {
+      "id": "P_CHENG",
+      "name": "程昱"
+    },
+    {
+      "id": "P_SHI",
+      "name": "施博士"
+    }
+  ],
+  "new_claims": [
+    "ZD01",
+    "ZD02",
+    "ZD03",
+    "ZD04",
+    "ZD05",
+    "ZD06",
+    "ZD07",
+    "ZD08",
+    "ZD09",
+    "ZD10",
+    "ZD11",
+    "ZD12",
+    "ZD13",
+    "ZD14",
+    "ZD15",
+    "ZD16",
+    "ZD17",
+    "ZD18"
+  ]
+}

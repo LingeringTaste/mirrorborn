@@ -1,0 +1,558 @@
+{
+  "spec": "mirrorborn-persona-pack/v1",
+  "scope": "work",
+  "compiled_at": "2026-12-21T07:06:46+00:00",
+  "owner": {
+    "id": "P_LINMO",
+    "name": "林默"
+  },
+  "files": {
+    "core": "CORE.md",
+    "voice": "voice.md",
+    "action_policy": "action-policy.md"
+  },
+  "people": [
+    {
+      "id": "P_SUXIN",
+      "name": "苏昕",
+      "aliases": [
+        "苏昕"
+      ],
+      "relations": [
+        "同事: 设计负责人，主导图谱与双语 UI"
+      ],
+      "file": "people/苏昕.md"
+    },
+    {
+      "id": "P_ZHOU",
+      "name": "周扬",
+      "aliases": [
+        "周扬"
+      ],
+      "relations": [
+        "同事: 基础架构与零依赖流水线"
+      ],
+      "file": "people/周扬.md"
+    },
+    {
+      "id": "P_CHEN",
+      "name": "陈序",
+      "aliases": [
+        "陈序"
+      ],
+      "relations": [
+        "同事: 安全与隐私门禁负责人"
+      ],
+      "file": "people/陈序.md"
+    },
+    {
+      "id": "P_LU",
+      "name": "陆川",
+      "aliases": [
+        "陆川"
+      ],
+      "relations": [
+        "同事: 编译引擎工程师"
+      ],
+      "file": "people/陆川.md"
+    },
+    {
+      "id": "P_WANG",
+      "name": "王语",
+      "aliases": [
+        "王语"
+      ],
+      "relations": [
+        "同事: 评测工程负责人"
+      ],
+      "file": "people/王语.md"
+    },
+    {
+      "id": "P_XIE",
+      "name": "谢明",
+      "aliases": [
+        "谢明"
+      ],
+      "relations": [
+        "同事: 图谱物理与防遮挡算法"
+      ],
+      "file": "people/谢明.md"
+    },
+    {
+      "id": "P_WEN",
+      "name": "温晴",
+      "aliases": [
+        "温晴"
+      ],
+      "relations": [
+        "同事: 规范文档负责人"
+      ],
+      "file": "people/温晴.md"
+    },
+    {
+      "id": "P_HAN",
+      "name": "韩磊",
+      "aliases": [
+        "韩磊"
+      ],
+      "relations": [],
+      "file": "people/韩磊.md"
+    },
+    {
+      "id": "P_LINN",
+      "name": "林宁",
+      "aliases": [
+        "林宁"
+      ],
+      "relations": [],
+      "file": "people/林宁.md"
+    },
+    {
+      "id": "P_MA",
+      "name": "马骁",
+      "aliases": [
+        "马骁"
+      ],
+      "relations": [],
+      "file": "people/马骁.md"
+    },
+    {
+      "id": "P_ZHU",
+      "name": "朱迪",
+      "aliases": [
+        "朱迪"
+      ],
+      "relations": [
+        "同事: 前端交互与弹窗阅读卡"
+      ],
+      "file": "people/朱迪.md"
+    },
+    {
+      "id": "P_BAI",
+      "name": "白露",
+      "aliases": [
+        "白露"
+      ],
+      "relations": [
+        "同事: 开发者关系，负责 60 秒开源展示视频"
+      ],
+      "file": "people/白露.md"
+    },
+    {
+      "id": "P_SHEN",
+      "name": "沈舟",
+      "aliases": [
+        "沈舟"
+      ],
+      "relations": [
+        "管理: 联合创始人"
+      ],
+      "file": "people/沈舟.md"
+    },
+    {
+      "id": "P_LINY",
+      "name": "林悦",
+      "aliases": [
+        "林悦"
+      ],
+      "relations": [
+        "管理: 产品经理"
+      ],
+      "file": "people/林悦.md"
+    },
+    {
+      "id": "P_QIN",
+      "name": "秦岚",
+      "aliases": [
+        "秦岚"
+      ],
+      "relations": [
+        "管理: 运营与商用授权对接"
+      ],
+      "file": "people/秦岚.md"
+    },
+    {
+      "id": "P_DENG",
+      "name": "邓凯",
+      "aliases": [
+        "邓凯"
+      ],
+      "relations": [
+        "管理: 增长与社区传播"
+      ],
+      "file": "people/邓凯.md"
+    },
+    {
+      "id": "P_KANG",
+      "name": "康宁",
+      "aliases": [
+        "康宁"
+      ],
+      "relations": [
+        "管理: 生态合作负责人"
+      ],
+      "file": "people/康宁.md"
+    },
+    {
+      "id": "P_TANG",
+      "name": "唐宁",
+      "aliases": [
+        "唐宁"
+      ],
+      "relations": [
+        "合作: Today AI 生态负责人"
+      ],
+      "file": "people/唐宁.md"
+    },
+    {
+      "id": "P_DU",
+      "name": "杜衡",
+      "aliases": [
+        "杜衡"
+      ],
+      "relations": [
+        "合作: Muse 运行时负责人"
+      ],
+      "file": "people/杜衡.md"
+    },
+    {
+      "id": "P_JIANG",
+      "name": "姜岚",
+      "aliases": [
+        "姜岚"
+      ],
+      "relations": [
+        "合作: Distinct 个人助理架构师"
+      ],
+      "file": "people/姜岚.md"
+    },
+    {
+      "id": "P_PENG",
+      "name": "彭越",
+      "aliases": [
+        "彭越"
+      ],
+      "relations": [
+        "合作: OpenClaw 核心维护者"
+      ],
+      "file": "people/彭越.md"
+    },
+    {
+      "id": "P_XU",
+      "name": "许墨",
+      "aliases": [
+        "许墨"
+      ],
+      "relations": [
+        "合作: IM 设计伙伴"
+      ],
+      "file": "people/许墨.md"
+    },
+    {
+      "id": "P_ZHAO",
+      "name": "赵明",
+      "aliases": [
+        "赵明"
+      ],
+      "relations": [
+        "合作: 企业试点负责人"
+      ],
+      "file": "people/赵明.md"
+    },
+    {
+      "id": "P_FANG",
+      "name": "方舟",
+      "aliases": [
+        "方舟"
+      ],
+      "relations": [
+        "合作: 本地模型硬件基准测试伙伴"
+      ],
+      "file": "people/方舟.md"
+    },
+    {
+      "id": "P_QIAO",
+      "name": "乔安",
+      "aliases": [
+        "乔安"
+      ],
+      "relations": [
+        "合作: v1.1 macOS 语音+桌面 Agent 联动伙伴"
+      ],
+      "file": "people/乔安.md"
+    },
+    {
+      "id": "P_SUN",
+      "name": "孙远",
+      "aliases": [
+        "孙远"
+      ],
+      "relations": [],
+      "file": "people/孙远.md"
+    },
+    {
+      "id": "P_WEI",
+      "name": "魏然",
+      "aliases": [
+        "魏然"
+      ],
+      "relations": [],
+      "file": "people/魏然.md"
+    },
+    {
+      "id": "P_GU",
+      "name": "顾言",
+      "aliases": [
+        "顾言"
+      ],
+      "relations": [
+        "顾问: 隐私隔离架构顾问"
+      ],
+      "file": "people/顾言.md"
+    },
+    {
+      "id": "P_HE",
+      "name": "何清",
+      "aliases": [
+        "何清"
+      ],
+      "relations": [
+        "顾问: 开源法务顾问"
+      ],
+      "file": "people/何清.md"
+    },
+    {
+      "id": "P_ZHENG",
+      "name": "郑教授",
+      "aliases": [
+        "郑教授"
+      ],
+      "relations": [
+        "顾问: 人机交互研究顾问"
+      ],
+      "file": "people/郑教授.md"
+    },
+    {
+      "id": "P_WU",
+      "name": "吴教授",
+      "aliases": [
+        "吴教授"
+      ],
+      "relations": [
+        "顾问: 知识图谱研究顾问"
+      ],
+      "file": "people/吴教授.md"
+    },
+    {
+      "id": "P_YAO",
+      "name": "姚博士",
+      "aliases": [
+        "姚博士"
+      ],
+      "relations": [
+        "顾问: 语气建模顾问"
+      ],
+      "file": "people/姚博士.md"
+    },
+    {
+      "id": "P_SHI",
+      "name": "施博士",
+      "aliases": [
+        "施博士"
+      ],
+      "relations": [],
+      "file": "people/施博士.md"
+    },
+    {
+      "id": "P_YE",
+      "name": "叶青",
+      "aliases": [
+        "叶青"
+      ],
+      "relations": [
+        "社区: 开源维护者"
+      ],
+      "file": "people/叶青.md"
+    },
+    {
+      "id": "P_GAO",
+      "name": "高远",
+      "aliases": [
+        "高远"
+      ],
+      "relations": [
+        "社区: Agent Skill 作者"
+      ],
+      "file": "people/高远.md"
+    },
+    {
+      "id": "P_YAN",
+      "name": "严峻",
+      "aliases": [
+        "严峻"
+      ],
+      "relations": [
+        "社区: Obsidian 生态作者"
+      ],
+      "file": "people/严峻.md"
+    },
+    {
+      "id": "P_LIANG",
+      "name": "梁夏",
+      "aliases": [
+        "梁夏"
+      ],
+      "relations": [],
+      "file": "people/梁夏.md"
+    },
+    {
+      "id": "P_CHENG",
+      "name": "程昱",
+      "aliases": [
+        "程昱"
+      ],
+      "relations": [],
+      "file": "people/程昱.md"
+    },
+    {
+      "id": "P_TIAN",
+      "name": "田野",
+      "aliases": [
+        "田野"
+      ],
+      "relations": [],
+      "file": "people/田野.md"
+    },
+    {
+      "id": "P_MO",
+      "name": "莫凡",
+      "aliases": [
+        "莫凡"
+      ],
+      "relations": [],
+      "file": "people/莫凡.md"
+    },
+    {
+      "id": "P_SHENY",
+      "name": "沈悠",
+      "aliases": [
+        "沈悠"
+      ],
+      "relations": [],
+      "file": "people/沈悠.md"
+    },
+    {
+      "id": "P_FAN",
+      "name": "范哲",
+      "aliases": [
+        "范哲"
+      ],
+      "relations": [],
+      "file": "people/范哲.md"
+    },
+    {
+      "id": "P_LUO",
+      "name": "罗茜",
+      "aliases": [
+        "罗茜"
+      ],
+      "relations": [],
+      "file": "people/罗茜.md"
+    },
+    {
+      "id": "P_SONG",
+      "name": "宋知",
+      "aliases": [
+        "宋知"
+      ],
+      "relations": [
+        "朋友: 前同事，中文 50 人图谱体验评审"
+      ],
+      "file": "people/宋知.md"
+    },
+    {
+      "id": "P_ZHANG",
+      "name": "张策",
+      "aliases": [
+        "张策"
+      ],
+      "relations": [
+        "朋友: 创业校友"
+      ],
+      "file": "people/张策.md"
+    },
+    {
+      "id": "P_YU",
+      "name": "余曼",
+      "aliases": [
+        "余曼"
+      ],
+      "relations": [],
+      "file": "people/余曼.md"
+    },
+    {
+      "id": "P_CAI",
+      "name": "蔡明",
+      "aliases": [
+        "蔡明"
+      ],
+      "relations": [
+        "朋友: 技术天使老友"
+      ],
+      "file": "people/蔡明.md"
+    },
+    {
+      "id": "P_REN",
+      "name": "任飞",
+      "aliases": [
+        "任飞"
+      ],
+      "relations": [
+        "朋友: 资深架构师老友"
+      ],
+      "file": "people/任飞.md"
+    }
+  ],
+  "topics": [
+    {
+      "topic": "architecture",
+      "count": 9,
+      "file": "topics/architecture.md"
+    },
+    {
+      "topic": "docs",
+      "count": 1,
+      "file": "topics/docs.md"
+    },
+    {
+      "topic": "ecosystem",
+      "count": 8,
+      "file": "topics/ecosystem.md"
+    },
+    {
+      "topic": "evals",
+      "count": 1,
+      "file": "topics/evals.md"
+    },
+    {
+      "topic": "graph-ui",
+      "count": 6,
+      "file": "topics/graph-ui.md"
+    },
+    {
+      "topic": "launch",
+      "count": 6,
+      "file": "topics/launch.md"
+    },
+    {
+      "topic": "licensing",
+      "count": 3,
+      "file": "topics/licensing.md"
+    },
+    {
+      "topic": "security",
+      "count": 7,
+      "file": "topics/security.md"
+    }
+  ]
+}

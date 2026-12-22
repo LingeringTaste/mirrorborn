@@ -1,0 +1,1508 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mirrorborn — Persona Knowledge Graph</title>
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --surface: #ffffff;
+    --surface-2: #faf9f6;
+    --surface-3: #f1eee8;
+    --border: rgba(28, 31, 38, 0.085);
+    --border-strong: rgba(28, 31, 38, 0.16);
+    --text: #1c1f26;
+    --muted: #616877;
+    --subtle: #8b92a1;
+    --accent: #4c6291;
+    --accent-soft: rgba(76, 98, 145, 0.085);
+    --accent-border: rgba(76, 98, 145, 0.28);
+    --jade: #2f7d68;
+    --jade-soft: rgba(47, 125, 104, 0.09);
+    --jade-border: rgba(47, 125, 104, 0.28);
+    --amber: #b87633;
+    --amber-soft: rgba(184, 118, 51, 0.09);
+    --amber-border: rgba(184, 118, 51, 0.28);
+    --radius: 11px;
+    --gap: 12px;
+    --pad: 18px;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%; width: 100%; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 14px; overflow: hidden; -webkit-font-smoothing: antialiased;
+  }
+  button, input { font: inherit; color: inherit; }
+
+  .ctrl {
+    border: 1px solid var(--border-strong); background: var(--surface-2); border-radius: 7px;
+    padding: 4px 10px; font-size: 12px; cursor: pointer; white-space: nowrap; transition: all .12s;
+  }
+  .ctrl:hover { border-color: var(--accent); color: var(--text); }
+  .ctrl.on { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+  .ctrl.delta-btn.on { background: var(--jade); border-color: var(--jade); color: #fff; }
+
+  .pill {
+    display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px;
+    border-radius: 999px; font-size: 11.5px; border: 1px solid var(--border);
+    background: var(--surface); cursor: pointer; white-space: nowrap; transition: all .12s;
+  }
+  .pill:hover { border-color: var(--accent-border); }
+  .pill.active { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); font-weight: 600; }
+  .pill .sw { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+  .badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+  .badge.new { background: var(--jade-soft); color: var(--jade); border: 1px solid var(--jade-border); }
+  .badge.upd { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+
+  /* Full-Height 46/54 Master-Detail Workspace (No Topbar Clutter) */
+  main.workspace {
+    height: 100vh; width: 100%; display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: var(--gap); padding: var(--gap); overflow: hidden;
+  }
+  @media (max-width: 960px) {
+    html, body { overflow: auto; }
+    main.workspace { height: auto; grid-template-columns: 1fr; overflow: visible; }
+    .graph-panel { min-height: 500px; }
+  }
+
+  .panel {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    display: flex; flex-direction: column; min-height: 0; min-width: 0; overflow: hidden;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  }
+  .panel-hd {
+    padding: 10px 14px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; flex-shrink: 0;
+  }
+  .panel-title { font-weight: 700; font-size: 13.5px; display: inline-flex; align-items: center; gap: 7px; }
+  .panel-title .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .sub { font-size: 11.5px; color: var(--muted); }
+
+  /* Left Graph Pane */
+  .graph-filters {
+    padding: 7px 14px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap; background: var(--surface-2); flex-shrink: 0;
+  }
+  .graph-wrap { position: relative; flex: 1; min-height: 0; width: 100%; overflow: hidden; }
+  .graph-wrap canvas { width: 100%; height: 100%; display: block; cursor: grab; }
+  .graph-legend {
+    padding: 7px 14px; border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    font-size: 11.5px; color: var(--muted); background: var(--surface-2); flex-shrink: 0;
+  }
+  .graph-legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .graph-legend i { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+
+  #deltaFloat {
+    position: absolute; top: 12px; right: 12px; width: min(310px, calc(100% - 24px));
+    max-height: 60%; overflow: auto;
+    background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(8px);
+    border: 1px solid var(--border-strong); border-radius: var(--radius);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.10); padding: 10px 12px; z-index: 20; display: none;
+  }
+  #deltaFloat h4 { margin: 0 0 8px; font-size: 13px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .df-item { padding: 6px 8px; border-radius: 7px; background: var(--surface-2); border-left: 2.5px solid var(--jade); margin-bottom: 6px; font-size: 12px; line-height: 1.45; }
+  .df-item.upd { border-left-color: var(--amber); }
+
+  /* Right Inspector Pane — Crystal-Clear 3-Level Editorial Hierarchy */
+  .hero {
+    padding: 16px var(--pad) 13px; border-bottom: 1px solid var(--border);
+    background: var(--surface); flex-shrink: 0; min-width: 0;
+  }
+  .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .hero-name { font-size: 20px; font-weight: 750; letter-spacing: -0.02em; display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+  .hero-summary { margin: 7px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--text); max-width: 78ch; }
+  .hero-meta { margin-top: 7px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .hero-tools { margin-top: 11px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .search-box {
+    flex: 1; min-width: 140px; padding: 6px 11px; border-radius: 8px;
+    border: 1px solid var(--border-strong); background: var(--surface-2); font-size: 13px; outline: none; transition: border-color .12s;
+  }
+  .search-box:focus { border-color: var(--accent); background: var(--surface); }
+
+  .inspector-body {
+    flex: 1; min-height: 0; min-width: 0; overflow-y: auto; overflow-x: hidden;
+    padding: 4px var(--pad) 24px;
+    display: flex; flex-direction: column;
+  }
+
+  /* LEVEL 1: Unmistakable Section Header (Tinted bar only, no redundant leading dot) */
+  .acc-sec {
+    padding: 16px 0 12px; border-bottom: 1px solid var(--border); min-width: 0; flex-shrink: 0;
+  }
+  .acc-sec:last-child { border-bottom: none; }
+  .acc-sec.delta-sec {
+    margin: 12px 0 4px; padding: 11px 14px; border-radius: 9px;
+    border: 1px solid var(--amber-border); background: var(--amber-soft);
+  }
+  .acc-hd {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    cursor: pointer; user-select: none; padding-bottom: 2px;
+  }
+  .acc-left { display: inline-flex; align-items: center; gap: 9px; min-width: 0; }
+  .acc-bar { width: 3.5px; height: 15px; border-radius: 2px; background: var(--accent); flex-shrink: 0; transition: opacity .15s; }
+  .acc-sec.collapsed .acc-bar { opacity: 0.35; }
+  .acc-sec.delta-sec .acc-bar { background: var(--amber); }
+  .acc-title { font-size: 14.5px; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+  .acc-cnt {
+    font-size: 11px; color: var(--muted); background: var(--surface-3);
+    padding: 1px 7px; border-radius: 999px; font-weight: 500;
+  }
+  .pop-link {
+    border: 1px solid transparent; background: transparent; padding: 3px 8px; border-radius: 6px;
+    font-size: 12px; color: var(--accent); cursor: pointer; white-space: nowrap; font-weight: 500;
+  }
+  .pop-link:hover { background: var(--accent-soft); border-color: var(--accent-border); }
+
+  .acc-body { margin-top: 8px; display: flex; flex-direction: column; min-width: 0; }
+  .acc-sec.collapsed .acc-body { display: none; }
+
+  /* LEVEL 2 (Light, Scannable Record Title) & Expandable Detail */
+  .rec-list { display: flex; flex-direction: column; }
+  .rec-row {
+    padding: 7px 8px; border-top: 1px solid var(--border); border-radius: 6px;
+    display: flex; flex-direction: column; gap: 0; transition: background .1s; cursor: pointer;
+  }
+  .rec-row:first-child { border-top: none; }
+  .rec-row:hover { background: var(--surface-2); }
+  .rec-row.is-new { border-left: 3px solid var(--jade); padding-left: 10px; }
+  .rec-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; }
+  .rec-title-wrap { display: inline-flex; align-items: center; gap: 7px; min-width: 0; flex: 1; }
+  .rec-chev { font-size: 9px; color: var(--subtle); flex-shrink: 0; transition: transform .14s ease; display: inline-block; width: 9px; }
+  .rec-row.expanded .rec-chev { transform: rotate(90deg); color: var(--accent); }
+  .rec-key {
+    font-size: 13px; font-weight: 400; color: #363c48;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .rec-row.expanded .rec-key { color: var(--accent); font-weight: 600; white-space: normal; }
+  .rec-meta { font-size: 11px; color: var(--subtle); white-space: nowrap; flex-shrink: 0; font-weight: 400; }
+  .rec-detail {
+    display: none; margin-top: 7px; padding-left: 16px;
+    flex-direction: column; gap: 6px;
+  }
+  .rec-row.expanded .rec-detail { display: flex; }
+  .rec-val { font-size: 13.5px; line-height: 1.65; color: var(--text); font-weight: 400; }
+  .rec-sublist {
+    margin: 2px 0 0; padding: 6px 0 2px 16px; border-left: 2px solid var(--border);
+    font-size: 12.5px; line-height: 1.6; color: var(--muted); list-style: disc;
+  }
+  .rec-sublist li { margin-bottom: 4px; }
+  .rec-sublist li:last-child { margin-bottom: 0; }
+  .quote {
+    margin-top: 4px; padding: 6px 10px; border-left: 2px solid var(--border-strong);
+    background: var(--surface-2); border-radius: 0 6px 6px 0;
+    font-size: 12px; color: var(--muted); line-height: 1.55;
+  }
+  .quote b { color: var(--text); font-weight: 600; }
+
+  /* Spacious, High-Contrast Reading Cards inside Pop-up Modal */
+  .modal-body .rec-list { gap: 12px; }
+  .modal-body .rec-row {
+    border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2);
+    padding: 13px 16px; cursor: pointer;
+  }
+  .modal-body .rec-row:hover { border-color: var(--border-strong); background: var(--surface); }
+  .modal-body .rec-row.expanded .rec-key { font-size: 14px; font-weight: 650; color: var(--text); }
+  .modal-body .rec-detail { margin-top: 9px; padding-left: 0; gap: 9px; }
+  .modal-body .rec-val { font-size: 13.5px; line-height: 1.7; color: var(--text); }
+  .modal-body .rec-sublist {
+    margin-top: 4px; padding: 8px 12px 8px 24px; border-left: 2.5px solid var(--accent-border);
+    background: var(--surface); border-radius: 0 7px 7px 0; color: var(--muted);
+  }
+  .modal-body .rec-sublist li { margin-bottom: 5px; }
+
+  /* Dyad tags strip */
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .tag-chip {
+    display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 6px;
+    background: var(--surface-3); color: var(--text); font-size: 12px;
+  }
+
+  /* Connected People — Adaptive single-line chips, ZERO name wrapping */
+  .rel-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 7px;
+  }
+  .rel-chip {
+    display: flex; align-items: center; gap: 8px; padding: 7px 10px;
+    border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2);
+    cursor: pointer; text-align: left; min-width: 0; transition: all .12s;
+  }
+  .rel-chip:hover { border-color: var(--accent-border); background: var(--accent-soft); }
+  .rel-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .rel-name { font-weight: 600; font-size: 13px; color: var(--text); white-space: nowrap; flex-shrink: 0; }
+  .rel-role {
+    font-size: 11.5px; color: var(--muted);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    min-width: 0; flex: 1; text-align: right;
+  }
+  .rel-chip.is-new { border-color: var(--jade-border); }
+
+  .delta-row { font-size: 12.5px; line-height: 1.55; color: var(--text); padding: 2px 0; }
+  .delta-row b { font-weight: 600; }
+  .group-footer {
+    margin-top: 8px; padding: 7px 10px; border-radius: 7px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    font-size: 12px; color: var(--accent); font-weight: 600;
+    cursor: pointer; text-align: center; transition: all .12s;
+  }
+  .group-footer:hover { background: var(--accent-soft); border-color: var(--accent-border); }
+  .empty { color: var(--subtle); padding: 6px 4px; font-size: 12.5px; }
+
+  /* Centered Pop-up Modal with Search + Scroll */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.36);
+    backdrop-filter: blur(4px); z-index: 100;
+    display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    width: min(880px, 94vw); max-height: 85vh; background: var(--surface);
+    border: 1px solid var(--border-strong); border-radius: 14px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.20);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .modal-hd {
+    padding: 14px 18px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0;
+  }
+  .modal-title { font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; }
+  .modal-tools {
+    padding: 9px 18px; border-bottom: 1px solid var(--border); background: var(--surface-2);
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex-shrink: 0;
+  }
+  .modal-body {
+    flex: 1; min-height: 0; overflow-y: auto; padding: 12px 18px 20px;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .close-btn {
+    border: 1px solid var(--border-strong); background: var(--surface-2); border-radius: 7px;
+    padding: 4px 10px; font-size: 12px; cursor: pointer;
+  }
+  .close-btn:hover { border-color: var(--accent); color: var(--accent); }
+</style>
+</head>
+<body>
+<main class="workspace">
+  <!-- LEFT: Interactive Multi-Circle Relationship Graph -->
+  <section class="panel graph-panel">
+    <div class="panel-hd">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <span class="panel-title"><span class="dot"></span><span id="graphTitle"></span></span>
+        <span class="sub" id="metaCounts"></span>
+      </div>
+      <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
+        <label class="sub" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer">
+          <input type="checkbox" id="chkThirdParty" checked />
+          <span id="lblThirdParty"></span>
+        </label>
+        <button class="ctrl" id="btnResetView"></button>
+        <button class="ctrl delta-btn" id="btnDeltaOnly" style="display:none"></button>
+        <button class="ctrl" id="btnLang">中文</button>
+      </div>
+    </div>
+    <div class="graph-filters" id="circleFilters"></div>
+    <div class="graph-wrap">
+      <canvas id="graphCanvas"></canvas>
+      <div id="deltaFloat"></div>
+    </div>
+    <div class="graph-legend" id="graphLegend"></div>
+  </section>
+
+  <!-- RIGHT: Full-Section Collapsible Person Inspector -->
+  <section class="panel inspector-panel">
+    <div class="hero" id="heroPane"></div>
+    <div class="inspector-body" id="inspectorBody"></div>
+  </section>
+</main>
+
+<!-- Pop-up Modal for Viewing Full Group with Search + Scroll -->
+<div class="modal-backdrop" id="groupModal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-hd">
+      <span class="modal-title" id="modalTitle"></span>
+      <button class="close-btn" id="btnCloseModal"></button>
+    </div>
+    <div class="modal-tools" id="modalTools"></div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+const DATA = /*DATA*/null;
+const DELTA = /*DELTA_DATA*/null;
+
+const CIRCLE_COLORS = {
+  owner:        '#262b36',
+  colleague:    '#53719e',
+  leadership:   '#676b9e',
+  collaborator: '#4a8580',
+  advisor:      '#b07a52',
+  community:    '#5e8766',
+  friend:       '#96697c',
+  family:       '#b56c64',
+  other:        '#7d8594'
+};
+const DELTA_COLORS = { new: '#2f7d68', upd: '#b87633' };
+
+const I18N = {
+  en: {
+    graphTitle: 'Mirrorborn Graph',
+    thirdParty: '3rd-party links',
+    resetView: 'Fit view',
+    deltaOnly: 'Highlight delta only',
+    allCircles: 'All',
+    backOwner: '← Owner',
+    ownerTag: 'Owner',
+    searchPlaceholder: 'Filter facts, people, rules, routines...',
+    foldAll: 'Fold all',
+    expandAll: 'Expand all',
+    secDelta: 'Delta Changes',
+    secDyad: 'Interaction & Relationship Style',
+    secFacts: 'Key Facts & Evidence',
+    secRelations: 'Connected People',
+    secRules: 'Voice & Decision Rules',
+    secRoutines: 'Routines & Habits',
+    secThreads: 'Active Threads',
+    secCommitments: 'Commitments & Calibrations',
+    secTrajectory: 'Trajectory & Episodes',
+    viewAll: 'View all',
+    showMore: () => 'View all',
+    close: 'Close (Esc)',
+    modalSearch: 'Search in this group...',
+    legendHint: 'Solid: direct · Dashed: 3rd-party · Click node again to deselect',
+    newTag: 'New', updTag: 'Changed',
+    empty: 'No matching items.',
+    closeness: 'Closeness',
+    warmth: 'Warmth',
+    registers: 'Registers',
+    address: 'Address',
+    lexicon: 'Private Lexicon',
+    activePeriods: 'Active Periods',
+    links: 'links',
+    people: 'people',
+    facts: 'facts',
+    circles: {
+      colleague: 'Colleagues', leadership: 'Leadership', collaborator: 'Collaborators',
+      advisor: 'Advisors', community: 'Community', friend: 'Friends', family: 'Family', other: 'Other'
+    },
+    clusters: { work: 'Work & Collaboration', external: 'Advisors & Partners', social: 'Community & Social' },
+    dims: {
+      work_career: 'Work & Career', '工作与职业': 'Work & Career',
+      projects: 'Projects', '项目与活动': 'Projects',
+      habits_preferences: 'Habits', '习惯与偏好': 'Habits', '兴趣与话题偏好': 'Interests',
+      lifestyle: 'Lifestyle', '生活方式': 'Lifestyle', '地点与出行': 'Travel & Location', '家庭与生活': 'Family & Life',
+      values: 'Values', '价值观': 'Values',
+      education: 'Education', '教育背景': 'Education',
+      general: 'General'
+    }
+  },
+  zh: {
+    graphTitle: 'Mirrorborn 人物图谱',
+    thirdParty: '他人连边',
+    resetView: '适配画布',
+    deltaOnly: '仅高亮增量',
+    allCircles: '全部',
+    backOwner: '← 回到本人',
+    ownerTag: '本人',
+    searchPlaceholder: '筛选事实、人物、规律、主线...',
+    foldAll: '全部折叠',
+    expandAll: '全部展开',
+    secDelta: '本次增量变化',
+    secDyad: '相处画像与沟通风格',
+    secFacts: '核心事实与证据',
+    secRelations: '关联人物',
+    secRules: '表达与沟通规律',
+    secRoutines: '日常规律与习惯',
+    secThreads: '进行中的主线',
+    secCommitments: '承诺约定与本人校准',
+    secTrajectory: '阶段轨迹',
+    viewAll: '查看全部',
+    showMore: () => '查看全部',
+    close: '关闭 (Esc)',
+    modalSearch: '在当前分组中搜索...',
+    legendHint: '实线：与本人直接相连 · 虚线：他人之间 · 再次点击节点取消选中',
+    newTag: '本次新增', updTag: '本次变化',
+    empty: '暂无匹配内容。',
+    closeness: '热络度',
+    warmth: '温度',
+    registers: '语域风格',
+    address: '称呼',
+    lexicon: '专属黑话 / 梗',
+    activePeriods: '活跃时段',
+    links: '条连边',
+    people: '人',
+    facts: '条事实',
+    circles: {
+      colleague: '同事 / 研发', leadership: '管理 / 决策', collaborator: '合作伙伴',
+      advisor: '顾问 / 导师', community: '社区', friend: '朋友', family: '家人', other: '其他'
+    },
+    clusters: { work: '工作 / 合作', external: '顾问 / 外部伙伴', social: '朋友 / 社区' },
+    dims: {
+      work_career: '工作与职业', '工作与职业': '工作与职业',
+      projects: '项目与活动', '项目与活动': '项目与活动',
+      habits_preferences: '习惯与偏好', '习惯与偏好': '习惯与偏好', '兴趣与话题偏好': '兴趣与话题偏好',
+      lifestyle: '生活方式', '生活方式': '生活方式', '地点与出行': '地点与出行', '家庭与生活': '家庭与生活',
+      values: '价值观', '价值观': '价值观',
+      education: '教育背景', '教育背景': '教育背景',
+      general: '综合'
+    }
+  }
+};
+
+function detectDefaultLang() {
+  const sample = (DATA?.people || []).slice(0, 8).map(p => (p.name || '') + (p.summary || '')).join('');
+  const cjk = (sample.match(/[\u4e00-\u9fff]/g) || []).length;
+  return cjk > 10 ? 'zh' : 'en';
+}
+
+const state = {
+  lang: detectDefaultLang(),
+  circle: 'all',
+  showThirdParty: true,
+  deltaOnly: false,
+  selectedId: null,
+  hoverId: null,
+  query: '',
+  collapsed: {},
+  modal: null,
+  cam: { x: 0, y: 0, k: 1 },
+  drag: null
+};
+
+const people = (DATA?.people || []).map(p => ({ ...p }));
+const claims = (DATA?.claims || []).map(c => ({ ...c }));
+const rules = (DATA?.rules || []).map(r => ({ ...r }));
+const dyadByPerson = new Map((DATA?.dyads || []).map(d => [d.person, d]));
+const byId = new Map(people.map(p => [p.id, p]));
+const owner = people.find(p => p.owner || p.is_owner) || people[0];
+
+function normCircle(p) {
+  if (p.owner || p.is_owner) return 'owner';
+  const rels = p.rel || p.relation_to_owner || [];
+  const t = String(rels[0]?.type || '').toLowerCase();
+  if (t.includes('colleague') || t.includes('team') || t.includes('engineer') || t.includes('同事') || t.includes('研发') || t.includes('员工') || t.includes('工作')) return 'colleague';
+  if (t.includes('lead') || t.includes('manager') || t.includes('exec') || t.includes('founder') || t.includes('管理') || t.includes('老板') || t.includes('上司') || t.includes('合伙')) return 'leadership';
+  if (t.includes('collab') || t.includes('partner') || t.includes('vendor') || t.includes('合作') || t.includes('伙伴') || t.includes('客户')) return 'collaborator';
+  if (t.includes('advisor') || t.includes('mentor') || t.includes('counsel') || t.includes('investor') || t.includes('顾问') || t.includes('导师') || t.includes('老师') || t.includes('教授')) return 'advisor';
+  if (t.includes('community') || t.includes('oss') || t.includes('maintainer') || t.includes('社区') || t.includes('开源') || t.includes('群')) return 'community';
+  if (t.includes('friend') || t.includes('classmate') || t.includes('朋友') || t.includes('同学') || t.includes('室友') || t.includes('闺蜜')) return 'friend';
+  if (t.includes('family') || t.includes('spouse') || t.includes('parent') || t.includes('家人') || t.includes('亲属') || t.includes('伴侣') || t.includes('妻子') || t.includes('丈夫')) return 'family';
+  return 'other';
+}
+people.forEach(p => { p._circle = normCircle(p); });
+
+/* Build edges */
+const edges = [];
+const edgeKey = new Set();
+function addEdge(a, b, label, thirdParty, claimId) {
+  if (!byId.has(a) || !byId.has(b) || a === b) return;
+  const k = [a, b].sort().join('::');
+  if (edgeKey.has(k)) return;
+  edgeKey.add(k);
+  edges.push({ a, b, label: label || '', thirdParty: !!thirdParty, claimId: claimId || null });
+}
+if (owner) {
+  people.forEach(p => {
+    if (p.id !== owner.id) {
+      const rels = p.rel || p.relation_to_owner || [];
+      addEdge(owner.id, p.id, rels[0]?.label || rels[0]?.type || '', false, null);
+    }
+  });
+}
+claims.filter(c => c.kind === 'relation').forEach(c => {
+  const s = c.s || c.subject;
+  const o = c.o || c.object;
+  if (s && o) {
+    const isThird = owner ? (s !== owner.id && o !== owner.id) : true;
+    addEdge(s, o, c.value || c.pred || c.predicate || '', isThird, c.id);
+  }
+});
+
+/* Delta index */
+const deltaNewPeople = new Set(DELTA?.new_people || []);
+const deltaChangedNodes = new Map(Object.entries(DELTA?.changed_nodes || {}));
+const deltaNewClaims = new Set(DELTA?.new_claims || []);
+const hasDelta = !!(DELTA && (deltaNewPeople.size || deltaChangedNodes.size || deltaNewClaims.size));
+
+function isDeltaNode(id) { return deltaNewPeople.has(id) || deltaChangedNodes.has(id); }
+function isDeltaEdge(e) {
+  if (e.claimId && deltaNewClaims.has(e.claimId)) return true;
+  if (deltaNewPeople.has(e.a) || deltaNewPeople.has(e.b)) return true;
+  return false;
+}
+
+/* Organic force-directed layout with 3 soft cluster gravity wells + golden-angle seed + label-width repulsion */
+const SOFT_AREAS = [
+  { key: 'work',     x:  230, y: -150, color: '#53719e' },
+  { key: 'external', x: -230, y: -100, color: '#b07a52' },
+  { key: 'social',   x:   80, y:  240, color: '#5e8766' }
+];
+const factCountByPerson = new Map();
+claims.filter(c => c.kind !== 'relation').forEach(c => {
+  const s = c.s || c.subject;
+  if (s) factCountByPerson.set(s, (factCountByPerson.get(s) || 0) + 1);
+});
+
+const nodes = [];
+function buildLayout() {
+  nodes.length = 0;
+  const clusterFor = (circle) => {
+    if (circle === 'colleague' || circle === 'leadership' || circle === 'collaborator') return 'work';
+    if (circle === 'advisor' || circle === 'family' || circle === 'other') return 'external';
+    return 'social';
+  };
+  const areaByKey = Object.fromEntries(SOFT_AREAS.map(a => [a.key, a]));
+  const softCounts = {};
+
+  people.forEach(p => {
+    const isOwn = owner && p.id === owner.id;
+    const cl = isOwn ? 'center' : clusterFor(p._circle);
+    const anchor = isOwn ? null : areaByKey[cl];
+    const fc = factCountByPerson.get(p.id) || 0;
+    const hasDyad = dyadByPerson.has(p.id);
+    const r = isOwn ? 13 : 4.5 + Math.min(8.5, Math.sqrt(fc + (hasDyad ? 4 : 0)) * 1.45);
+    let x = 0, y = 0;
+    if (!isOwn) {
+      const k = anchor ? anchor.key : 'free';
+      const j = softCounts[k] || 0;
+      softCounts[k] = j + 1;
+      const theta = j * 2.399963;
+      const rad = anchor ? (38 + Math.sqrt(j) * 28) : (300 + (j % 5) * 24);
+      x = (anchor?.x || 0) + Math.cos(theta) * rad;
+      y = (anchor?.y || 0) + Math.sin(theta) * rad;
+    }
+    const nm = String(p.display || p.display_name || p.name || p.id || '');
+    let lw = 0;
+    for (const ch of nm.slice(0, 16)) lw += /[\u4e00-\u9fff]/.test(ch) ? 11.5 : 6.6;
+    if (deltaNewPeople.has(p.id)) lw += 34;
+    else if ((deltaChangedNodes.get(p.id) || []).length) lw += 24;
+    nodes.push({ id: p.id, p, x, y, vx: 0, vy: 0, r, cluster: cl, anchor, labelWidth: Math.min(140, lw) + r + 10, fc, hasDyad });
+  });
+
+  const nMap = new Map(nodes.map(n => [n.id, n]));
+  const simLinks = edges.map(e => ({
+    a: nMap.get(e.a), b: nMap.get(e.b),
+    isOwner: owner ? (e.a === owner.id || e.b === owner.id) : false
+  })).filter(l => l.a && l.b);
+
+  /* Run deterministic force-directed settling (same organic physics as original graph_view) */
+  const LAYOUT = { softening: 16, maxStep: 12, damping: 0.6 };
+  let alpha = 1.0;
+  const steps = people.length > 120 ? 130 : 180;
+  for (let s = 0; s < steps; s++) {
+    /* 1. Label-width AABB repulsion */
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
+      for (let j = i + 1; j < nodes.length; j++) {
+        const b = nodes[j];
+        const ac = a.x + a.labelWidth * 0.5, bc = b.x + b.labelWidth * 0.5;
+        const dx = bc - ac, dy = b.y - a.y;
+        const ox = (a.labelWidth + b.labelWidth) * 0.5 + 6 - Math.abs(dx);
+        const oy = 22 - Math.abs(dy);
+        if (ox > 0 && oy > 0) {
+          if (oy < ox) {
+            const f = (dy >= 0 ? 1 : -1) * oy * 0.13 * alpha;
+            a.vy -= f; b.vy += f;
+          } else {
+            const f = (dx >= 0 ? 1 : -1) * ox * 0.10 * alpha;
+            a.vx -= f; b.vx += f;
+          }
+        }
+      }
+    }
+    /* 2. Inverse-square node repulsion */
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
+      for (let j = i + 1; j < nodes.length; j++) {
+        const b = nodes[j];
+        let dx = b.x - a.x, dy = b.y - a.y, d2 = dx * dx + dy * dy;
+        if (d2 < 0.0001) {
+          const ang = (i * 131 + j * 71) * 2.399963;
+          dx = Math.cos(ang); dy = Math.sin(ang); d2 = 1;
+        }
+        if (d2 > 95000) continue;
+        const f = (920 / (d2 + LAYOUT.softening * LAYOUT.softening)) * alpha;
+        const d = Math.sqrt(d2);
+        a.vx -= (dx / d) * f; a.vy -= (dy / d) * f;
+        b.vx += (dx / d) * f; b.vy += (dy / d) * f;
+      }
+    }
+    /* 3. Spring attraction along edges (3rd-party links pull connected clusters organically!) */
+    for (let i = 0; i < simLinks.length; i++) {
+      const l = simLinks[i];
+      const L = l.isOwner ? 245 : 78;
+      const dx = l.b.x - l.a.x, dy = l.b.y - l.a.y;
+      const d = Math.hypot(dx, dy) || 1;
+      const f = ((d - L) / d) * (l.isOwner ? 0.004 : 0.045) * alpha;
+      l.a.vx += dx * f; l.a.vy += dy * f;
+      l.b.vx -= dx * f; l.b.vy -= dy * f;
+    }
+    /* 4. Soft cluster gravity + velocity integration */
+    for (let i = 0; i < nodes.length; i++) {
+      const n = nodes[i];
+      if (owner && n.id === owner.id) { n.x = 0; n.y = 0; n.vx = 0; n.vy = 0; continue; }
+      if (n.anchor) {
+        n.vx += (n.anchor.x - n.x) * 0.009 * alpha;
+        n.vy += (n.anchor.y - n.y) * 0.009 * alpha;
+      } else {
+        n.vx -= n.x * 0.0004 * alpha;
+        n.vy -= n.y * 0.0004 * alpha;
+      }
+      n.vx *= LAYOUT.damping; n.vy *= LAYOUT.damping;
+      const sp = Math.hypot(n.vx, n.vy);
+      if (sp > LAYOUT.maxStep) { n.vx *= LAYOUT.maxStep / sp; n.vy *= LAYOUT.maxStep / sp; }
+      n.x += n.vx; n.y += n.vy;
+    }
+    alpha *= 0.985;
+  }
+}
+buildLayout();
+const nodeById = new Map(nodes.map(n => [n.id, n]));
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+function t() { return I18N[state.lang]; }
+function displayName(p) { return p?.display || p?.display_name || p?.name || p?.id || ''; }
+function fmtTime(tm) {
+  if (!tm) return '';
+  if (typeof tm === 'string') return tm;
+  if (typeof tm === 'object') return tm.at || tm.start || tm.date || tm.period || '';
+  return String(tm);
+}
+
+/* Header & Filter Pills */
+function renderChrome() {
+  const L = t();
+  document.getElementById('graphTitle').textContent = L.graphTitle;
+  const totalFacts = claims.filter(c => c.kind !== 'relation').length;
+  document.getElementById('metaCounts').textContent = `${people.length} ${L.people} · ${totalFacts} ${L.facts}` + (DELTA?.version ? ` · Δ ${DELTA.version}` : '');
+  document.getElementById('lblThirdParty').textContent = L.thirdParty;
+  document.getElementById('btnResetView').textContent = L.resetView;
+  document.getElementById('btnLang').textContent = state.lang === 'en' ? '中文' : 'EN';
+
+  const btnDelta = document.getElementById('btnDeltaOnly');
+  if (hasDelta) {
+    btnDelta.style.display = 'inline-block';
+    btnDelta.textContent = L.deltaOnly;
+    btnDelta.classList.toggle('on', state.deltaOnly);
+  } else {
+    btnDelta.style.display = 'none';
+  }
+
+  const counts = {};
+  people.forEach(p => { if (p._circle !== 'owner') counts[p._circle] = (counts[p._circle] || 0) + 1; });
+  const cf = document.getElementById('circleFilters');
+  let html = `<button class="pill ${state.circle === 'all' ? 'active' : ''}" data-c="all">${esc(L.allCircles)} (${people.length})</button>`;
+  Object.entries(counts).sort((a, b) => b[1] - a[1]).forEach(([c, n]) => {
+    const col = CIRCLE_COLORS[c] || CIRCLE_COLORS.other;
+    html += `<button class="pill ${state.circle === c ? 'active' : ''}" data-c="${c}"><span class="sw" style="background:${col}"></span>${esc(L.circles[c] || c)} (${n})</button>`;
+  });
+  cf.innerHTML = html;
+  cf.querySelectorAll('.pill').forEach(b => b.onclick = () => {
+    state.circle = b.dataset.c;
+    renderChrome();
+    drawGraph();
+  });
+
+  const leg = document.getElementById('graphLegend');
+  leg.innerHTML = `<span>${esc(L.legendHint)}</span>` + (hasDelta
+    ? `<span><i style="background:${DELTA_COLORS.new}"></i>${esc(L.newTag)}</span><span><i style="background:${DELTA_COLORS.upd}"></i>${esc(L.updTag)}</span>`
+    : '');
+}
+
+/* Canvas Graph Rendering */
+const canvas = document.getElementById('graphCanvas');
+const ctx = canvas.getContext('2d');
+
+function fitView() {
+  const rect = canvas.parentElement.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  nodes.forEach(n => {
+    minX = Math.min(minX, n.x - 45); maxX = Math.max(maxX, n.x + 45);
+    minY = Math.min(minY, n.y - 40); maxY = Math.max(maxY, n.y + 40);
+  });
+  const w = Math.max(200, maxX - minX), h = Math.max(200, maxY - minY);
+  const k = Math.min((rect.width * 0.90) / w, (rect.height * 0.90) / h, 1.5);
+  state.cam.k = k;
+  state.cam.x = rect.width / 2 - ((minX + maxX) / 2) * k;
+  state.cam.y = rect.height / 2 - ((minY + maxY) / 2) * k;
+}
+
+function toWorld(sx, sy) {
+  return { x: (sx - state.cam.x) / state.cam.k, y: (sy - state.cam.y) / state.cam.k };
+}
+function nodeVisible(n) {
+  if (state.circle === 'all') return true;
+  if (owner && n.id === owner.id) return true;
+  return n.p._circle === state.circle;
+}
+function hexAlpha(hex, a) {
+  const h = hex.replace('#', '');
+  const r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
+  return `rgba(${r},${g},${b},${a})`;
+}
+
+function drawGraph() {
+  const rect = canvas.parentElement.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const cw = Math.max(1, Math.round(rect.width * dpr));
+  const ch = Math.max(1, Math.round(rect.height * dpr));
+  if (canvas.width !== cw || canvas.height !== ch) {
+    canvas.width = cw;
+    canvas.height = ch;
+  }
+  ctx.save();
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, rect.width, rect.height);
+
+  const L = t();
+  ctx.translate(state.cam.x, state.cam.y);
+  ctx.scale(state.cam.k, state.cam.k);
+
+  /* Soft fixed cluster zones (clean, non-overlapping background ambiance) */
+  SOFT_AREAS.forEach(cd => {
+    const pts = nodes.filter(n => n.cluster === cd.key && nodeVisible(n));
+    if (!pts.length) return;
+    ctx.save();
+    ctx.beginPath();
+    ctx.ellipse(cd.x, cd.y, 215, 175, 0, 0, Math.PI * 2);
+    ctx.fillStyle = hexAlpha(cd.color, 0.036);
+    ctx.fill();
+    ctx.font = `600 ${Math.max(10.5, 11.5 / Math.sqrt(state.cam.k))}px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif`;
+    ctx.fillStyle = hexAlpha(cd.color, 0.58);
+    ctx.textAlign = 'center';
+    ctx.fillText(L.clusters[cd.key] || cd.key, cd.x, cd.y - 155);
+    ctx.restore();
+  });
+
+  const focusId = state.hoverId || state.selectedId;
+  const connectedToFocus = new Set();
+  if (focusId) {
+    connectedToFocus.add(focusId);
+    edges.forEach(e => {
+      if (e.a === focusId) connectedToFocus.add(e.b);
+      if (e.b === focusId) connectedToFocus.add(e.a);
+    });
+  }
+
+  /* Hairline Edges */
+  const denseGraph = people.length > 80;
+  edges.forEach(e => {
+    if (e.thirdParty && !state.showThirdParty) return;
+    const na = nodeById.get(e.a), nb = nodeById.get(e.b);
+    if (!na || !nb || !nodeVisible(na) || !nodeVisible(nb)) return;
+    const isD = isDeltaEdge(e);
+    const isFoc = focusId && (e.a === focusId || e.b === focusId);
+    let alpha = denseGraph ? 0.06 : 0.13;
+    let width = 0.85;
+    let stroke = 'rgba(38,43,54,0.18)';
+
+    if (state.deltaOnly) {
+      alpha = isD ? 0.80 : 0.03;
+      width = isD ? 1.65 : 0.65;
+      if (isD) stroke = DELTA_COLORS.new;
+    } else if (isFoc) {
+      alpha = 0.78;
+      width = 1.65;
+      stroke = isD && hasDelta ? DELTA_COLORS.new : (e.thirdParty ? '#586377' : '#4c6291');
+    } else if (focusId) {
+      alpha = 0.035;
+      width = 0.65;
+    } else if (isD && hasDelta) {
+      alpha = 0.45;
+      width = 1.2;
+      stroke = DELTA_COLORS.new;
+    }
+
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = width / state.cam.k;
+    if (e.thirdParty) ctx.setLineDash([3.5 / state.cam.k, 3.5 / state.cam.k]);
+    ctx.beginPath();
+    ctx.moveTo(na.x, na.y);
+    ctx.lineTo(nb.x, nb.y);
+    ctx.stroke();
+    ctx.restore();
+  });
+
+  /* Nodes */
+  nodes.forEach(n => {
+    if (!nodeVisible(n)) return;
+    const col = CIRCLE_COLORS[n.p._circle] || CIRCLE_COLORS.other;
+    const isSel = n.id === state.selectedId;
+    const isHov = n.id === state.hoverId;
+    const isNew = deltaNewPeople.has(n.id);
+    const chgCount = (deltaChangedNodes.get(n.id) || []).length;
+    const isD = isNew || chgCount > 0;
+    const rad = isSel ? n.r * 1.22 : isHov ? n.r * 1.1 : n.r;
+
+    let alpha = 1;
+    if (state.deltaOnly) alpha = isD ? 1 : 0.14;
+    else if (focusId && !connectedToFocus.has(n.id)) alpha = 0.16;
+
+    ctx.save();
+    ctx.globalAlpha = alpha;
+
+    if (isSel) {
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, rad + 9, 0, Math.PI * 2);
+      ctx.fillStyle = hexAlpha(col, 0.18);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, rad + 3.8, 0, Math.PI * 2);
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 2.1 / state.cam.k;
+      ctx.stroke();
+    } else if (hasDelta && isD) {
+      const dc = isNew ? DELTA_COLORS.new : DELTA_COLORS.upd;
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, rad + 4.2, 0, Math.PI * 2);
+      ctx.fillStyle = hexAlpha(dc, 0.13);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, rad + 2.3, 0, Math.PI * 2);
+      ctx.strokeStyle = dc;
+      ctx.lineWidth = 1.4 / state.cam.k;
+      ctx.stroke();
+    }
+
+    ctx.beginPath();
+    ctx.arc(n.x, n.y, rad, 0, Math.PI * 2);
+    ctx.fillStyle = col;
+    ctx.fill();
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = (isSel ? 2.2 : 1.3) / state.cam.k;
+    ctx.stroke();
+
+    const isImportant = n.hasDyad || n.fc > 3;
+    const showLabel = isSel || isHov || (owner && n.id === owner.id) || (hasDelta && isD) ||
+      (focusId && connectedToFocus.has(n.id)) ||
+      (!denseGraph) ||
+      (denseGraph && (state.cam.k >= 1.35 || isImportant));
+    if (showLabel) {
+      const rawName = displayName(n.p);
+      const label = (isSel || isHov || rawName.length <= 16) ? rawName : rawName.slice(0, 15) + '…';
+      const fs = Math.max(10, (isSel ? 12.2 : (owner && n.id === owner.id) ? 12.2 : 11) / Math.sqrt(state.cam.k));
+      ctx.font = `${isSel ? 700 : (isHov || (owner && n.id === owner.id)) ? 600 : 500} ${fs}px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif`;
+      const lx = n.x + rad + 5 / state.cam.k;
+      const ly = n.y + fs * 0.35;
+      const tw = ctx.measureText(label).width;
+      if (isSel || isHov) {
+        const padX = 5 / state.cam.k, padY = 2.5 / state.cam.k;
+        ctx.fillStyle = 'rgba(255,255,255,0.96)';
+        ctx.beginPath();
+        ctx.roundRect(lx - padX, ly - fs + 1.5 - padY, tw + padX * 2, fs + padY * 2, 4 / state.cam.k);
+        ctx.fill();
+        if (isSel) {
+          ctx.strokeStyle = hexAlpha(col, 0.45);
+          ctx.lineWidth = 1 / state.cam.k;
+          ctx.stroke();
+        }
+      }
+      ctx.fillStyle = '#1c1f26';
+      ctx.textAlign = 'left';
+      ctx.fillText(label, lx, ly);
+
+      /* Draw crisp pill badge next to name for Delta NEW / +N instead of raw "+new" text */
+      if (hasDelta && (isNew || chgCount > 0)) {
+        const badgeTxt = isNew ? (state.lang === 'zh' ? '新' : 'NEW') : `+${chgCount}`;
+        const badgeCol = isNew ? DELTA_COLORS.new : DELTA_COLORS.upd;
+        const bfs = Math.max(8.5, 9 / Math.sqrt(state.cam.k));
+        ctx.font = `700 ${bfs}px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif`;
+        const btw = ctx.measureText(badgeTxt).width;
+        const bpx = 4.5 / state.cam.k, bpy = 1.8 / state.cam.k;
+        const bx = lx + tw + 6 / state.cam.k;
+        const bh = bfs + bpy * 2;
+        const by = n.y - bh * 0.5;
+        ctx.fillStyle = hexAlpha(badgeCol, 0.14);
+        ctx.beginPath();
+        ctx.roundRect(bx, by, btw + bpx * 2, bh, bh * 0.5);
+        ctx.fill();
+        ctx.strokeStyle = hexAlpha(badgeCol, 0.45);
+        ctx.lineWidth = 0.85 / state.cam.k;
+        ctx.stroke();
+        ctx.fillStyle = badgeCol;
+        ctx.textAlign = 'left';
+        ctx.fillText(badgeTxt, bx + bpx, by + bh - bpy - 1 / state.cam.k);
+      }
+    }
+    ctx.restore();
+  });
+
+  ctx.restore();
+}
+
+function hitTest(sx, sy) {
+  const w = toWorld(sx, sy);
+  for (let i = nodes.length - 1; i >= 0; i--) {
+    const n = nodes[i];
+    if (!nodeVisible(n)) continue;
+    const dx = w.x - n.x, dy = w.y - n.y;
+    const hitR = n.r + 9;
+    if (dx * dx + dy * dy <= hitR * hitR) return n;
+  }
+  return null;
+}
+
+function showDeltaFloat(id) {
+  const box = document.getElementById('deltaFloat');
+  if (!hasDelta || !id || !isDeltaNode(id)) { box.style.display = 'none'; return; }
+  const p = byId.get(id);
+  const L = t();
+  const isNew = deltaNewPeople.has(id);
+  const items = deltaChangedNodes.get(id) || [];
+  let html = `<h4><span>${esc(displayName(p))}</span><span class="badge ${isNew ? 'new' : 'upd'}">${esc(isNew ? L.newTag : L.updTag)}</span></h4>`;
+  if (isNew && !items.length) html += `<div class="df-item">${esc(p.summary || '')}</div>`;
+  items.forEach(it => {
+    html += `<div class="df-item ${isNew ? '' : 'upd'}"><b>${esc(it.label || it.type || '')}</b>${it.detail ? `<br>${esc(it.detail)}` : ''}</div>`;
+  });
+  box.innerHTML = html;
+  box.style.display = 'block';
+}
+
+/* Canvas Interactions */
+canvas.addEventListener('mousedown', e => {
+  const rect = canvas.getBoundingClientRect();
+  state.drag = { x: e.clientX - rect.left, y: e.clientY - rect.top, camX: state.cam.x, camY: state.cam.y, moved: false };
+  canvas.style.cursor = 'grabbing';
+});
+window.addEventListener('mousemove', e => {
+  const rect = canvas.getBoundingClientRect();
+  const sx = e.clientX - rect.left, sy = e.clientY - rect.top;
+  if (state.drag) {
+    const dx = sx - state.drag.x, dy = sy - state.drag.y;
+    if (Math.abs(dx) + Math.abs(dy) > 8) state.drag.moved = true;
+    if (state.drag.moved) {
+      state.cam.x = state.drag.camX + dx;
+      state.cam.y = state.drag.camY + dy;
+      drawGraph();
+    }
+    return;
+  }
+  if (sx >= 0 && sy >= 0 && sx <= rect.width && sy <= rect.height) {
+    const hit = hitTest(sx, sy);
+    const nid = hit ? hit.id : null;
+    if (nid !== state.hoverId) {
+      state.hoverId = nid;
+      canvas.style.cursor = nid ? 'pointer' : 'grab';
+      showDeltaFloat(nid);
+      drawGraph();
+    }
+  }
+});
+window.addEventListener('mouseup', e => {
+  if (!state.drag) return;
+  const moved = state.drag.moved;
+  state.drag = null;
+  canvas.style.cursor = state.hoverId ? 'pointer' : 'grab';
+  if (!moved) {
+    const rect = canvas.getBoundingClientRect();
+    const hit = hitTest(e.clientX - rect.left, e.clientY - rect.top);
+    if (hit) {
+      state.selectedId = (state.selectedId === hit.id) ? null : hit.id;
+      renderInspector();
+      drawGraph();
+    } else if (state.selectedId !== null) {
+      state.selectedId = null;
+      renderInspector();
+      drawGraph();
+    }
+  }
+});
+canvas.addEventListener('wheel', e => {
+  e.preventDefault();
+  const rect = canvas.getBoundingClientRect();
+  const sx = e.clientX - rect.left, sy = e.clientY - rect.top;
+  const factor = e.deltaY < 0 ? 1.11 : 0.90;
+  const nk = Math.max(0.30, Math.min(4.0, state.cam.k * factor));
+  state.cam.x = sx - (sx - state.cam.x) * (nk / state.cam.k);
+  state.cam.y = sy - (sy - state.cam.y) * (nk / state.cam.k);
+  state.cam.k = nk;
+  drawGraph();
+}, { passive: false });
+
+/* Full Data Accessor — safely handles Object life_sources, dyads, profileRulePool, trajectory */
+function getPersonContext(p) {
+  const pid = p.id;
+  const q = state.query.trim().toLowerCase();
+  const matchQ = (str) => !q || String(str || '').toLowerCase().includes(q);
+
+  const facts = claims.filter(c => c.kind !== 'relation' && ((c.s || c.subject) === pid || (c.o || c.object) === pid))
+    .filter(c => matchQ((c.pred || '') + ' ' + (c.value || '') + ' ' + (c.dim || '') + ' ' + ((c.ev || []).map(e => e.quote || e.text || '').join(' '))));
+
+  const rels = edges.filter(e => e.a === pid || e.b === pid).map(e => {
+    const other = byId.get(e.a === pid ? e.b : e.a);
+    return { other, label: e.label, thirdParty: e.thirdParty, isNew: isDeltaEdge(e) };
+  }).filter(r => r.other && matchQ(displayName(r.other) + ' ' + (r.label || '') + ' ' + (r.other.summary || '')));
+
+  /* Rules: use composed pool if available, else owner gets all DATA.rules */
+  let rawRules = [];
+  if (DATA?.profileRuleRefs?.[pid] && DATA?.profileRulePool) {
+    rawRules = DATA.profileRuleRefs[pid].map(h => DATA.profileRulePool[h]).filter(Boolean);
+  } else if (owner && pid === owner.id) {
+    rawRules = rules;
+  }
+  const personRules = rawRules.filter(r => matchQ((r.title || '') + ' ' + (r.principle || r.body || r.rule || '') + ' ' + ((r.claims || r.subclaims || []).map(x => typeof x === 'string' ? x : (x.text || '')).join(' '))));
+
+  /* life_sources: handle Object {routines, threads, commitments, owner_calibrations} AND legacy Array */
+  const ls = p.life_sources;
+  let routines = [], threads = [], commitments = [];
+  if (Array.isArray(ls)) {
+    routines = ls;
+  } else if (ls && typeof ls === 'object') {
+    routines = Array.isArray(ls.routines) ? ls.routines : [];
+    threads = Array.isArray(ls.threads) ? ls.threads : [];
+    const c1 = Array.isArray(ls.commitments) ? ls.commitments : [];
+    const c2 = Array.isArray(ls.owner_calibrations) ? ls.owner_calibrations : [];
+    commitments = [...c1, ...c2];
+  }
+  routines = routines.filter(x => matchQ((x.summary || x.name || '') + ' ' + (x.frequency || '') + ' ' + (x.validity || '')));
+  threads = threads.filter(x => matchQ((x.title || x.subject || '') + ' ' + (x.summary || '') + ' ' + (x.latest_source_state || '')));
+  commitments = commitments.filter(x => matchQ((x.summary || x.text || '') + ' ' + (x.kind || '') + ' ' + fmtTime(x.time)));
+
+  const dyad = dyadByPerson.get(pid) || null;
+  const traj = p.trajectory && Array.isArray(p.trajectory.episodes) ? p.trajectory : null;
+
+  return { facts, rels, personRules, routines, threads, commitments, dyad, traj };
+}
+
+/* Row Renderers — Compact Title-Only by default (click row to expand inline); Modal opens as spacious reading cards */
+function fmtScalar(v) {
+  if (v === null || v === undefined) return '';
+  if (typeof v === 'string' || typeof v === 'number') return String(v).trim();
+  if (typeof v === 'object') return fmtTime(v);
+  return '';
+}
+
+function smartTitle(primary, fallback) {
+  let p = String(primary || '').trim();
+  const isRawId = !p || /^(rt|th|cm|cal|r|f|c|id)[_-]?\d+$/i.test(p) || /^life\.[a-z_]+\./i.test(p);
+  if (!isRawId) return p;
+  const f = String(fallback || '').trim().replace(/\s+/g, ' ');
+  if (f) {
+    const cut = f.split(/[。！？.!?\n；;]/)[0].trim();
+    return cut.length > 36 ? cut.slice(0, 36) + '…' : cut;
+  }
+  return p.replace(/^life\.[a-z_]+\./i, '').replace(/_/g, ' ') || 'Record';
+}
+
+function renderQuote(evList) {
+  const ev = (evList || [])[0];
+  if (!ev) return '';
+  const qt = ev.quote || ev.text || '';
+  if (!qt) return '';
+  return `<div class="quote">${ev.who ? `<b>${esc(ev.who)}</b>: ` : ''}${esc(qt)}</div>`;
+}
+
+function renderFactRow(c, expanded) {
+  const L = t();
+  const isNew = deltaNewClaims.has(c.id);
+  const dimLabel = L.dims[c.dim] || (typeof c.dim === 'string' ? c.dim : '');
+  const meta = [dimLabel, fmtTime(c.time)].filter(Boolean).join(' · ');
+  const title = smartTitle(c.pred || c.predicate, c.value);
+  return `<div class="rec-row ${isNew ? 'is-new' : ''} ${expanded ? 'expanded' : ''}" data-rec-toggle="1">
+    <div class="rec-head">
+      <span class="rec-title-wrap"><span class="rec-chev">▸</span><span class="rec-key">${esc(title)}</span></span>
+      ${meta ? `<span class="rec-meta">${esc(meta)}</span>` : ''}
+    </div>
+    <div class="rec-detail">
+      <div class="rec-val">${esc(c.value || '')}</div>
+      ${renderQuote(c.ev || c.evidence)}
+    </div>
+  </div>`;
+}
+
+function renderRelChip(r) {
+  const col = CIRCLE_COLORS[r.other._circle] || CIRCLE_COLORS.other;
+  return `<button class="rel-chip ${r.isNew ? 'is-new' : ''}" data-jump="${esc(r.other.id)}" title="${esc(displayName(r.other))}${r.label ? ' — ' + esc(r.label) : ''}">
+    <span class="rel-dot" style="background:${col}"></span>
+    <span class="rel-name">${esc(displayName(r.other))}</span>
+    <span class="rel-role">${esc(r.label || '')}</span>
+  </button>`;
+}
+
+function renderRuleRow(r, expanded) {
+  const subs = (r.claims || r.subclaims || []).slice(0, expanded ? 12 : 4);
+  const bodyTxt = r.principle || r.body || r.rule || '';
+  const title = smartTitle(r.title || r.id, bodyTxt);
+  return `<div class="rec-row ${expanded ? 'expanded' : ''}" data-rec-toggle="1">
+    <div class="rec-head">
+      <span class="rec-title-wrap"><span class="rec-chev">▸</span><span class="rec-key">${esc(title)}</span></span>
+    </div>
+    <div class="rec-detail">
+      <div class="rec-val">${esc(bodyTxt)}</div>
+      ${subs.length ? `<ul class="rec-sublist">${subs.map(s => `<li>${esc(typeof s === 'string' ? s : (s.text || s.value || ''))}</li>`).join('')}</ul>` : ''}
+    </div>
+  </div>`;
+}
+
+function renderRoutineRow(it, expanded) {
+  const meta = fmtScalar(it.frequency);
+  const bodyTxt = it.summary || it.text || '';
+  const title = smartTitle(it.name || it.id, bodyTxt);
+  return `<div class="rec-row ${expanded ? 'expanded' : ''}" data-rec-toggle="1">
+    <div class="rec-head">
+      <span class="rec-title-wrap"><span class="rec-chev">▸</span><span class="rec-key">${esc(title)}</span></span>
+      ${meta ? `<span class="rec-meta">${esc(meta)}</span>` : ''}
+    </div>
+    <div class="rec-detail">
+      <div class="rec-val">${esc(bodyTxt)}</div>
+      ${renderQuote(it.ev || it.evidence)}
+    </div>
+  </div>`;
+}
+
+function renderThreadRow(it, expanded) {
+  const bodyTxt = it.summary || '';
+  const title = smartTitle(it.title || it.subject || it.id, bodyTxt);
+  return `<div class="rec-row ${expanded ? 'expanded' : ''}" data-rec-toggle="1">
+    <div class="rec-head">
+      <span class="rec-title-wrap"><span class="rec-chev">▸</span><span class="rec-key">${esc(title)}</span></span>
+    </div>
+    <div class="rec-detail">
+      <div class="rec-val">${esc(bodyTxt)}</div>
+      ${renderQuote(it.ev || it.evidence)}
+    </div>
+  </div>`;
+}
+
+function renderCommitmentRow(it, expanded) {
+  const meta = fmtTime(it.time || it.source_time);
+  const bodyTxt = it.summary || it.text || '';
+  const title = smartTitle(it.kind || it.id, bodyTxt);
+  return `<div class="rec-row ${expanded ? 'expanded' : ''}" data-rec-toggle="1">
+    <div class="rec-head">
+      <span class="rec-title-wrap"><span class="rec-chev">▸</span><span class="rec-key">${esc(title)}</span></span>
+      ${meta ? `<span class="rec-meta">${esc(meta)}</span>` : ''}
+    </div>
+    <div class="rec-detail">
+      <div class="rec-val">${esc(bodyTxt)}</div>
+      ${renderQuote(it.ev || it.evidence)}
+    </div>
+  </div>`;
+}
+
+function renderDyadBlock(d) {
+  const L = t();
+  const rows = [];
+  if (d.warmth) {
+    const wLabel = [d.warmth.label, d.warmth.level ? `${d.warmth.level}/5` : ''].filter(Boolean).join(' · ');
+    rows.push(`<div class="rec-row" style="cursor:default">
+      <div class="rec-head"><span class="rec-key">${esc(L.warmth)}</span><span class="rec-meta">${esc(wLabel)}</span></div>
+      ${d.warmth.reason ? `<div class="rec-val">${esc(d.warmth.reason)}</div>` : ''}
+      ${renderQuote(d.warmth.ev)}
+    </div>`);
+  }
+  if (Array.isArray(d.registers) && d.registers.length) {
+    rows.push(`<div class="rec-row" style="cursor:default">
+      <div class="rec-head"><span class="rec-key">${esc(L.registers)}</span></div>
+      <div class="tag-row">${d.registers.map(x => `<span class="tag-chip">${esc(x)}</span>`).join('')}</div>
+    </div>`);
+  }
+  if (d.address && (typeof d.address === 'string' || Object.keys(d.address).length)) {
+    const txt = typeof d.address === 'string' ? d.address : Object.entries(d.address).map(([k, v]) => `${k}: ${Array.isArray(v) ? v.join(' / ') : v}`).join(' · ');
+    rows.push(`<div class="rec-row" style="cursor:default">
+      <div class="rec-head"><span class="rec-key">${esc(L.address)}</span></div>
+      <div class="rec-val">${esc(txt)}</div>
+    </div>`);
+  }
+  if (Array.isArray(d.private_lexicon) && d.private_lexicon.length) {
+    rows.push(`<div class="rec-row" style="cursor:default">
+      <div class="rec-head"><span class="rec-key">${esc(L.lexicon)}</span></div>
+      <div class="tag-row">${d.private_lexicon.map(x => `<span class="tag-chip">${esc(typeof x === 'string' ? x : (x.term || x.meaning || JSON.stringify(x)))}</span>`).join('')}</div>
+    </div>`);
+  }
+  return rows.length ? `<div class="rec-list">${rows.join('')}</div>` : '';
+}
+
+function bindJumpButtons(root, closeModalFirst) {
+  root.querySelectorAll('[data-jump]').forEach(el => {
+    el.onclick = (e) => {
+      e.stopPropagation();
+      state.selectedId = el.dataset.jump;
+      if (closeModalFirst) closeModal();
+      renderInspector();
+      drawGraph();
+    };
+  });
+}
+
+/* Right Inspector */
+function renderInspector() {
+  const L = t();
+  const p = byId.get(state.selectedId) || owner;
+  if (!p) return;
+
+  const { facts, rels } = getPersonContext(p);
+  const col = CIRCLE_COLORS[p._circle] || CIRCLE_COLORS.other;
+  const isOwn = owner && p.id === owner.id;
+  const isNew = deltaNewPeople.has(p.id);
+  const chg = deltaChangedNodes.get(p.id) || [];
+  const close = p.close || p.closeness || '';
+  const stars = close === 'intimate' ? '★★★★★' : close === 'close' ? '★★★★☆' : close === 'regular' ? '★★★☆☆' : close === 'acquaintance' ? '★★☆☆☆' : '';
+  const secKeys = ['facts', 'rels', 'rules', 'routines', 'threads', 'commitments', 'dyad'];
+  const allFolded = secKeys.every(k => state.collapsed[k]);
+
+  document.getElementById('heroPane').innerHTML = `
+    <div class="hero-top">
+      <div class="hero-name">
+        <span style="width:10px;height:10px;border-radius:50%;background:${col};display:inline-block;flex-shrink:0"></span>
+        <span>${esc(displayName(p))}</span>
+        ${isNew ? `<span class="badge new">${esc(L.newTag)}</span>` : ''}
+        ${!isNew && chg.length ? `<span class="badge upd">+${chg.length} ${esc(L.updTag)}</span>` : ''}
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+        <span class="pill" style="cursor:default">${esc(isOwn ? L.ownerTag : (L.circles[p._circle] || p._circle))}</span>
+        ${!isOwn && owner ? `<button class="ctrl" id="btnBackOwner">${esc(L.backOwner)}</button>` : ''}
+      </div>
+    </div>
+    ${p.summary ? `<p class="hero-summary">${esc(p.summary)}</p>` : ''}
+    <div class="hero-meta">
+      ${close ? `<span>${esc(L.closeness)} ${stars || close}</span><span>·</span>` : ''}
+      <span>${facts.length} ${esc(L.facts)}</span><span>·</span>
+      <span>${rels.length} ${esc(L.links)}</span>
+    </div>
+    <div class="hero-tools">
+      <input class="search-box" id="inpSearch" value="${esc(state.query)}" placeholder="${esc(L.searchPlaceholder)}" />
+      <button class="ctrl" id="btnFoldToggle">${esc(allFolded ? L.expandAll : L.foldAll)}</button>
+    </div>
+  `;
+
+  const backBtn = document.getElementById('btnBackOwner');
+  if (backBtn) backBtn.onclick = () => { state.selectedId = owner.id; renderInspector(); drawGraph(); };
+  const inp = document.getElementById('inpSearch');
+  inp.oninput = () => { state.query = inp.value; renderSections(p); };
+  document.getElementById('btnFoldToggle').onclick = () => {
+    const next = !allFolded;
+    ['delta', ...secKeys].forEach(k => state.collapsed[k] = next);
+    renderInspector();
+  };
+
+  renderSections(p);
+}
+
+function makeSectionHtml(key, title, count, bodyHtml, extraClass, showPopBtn) {
+  const L = t();
+  const isCollapsed = !!state.collapsed[key];
+  return `<section class="acc-sec ${extraClass || ''} ${isCollapsed ? 'collapsed' : ''}" data-sec="${key}">
+    <div class="acc-hd" data-toggle="${key}">
+      <span class="acc-left">
+        <span class="acc-bar"></span>
+        <span class="acc-title">${esc(title)}</span>
+        ${count !== null ? `<span class="acc-cnt">${count}</span>` : ''}
+      </span>
+      ${showPopBtn ? `<button class="pop-link" data-pop="${key}">${esc(L.viewAll)}</button>` : ''}
+    </div>
+    <div class="acc-body">${bodyHtml}</div>
+  </section>`;
+}
+
+function renderSections(p) {
+  const L = t();
+  const { facts, rels, personRules, routines, threads, commitments, dyad } = getPersonContext(p);
+  const chg = deltaChangedNodes.get(p.id) || [];
+  const body = document.getElementById('inspectorBody');
+  const parts = [];
+
+  if (chg.length) {
+    const dHtml = chg.map(it => `<div class="delta-row"><b>${esc(it.label || it.type || '')}</b>${it.detail ? ` · ${esc(it.detail)}` : ''}</div>`).join('');
+    parts.push(makeSectionHtml('delta', `${L.secDelta} · ${DELTA?.version || ''}`, chg.length, dHtml, 'delta-sec', false));
+  }
+
+  if (dyad) {
+    const dyHtml = renderDyadBlock(dyad);
+    if (dyHtml) parts.push(makeSectionHtml('dyad', L.secDyad, null, dyHtml, '', false));
+  }
+
+  const FACT_INLINE = 8;
+  const factsHtml = facts.length
+    ? `<div class="rec-list">${facts.slice(0, FACT_INLINE).map(c => renderFactRow(c, false)).join('')}</div>`
+    : `<div class="empty">${esc(L.empty)}</div>`;
+  parts.push(makeSectionHtml('facts', L.secFacts, facts.length, factsHtml, '', facts.length > 0));
+
+  const REL_INLINE = 10;
+  const relsHtml = rels.length
+    ? `<div class="rel-grid">${rels.slice(0, REL_INLINE).map(renderRelChip).join('')}</div>`
+    : `<div class="empty">${esc(L.empty)}</div>`;
+  parts.push(makeSectionHtml('rels', L.secRelations, rels.length, relsHtml, '', rels.length > 0));
+
+  if (personRules.length) {
+    const INLINE = 6;
+    const html = `<div class="rec-list">${personRules.slice(0, INLINE).map(r => renderRuleRow(r, false)).join('')}</div>`;
+    parts.push(makeSectionHtml('rules', L.secRules, personRules.length, html, '', true));
+  }
+
+  if (routines.length) {
+    const INLINE = 6;
+    const html = `<div class="rec-list">${routines.slice(0, INLINE).map(it => renderRoutineRow(it, false)).join('')}</div>`;
+    parts.push(makeSectionHtml('routines', L.secRoutines, routines.length, html, '', true));
+  }
+
+  if (threads.length) {
+    const INLINE = 6;
+    const html = `<div class="rec-list">${threads.slice(0, INLINE).map(it => renderThreadRow(it, false)).join('')}</div>`;
+    parts.push(makeSectionHtml('threads', L.secThreads, threads.length, html, '', true));
+  }
+
+  if (commitments.length) {
+    const INLINE = 6;
+    const html = `<div class="rec-list">${commitments.slice(0, INLINE).map(it => renderCommitmentRow(it, false)).join('')}</div>`;
+    parts.push(makeSectionHtml('commitments', L.secCommitments, commitments.length, html, '', true));
+  }
+
+  body.innerHTML = parts.join('');
+
+  body.querySelectorAll('[data-toggle]').forEach(hd => {
+    hd.onclick = (e) => {
+      if (e.target.closest('[data-pop]')) return;
+      const k = hd.dataset.toggle;
+      state.collapsed[k] = !state.collapsed[k];
+      hd.closest('.acc-sec').classList.toggle('collapsed', state.collapsed[k]);
+    };
+  });
+  body.querySelectorAll('[data-pop]').forEach(el => {
+    el.onclick = (e) => {
+      e.stopPropagation();
+      openModal(el.dataset.pop, p);
+    };
+  });
+  body.querySelectorAll('[data-rec-toggle]').forEach(row => {
+    row.onclick = (e) => {
+      if (e.target.closest('a,button')) return;
+      row.classList.toggle('expanded');
+    };
+  });
+  bindJumpButtons(body, false);
+}
+
+/* Pop-up Modal */
+function openModal(kind, p) {
+  state.modal = { kind, personId: p.id, q: '', subFilter: 'all' };
+  document.getElementById('groupModal').classList.add('open');
+  renderModal();
+}
+function closeModal() {
+  state.modal = null;
+  document.getElementById('groupModal').classList.remove('open');
+}
+
+function renderModal() {
+  if (!state.modal) return;
+  const L = t();
+  const p = byId.get(state.modal.personId) || owner;
+  const { facts, rels, personRules, routines, threads, commitments } = getPersonContext(p);
+  const { kind, q, subFilter } = state.modal;
+  const mq = q.trim().toLowerCase();
+  const matchM = (s) => !mq || String(s || '').toLowerCase().includes(mq);
+
+  const titles = {
+    facts: L.secFacts, rels: L.secRelations, rules: L.secRules,
+    routines: L.secRoutines, threads: L.secThreads, commitments: L.secCommitments
+  };
+  document.getElementById('btnCloseModal').textContent = L.close;
+
+  let pillsHtml = '';
+  let bodyHtml = '';
+  let count = 0;
+
+  if (kind === 'facts') {
+    const dims = [...new Set(facts.map(f => f.dim || 'general'))];
+    pillsHtml = `<button class="pill ${subFilter === 'all' ? 'active' : ''}" data-sf="all">${esc(L.allCircles)} (${facts.length})</button>` +
+      dims.map(d => `<button class="pill ${subFilter === d ? 'active' : ''}" data-sf="${esc(d)}">${esc(L.dims[d] || d)}</button>`).join('');
+    const filtered = facts.filter(f => (subFilter === 'all' || (f.dim || 'general') === subFilter) &&
+      matchM((f.pred || '') + ' ' + (f.value || '') + ' ' + ((f.ev || []).map(e => e.quote || e.text || '').join(' '))));
+    count = filtered.length;
+    bodyHtml = filtered.length ? `<div class="rec-list">${filtered.map(c => renderFactRow(c, true)).join('')}</div>` : `<div class="empty">${esc(L.empty)}</div>`;
+  } else if (kind === 'rels') {
+    const circles = [...new Set(rels.map(r => r.other._circle))];
+    pillsHtml = `<button class="pill ${subFilter === 'all' ? 'active' : ''}" data-sf="all">${esc(L.allCircles)} (${rels.length})</button>` +
+      circles.map(c => `<button class="pill ${subFilter === c ? 'active' : ''}" data-sf="${esc(c)}"><span class="sw" style="background:${CIRCLE_COLORS[c] || CIRCLE_COLORS.other}"></span>${esc(L.circles[c] || c)}</button>`).join('');
+    const filtered = rels.filter(r => (subFilter === 'all' || r.other._circle === subFilter) &&
+      matchM(displayName(r.other) + ' ' + (r.label || '') + ' ' + (r.other.summary || '')));
+    count = filtered.length;
+    bodyHtml = filtered.length ? `<div class="rel-grid">${filtered.map(renderRelChip).join('')}</div>` : `<div class="empty">${esc(L.empty)}</div>`;
+  } else if (kind === 'rules') {
+    const filtered = personRules.filter(r => matchM((r.title || '') + ' ' + (r.principle || r.body || r.rule || '')));
+    count = filtered.length;
+    bodyHtml = filtered.length ? `<div class="rec-list">${filtered.map(r => renderRuleRow(r, true)).join('')}</div>` : `<div class="empty">${esc(L.empty)}</div>`;
+  } else if (kind === 'routines') {
+    const filtered = routines.filter(it => matchM((it.summary || it.name || '') + ' ' + (it.frequency || '')));
+    count = filtered.length;
+    bodyHtml = filtered.length ? `<div class="rec-list">${filtered.map(it => renderRoutineRow(it, true)).join('')}</div>` : `<div class="empty">${esc(L.empty)}</div>`;
+  } else if (kind === 'threads') {
+    const filtered = threads.filter(it => matchM((it.title || it.subject || '') + ' ' + (it.summary || '')));
+    count = filtered.length;
+    bodyHtml = filtered.length ? `<div class="rec-list">${filtered.map(it => renderThreadRow(it, true)).join('')}</div>` : `<div class="empty">${esc(L.empty)}</div>`;
+  } else if (kind === 'commitments') {
+    const filtered = commitments.filter(it => matchM((it.summary || it.text || '') + ' ' + (it.kind || '')));
+    count = filtered.length;
+    bodyHtml = filtered.length ? `<div class="rec-list">${filtered.map(it => renderCommitmentRow(it, true)).join('')}</div>` : `<div class="empty">${esc(L.empty)}</div>`;
+  }
+
+  document.getElementById('modalTitle').innerHTML = `${esc(displayName(p))} · ${esc(titles[kind] || '')} <span class="acc-cnt">${count}</span>`;
+
+  const tools = document.getElementById('modalTools');
+  tools.innerHTML = `<input class="search-box" id="modalSearch" value="${esc(q)}" placeholder="${esc(L.modalSearch)}" style="max-width:280px" />` + pillsHtml;
+  const ms = document.getElementById('modalSearch');
+  ms.oninput = () => { state.modal.q = ms.value; renderModal(); };
+  tools.querySelectorAll('[data-sf]').forEach(b => b.onclick = () => { state.modal.subFilter = b.dataset.sf; renderModal(); });
+
+  const mb = document.getElementById('modalBody');
+  mb.innerHTML = bodyHtml;
+  mb.querySelectorAll('[data-rec-toggle]').forEach(row => {
+    row.onclick = (e) => {
+      if (e.target.closest('a,button')) return;
+      row.classList.toggle('expanded');
+    };
+  });
+  bindJumpButtons(mb, true);
+}
+
+/* Global Controls */
+document.getElementById('btnCloseModal').onclick = closeModal;
+document.getElementById('groupModal').onclick = (e) => { if (e.target.id === 'groupModal') closeModal(); };
+window.addEventListener('keydown', e => { if (e.key === 'Escape' && state.modal) closeModal(); });
+
+document.getElementById('btnLang').onclick = () => {
+  state.lang = state.lang === 'en' ? 'zh' : 'en';
+  renderChrome();
+  renderInspector();
+  drawGraph();
+  requestAnimationFrame(drawGraph);
+  if (state.modal) renderModal();
+};
+document.getElementById('btnDeltaOnly').onclick = () => {
+  state.deltaOnly = !state.deltaOnly;
+  renderChrome(); drawGraph();
+};
+document.getElementById('chkThirdParty').onchange = (e) => {
+  state.showThirdParty = e.target.checked;
+  drawGraph();
+};
+document.getElementById('btnResetView').onclick = () => { fitView(); drawGraph(); };
+/* Adaptive Graph/Inspector Split: larger graphs automatically receive more canvas width */
+function applyAdaptiveSplit() {
+  const ws = document.querySelector('main.workspace');
+  if (!ws || window.innerWidth <= 960) return;
+  if (people.length > 80) ws.style.gridTemplateColumns = 'minmax(0, 1.48fr) minmax(0, 0.85fr)';
+  else if (people.length > 35) ws.style.gridTemplateColumns = 'minmax(0, 1.18fr) minmax(0, 0.92fr)';
+  else ws.style.gridTemplateColumns = 'minmax(0, 0.95fr) minmax(0, 1.05fr)';
+}
+
+window.addEventListener('resize', () => { applyAdaptiveSplit(); fitView(); drawGraph(); });
+
+applyAdaptiveSplit();
+renderChrome();
+renderInspector();
+requestAnimationFrame(() => { fitView(); drawGraph(); });
+</script>
+</body>
+</html>

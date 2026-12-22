@@ -1,0 +1,414 @@
+{
+  "owner": "linmo",
+  "conversations": {
+    "c_suxin": {
+      "id": "c_suxin",
+      "title": "苏昕",
+      "kind": "direct",
+      "messages": 3,
+      "owner_messages": 1,
+      "first": "2026-12-01T10:15:00+08:00",
+      "last": "2026-12-21T09:25:00+08:00",
+      "members": [
+        "linmo",
+        "acct_p_suxin"
+      ]
+    },
+    "c_zhou": {
+      "id": "c_zhou",
+      "title": "周扬",
+      "kind": "direct",
+      "messages": 2,
+      "owner_messages": 1,
+      "first": "2026-12-03T14:20:00+08:00",
+      "last": "2026-12-03T14:22:00+08:00",
+      "members": [
+        "linmo",
+        "acct_p_zhou"
+      ]
+    },
+    "c_core": {
+      "id": "c_core",
+      "title": "Mirrorborn 核心研发群",
+      "kind": "group",
+      "messages": 6,
+      "owner_messages": 1,
+      "first": "2026-12-05T11:30:00+08:00",
+      "last": "2026-12-09T14:00:00+08:00",
+      "members": [
+        "linmo",
+        "acct_p_chen",
+        "acct_p_lu",
+        "acct_p_wang",
+        "acct_p_xie",
+        "acct_p_wen",
+        "acct_p_han",
+        "acct_p_linn",
+        "acct_p_ma",
+        "acct_p_zhu"
+      ]
+    },
+    "c_prod": {
+      "id": "c_prod",
+      "title": "开源发布协同",
+      "kind": "group",
+      "messages": 6,
+      "owner_messages": 3,
+      "first": "2026-12-11T09:50:00+08:00",
+      "last": "2026-12-21T09:12:00+08:00",
+      "members": [
+        "linmo",
+        "acct_p_shen",
+        "acct_p_liny",
+        "acct_p_qin",
+        "acct_p_deng",
+        "acct_p_kang",
+        "acct_p_bai"
+      ]
+    },
+    "c_adv": {
+      "id": "c_adv",
+      "title": "顾问交流群",
+      "kind": "group",
+      "messages": 5,
+      "owner_messages": 0,
+      "first": "2026-12-14T15:00:00+08:00",
+      "last": "2026-12-21T10:45:00+08:00",
+      "members": [
+        "linmo",
+        "acct_p_gu",
+        "acct_p_he",
+        "acct_p_zheng",
+        "acct_p_wu",
+        "acct_p_yao",
+        "acct_p_shi"
+      ]
+    },
+    "c_part": {
+      "id": "c_part",
+      "title": "生态合作伙伴",
+      "kind": "group",
+      "messages": 7,
+      "owner_messages": 0,
+      "first": "2026-12-17T13:15:00+08:00",
+      "last": "2026-12-21T10:20:00+08:00",
+      "members": [
+        "linmo",
+        "acct_p_tang",
+        "acct_p_du",
+        "acct_p_jiang",
+        "acct_p_peng",
+        "acct_p_xu",
+        "acct_p_zhao",
+        "acct_p_fang",
+        "acct_p_qiao",
+        "acct_p_sun",
+        "acct_p_wei"
+      ]
+    },
+    "c_oss": {
+      "id": "c_oss",
+      "title": "开源社区讨论",
+      "kind": "group",
+      "messages": 5,
+      "owner_messages": 0,
+      "first": "2026-12-19T11:00:00+08:00",
+      "last": "2026-12-21T10:30:00+08:00",
+      "members": [
+        "linmo",
+        "acct_p_ye",
+        "acct_p_gao",
+        "acct_p_yan",
+        "acct_p_liang",
+        "acct_p_cheng",
+        "acct_p_tian",
+        "acct_p_mo",
+        "acct_p_sheny",
+        "acct_p_fan",
+        "acct_p_luo",
+        "acct_p_song"
+      ]
+    },
+    "c_fam": {
+      "id": "c_fam",
+      "title": "家人群",
+      "kind": "group",
+      "messages": 2,
+      "owner_messages": 1,
+      "first": "2026-12-19T21:10:00+08:00",
+      "last": "2026-12-19T21:12:00+08:00",
+      "members": [
+        "linmo",
+        "acct_p_linxi",
+        "acct_p_mom"
+      ]
+    }
+  },
+  "accounts": {
+    "linmo": {
+      "nick": "林默",
+      "remark": "林默",
+      "alias": "林默"
+    },
+    "acct_p_suxin": {
+      "nick": "苏昕",
+      "remark": "苏昕",
+      "alias": "苏昕"
+    },
+    "acct_p_zhou": {
+      "nick": "周扬",
+      "remark": "周扬",
+      "alias": "周扬"
+    },
+    "acct_p_chen": {
+      "nick": "陈序",
+      "remark": "陈序",
+      "alias": "陈序"
+    },
+    "acct_p_lu": {
+      "nick": "陆川",
+      "remark": "陆川",
+      "alias": "陆川"
+    },
+    "acct_p_wang": {
+      "nick": "王语",
+      "remark": "王语",
+      "alias": "王语"
+    },
+    "acct_p_xie": {
+      "nick": "谢明",
+      "remark": "谢明",
+      "alias": "谢明"
+    },
+    "acct_p_wen": {
+      "nick": "温晴",
+      "remark": "温晴",
+      "alias": "温晴"
+    },
+    "acct_p_han": {
+      "nick": "韩磊",
+      "remark": "韩磊",
+      "alias": "韩磊"
+    },
+    "acct_p_linn": {
+      "nick": "林宁",
+      "remark": "林宁",
+      "alias": "林宁"
+    },
+    "acct_p_ma": {
+      "nick": "马骁",
+      "remark": "马骁",
+      "alias": "马骁"
+    },
+    "acct_p_zhu": {
+      "nick": "朱迪",
+      "remark": "朱迪",
+      "alias": "朱迪"
+    },
+    "acct_p_bai": {
+      "nick": "白露",
+      "remark": "白露",
+      "alias": "白露"
+    },
+    "acct_p_shen": {
+      "nick": "沈舟",
+      "remark": "沈舟",
+      "alias": "沈舟"
+    },
+    "acct_p_liny": {
+      "nick": "林悦",
+      "remark": "林悦",
+      "alias": "林悦"
+    },
+    "acct_p_qin": {
+      "nick": "秦岚",
+      "remark": "秦岚",
+      "alias": "秦岚"
+    },
+    "acct_p_deng": {
+      "nick": "邓凯",
+      "remark": "邓凯",
+      "alias": "邓凯"
+    },
+    "acct_p_kang": {
+      "nick": "康宁",
+      "remark": "康宁",
+      "alias": "康宁"
+    },
+    "acct_p_tang": {
+      "nick": "唐宁",
+      "remark": "唐宁",
+      "alias": "唐宁"
+    },
+    "acct_p_du": {
+      "nick": "杜衡",
+      "remark": "杜衡",
+      "alias": "杜衡"
+    },
+    "acct_p_jiang": {
+      "nick": "姜岚",
+      "remark": "姜岚",
+      "alias": "姜岚"
+    },
+    "acct_p_peng": {
+      "nick": "彭越",
+      "remark": "彭越",
+      "alias": "彭越"
+    },
+    "acct_p_xu": {
+      "nick": "许墨",
+      "remark": "许墨",
+      "alias": "许墨"
+    },
+    "acct_p_zhao": {
+      "nick": "赵明",
+      "remark": "赵明",
+      "alias": "赵明"
+    },
+    "acct_p_fang": {
+      "nick": "方舟",
+      "remark": "方舟",
+      "alias": "方舟"
+    },
+    "acct_p_qiao": {
+      "nick": "乔安",
+      "remark": "乔安",
+      "alias": "乔安"
+    },
+    "acct_p_sun": {
+      "nick": "孙远",
+      "remark": "孙远",
+      "alias": "孙远"
+    },
+    "acct_p_wei": {
+      "nick": "魏然",
+      "remark": "魏然",
+      "alias": "魏然"
+    },
+    "acct_p_gu": {
+      "nick": "顾言",
+      "remark": "顾言",
+      "alias": "顾言"
+    },
+    "acct_p_he": {
+      "nick": "何清",
+      "remark": "何清",
+      "alias": "何清"
+    },
+    "acct_p_zheng": {
+      "nick": "郑教授",
+      "remark": "郑教授",
+      "alias": "郑教授"
+    },
+    "acct_p_wu": {
+      "nick": "吴教授",
+      "remark": "吴教授",
+      "alias": "吴教授"
+    },
+    "acct_p_yao": {
+      "nick": "姚博士",
+      "remark": "姚博士",
+      "alias": "姚博士"
+    },
+    "acct_p_shi": {
+      "nick": "施博士",
+      "remark": "施博士",
+      "alias": "施博士"
+    },
+    "acct_p_ye": {
+      "nick": "叶青",
+      "remark": "叶青",
+      "alias": "叶青"
+    },
+    "acct_p_gao": {
+      "nick": "高远",
+      "remark": "高远",
+      "alias": "高远"
+    },
+    "acct_p_yan": {
+      "nick": "严峻",
+      "remark": "严峻",
+      "alias": "严峻"
+    },
+    "acct_p_liang": {
+      "nick": "梁夏",
+      "remark": "梁夏",
+      "alias": "梁夏"
+    },
+    "acct_p_cheng": {
+      "nick": "程昱",
+      "remark": "程昱",
+      "alias": "程昱"
+    },
+    "acct_p_tian": {
+      "nick": "田野",
+      "remark": "田野",
+      "alias": "田野"
+    },
+    "acct_p_mo": {
+      "nick": "莫凡",
+      "remark": "莫凡",
+      "alias": "莫凡"
+    },
+    "acct_p_sheny": {
+      "nick": "沈悠",
+      "remark": "沈悠",
+      "alias": "沈悠"
+    },
+    "acct_p_fan": {
+      "nick": "范哲",
+      "remark": "范哲",
+      "alias": "范哲"
+    },
+    "acct_p_luo": {
+      "nick": "罗茜",
+      "remark": "罗茜",
+      "alias": "罗茜"
+    },
+    "acct_p_song": {
+      "nick": "宋知",
+      "remark": "宋知",
+      "alias": "宋知"
+    },
+    "acct_p_zhang": {
+      "nick": "张策",
+      "remark": "张策",
+      "alias": "张策"
+    },
+    "acct_p_yu": {
+      "nick": "余曼",
+      "remark": "余曼",
+      "alias": "余曼"
+    },
+    "acct_p_cai": {
+      "nick": "蔡明",
+      "remark": "蔡明",
+      "alias": "蔡明"
+    },
+    "acct_p_ren": {
+      "nick": "任飞",
+      "remark": "任飞",
+      "alias": "任飞"
+    },
+    "acct_p_linxi": {
+      "nick": "林溪",
+      "remark": "林溪",
+      "alias": "小溪"
+    },
+    "acct_p_mom": {
+      "nick": "林母",
+      "remark": "林母",
+      "alias": "妈妈"
+    },
+    "acct_p_liu": {
+      "nick": "刘洋",
+      "remark": "刘洋",
+      "alias": "刘洋"
+    },
+    "acct_p_zhou2": {
+      "nick": "周敏",
+      "remark": "周敏",
+      "alias": "周敏"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "note": "Work scope: physically exclude private family & personal friends (Sam, Mom, Ryan, Jess) and personal holiday/ski claims.",
+  "drop_people": [
+    "P_SAM",
+    "P_MEI",
+    "P_RYAN",
+    "P_JESS"
+  ],
+  "drop_claims": [
+    "F08",
+    "F44"
+  ]
+}

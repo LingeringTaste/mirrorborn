@@ -1,0 +1,14 @@
+{
+  "adapter": "synthetic-example-v3",
+  "created_at": "2026-12-21T10:50:00Z",
+  "window": {
+    "start": "2026-12-01T00:00:00Z",
+    "end": "2026-12-21T10:50:00Z"
+  },
+  "counts": {
+    "conversations": 10,
+    "messages": 53,
+    "owner_messages": 12
+  },
+  "notes": "Rich 100% synthetic multi-circle example corpus (50+ people) for Mirrorborn."
+}

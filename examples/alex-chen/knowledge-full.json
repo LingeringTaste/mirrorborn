@@ -1,0 +1,4051 @@
+{
+  "owner": "P_ALEX",
+  "people": [
+    {
+      "id": "P_ALEX",
+      "name": "Alex Chen",
+      "display_name": "Alex Chen",
+      "aliases": [
+        {
+          "text": "Alex"
+        }
+      ],
+      "relation_to_owner": [],
+      "closeness": "owner",
+      "merged_from": [],
+      "accounts": [
+        "alex"
+      ],
+      "is_owner": true,
+      "summary": "Founder & tech lead building Mirrorborn. Prefers zero-dependency Python stdlib tooling, crisp 1–2 line replies, visual evidence-backed memory, and strict physical isolation between work and personal scopes.",
+      "warmth": 4,
+      "life_sources": {
+        "routines": [
+          {
+            "id": "rt1",
+            "title": "Deep work mornings (09:00–11:30)",
+            "summary": "Protects mornings for architecture and coding; prefers async text over ad-hoc calls.",
+            "evidence": [
+              {
+                "message_id": "m02",
+                "quote": "Send the Figma link when ready."
+              }
+            ]
+          },
+          {
+            "id": "rt2",
+            "title": "Nightly delta-diff review",
+            "summary": "Scans delta-view-work.html before wrapping up each evening to audit newly extracted people and facts.",
+            "evidence": [
+              {
+                "message_id": "m46",
+                "quote": "Polished emerald (+NEW) and amber (UPDATED) delta pill badges"
+              }
+            ]
+          },
+          {
+            "id": "rt3",
+            "title": "Weekly partner office hours (Thu)",
+            "summary": "Syncs with Today AI, Muse, Distinct, and OpenClaw maintainers on Persona Pack portability.",
+            "evidence": [
+              {
+                "message_id": "m30",
+                "quote": "Today AI can mount persona-pack/work/ directly"
+              }
+            ]
+          },
+          {
+            "id": "rt4",
+            "title": "Friday zero-dep hygiene check",
+            "summary": "Runs release_check.py and stdlib unit tests before cutting any milestone tag.",
+            "evidence": [
+              {
+                "message_id": "m10",
+                "quote": "Make sure release_check.py fails closed"
+              }
+            ]
+          }
+        ],
+        "threads": [
+          {
+            "id": "th1",
+            "title": "Mirrorborn v1.0 public launch",
+            "summary": "Shipping 3 orthogonal skills, EN/ZH interactive force-directed graphs, and one-paste self-install prompt.",
+            "evidence": [
+              {
+                "message_id": "m18",
+                "quote": "Only if both EN and ZH synthetic graphs look great and release_check passes"
+              }
+            ]
+          },
+          {
+            "id": "th2",
+            "title": "Interactive Walkthrough & Screenshots",
+            "summary": "Producing 60-second graph & Persona Pack walkthrough with Elena Park and Maya Lin.",
+            "evidence": [
+              {
+                "message_id": "m45",
+                "quote": "Let's highlight the multi-circle force graph and nightly delta diff view first."
+              }
+            ]
+          },
+          {
+            "id": "th3",
+            "title": "Multi-Agent Ecosystem Portability",
+            "summary": "Validating zero-code Markdown mounting across Today AI, Muse, Distinct, Claude Code, and Codex.",
+            "evidence": [
+              {
+                "message_id": "m33",
+                "quote": "Muse agent successfully consumed CORE.md + people/*.md on first mount."
+              }
+            ]
+          },
+          {
+            "id": "th4",
+            "title": "v1.1 macOS Desktop Agent Practice",
+            "summary": "Exploring voice+screen macOS runtimes wired to action-policy.md after v1 ships.",
+            "evidence": [
+              {
+                "message_id": "m51",
+                "quote": "Planning a macOS voice+screen desktop agent prototype for Mirrorborn v1.1."
+              }
+            ]
+          }
+        ],
+        "commitments": [
+          {
+            "id": "cm1",
+            "title": "Commercial licensing inquiries",
+            "summary": "Route commercial inquiries (e.g. Zara Ahmed) through personalcontext26@gmail.com under PolyForm Noncommercial 1.0.0.",
+            "evidence": [
+              {
+                "message_id": "m21",
+                "quote": "Commercial licensing inbox is routed to personalcontext26@gmail.com."
+              }
+            ]
+          },
+          {
+            "id": "cm2",
+            "title": "v0.2 Holdout Eval Release",
+            "summary": "Publish voice-calibration and incremental merge benchmark suite with Priya Nair after v1 lands.",
+            "evidence": [
+              {
+                "message_id": "m11",
+                "quote": "Voice-style calibration benchmark and holdout eval harness are ready for v0.2."
+              }
+            ]
+          },
+          {
+            "id": "cm3",
+            "title": "Seattle farewell coffee with Maya",
+            "summary": "Grab coffee before Maya moves her design studio to Seattle in January.",
+            "evidence": [
+              {
+                "message_id": "m04",
+                "quote": "Let's grab coffee before you fly out."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "P_MAYA",
+      "name": "Maya Lin",
+      "display_name": "Maya Lin",
+      "aliases": [
+        {
+          "text": "Maya"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "colleague",
+          "label": "Design Lead"
+        }
+      ],
+      "closeness": "close",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_maya"
+      ],
+      "is_owner": false,
+      "summary": "Design lead owning the interactive graph view, editorial palette, bilingual UI, and delta-diff visual system.",
+      "warmth": 4
+    },
+    {
+      "id": "P_LIAM",
+      "name": "Liam Patel",
+      "display_name": "Liam Patel",
+      "aliases": [
+        {
+          "text": "Liam"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "colleague",
+          "label": "Infra Lead"
+        }
+      ],
+      "closeness": "close",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_liam"
+      ],
+      "is_owner": false,
+      "summary": "Infra engineer maintaining zero-dependency Python stdlib scripts, UTF-8 compatibility, and cross-platform tests.",
+      "warmth": 4
+    },
+    {
+      "id": "P_CHLOE",
+      "name": "Chloe Wu",
+      "display_name": "Chloe Wu",
+      "aliases": [
+        {
+          "text": "Chloe"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "colleague",
+          "label": "Frontend Engineer"
+        }
+      ],
+      "closeness": "close",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_chloe"
+      ],
+      "is_owner": false,
+      "summary": "Frontend engineer building graph_view.html interactions, modal cards, and instant EN/ZH i18n.",
+      "warmth": 4
+    },
+    {
+      "id": "P_MARCUS",
+      "name": "Marcus Reed",
+      "display_name": "Marcus Reed",
+      "aliases": [
+        {
+          "text": "Marcus"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "colleague",
+          "label": "Security Engineer"
+        }
+      ],
+      "closeness": "close",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_marcus"
+      ],
+      "is_owner": false,
+      "summary": "Security engineer owning Tier 3 hard blocks, threat modeling, and release_check.py privacy gates.",
+      "warmth": 3
+    },
+    {
+      "id": "P_PRIYA",
+      "name": "Priya Nair",
+      "display_name": "Priya Nair",
+      "aliases": [
+        {
+          "text": "Priya"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "colleague",
+          "label": "Eval Lead"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_priya"
+      ],
+      "is_owner": false,
+      "summary": "Evaluation engineer leading voice-calibration metrics and the v0.2 holdout benchmark suite.",
+      "warmth": 3
+    },
+    {
+      "id": "P_KENJI",
+      "name": "Kenji Sato",
+      "display_name": "Kenji Sato",
+      "aliases": [
+        {
+          "text": "Kenji"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "colleague",
+          "label": "Compiler Engineer"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_kenji"
+      ],
+      "is_owner": false,
+      "summary": "Systems engineer optimizing scope projection and Persona Pack compilation for 250+ node graphs.",
+      "warmth": 3
+    },
+    {
+      "id": "P_TARO",
+      "name": "Taro Watanabe",
+      "display_name": "Taro Watanabe",
+      "aliases": [
+        {
+          "text": "Taro"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "colleague",
+          "label": "Graph Physics"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_taro"
+      ],
+      "is_owner": false,
+      "summary": "Visualization engineer tuning force-directed physics, radial clustering, and AABB label de-overlap.",
+      "warmth": 4
+    },
+    {
+      "id": "P_CLAIRE",
+      "name": "Claire Dupont",
+      "display_name": "Claire Dupont",
+      "aliases": [
+        {
+          "text": "Claire"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "colleague",
+          "label": "Docs & Specs"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_claire"
+      ],
+      "is_owner": false,
+      "summary": "Technical writer authoring corpus-v1, persona-pack-v1, and action-policy-v1 specifications.",
+      "warmth": 4
+    },
+    {
+      "id": "P_DEVON",
+      "name": "Devon Brooks",
+      "display_name": "Devon Brooks",
+      "aliases": [
+        {
+          "text": "Devon"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "colleague",
+          "label": "QA Automation"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_devon"
+      ],
+      "is_owner": false,
+      "summary": "Quality engineer building regression fixtures for nightly delta merging and claim superseding.",
+      "warmth": 3
+    },
+    {
+      "id": "P_SANA",
+      "name": "Sana Al-Mansoor",
+      "display_name": "Sana Al-Mansoor",
+      "aliases": [
+        {
+          "text": "Sana"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "colleague",
+          "label": "Visual Designer"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_sana"
+      ],
+      "is_owner": false,
+      "summary": "Visual designer crafting editorial typography, badge palettes, and high-DPI showcase assets.",
+      "warmth": 4
+    },
+    {
+      "id": "P_GABE",
+      "name": "Gabe Morales",
+      "display_name": "Gabe Morales",
+      "aliases": [
+        {
+          "text": "Gabe"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "colleague",
+          "label": "CLI Tooling"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_gabe"
+      ],
+      "is_owner": false,
+      "summary": "Developer-experience engineer refining one-step render commands and zero-install workflows.",
+      "warmth": 3
+    },
+    {
+      "id": "P_ELENA",
+      "name": "Elena Park",
+      "display_name": "Elena Park",
+      "aliases": [
+        {
+          "text": "Elena"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "colleague",
+          "label": "DevRel Lead"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_elena"
+      ],
+      "is_owner": false,
+      "summary": "DevRel lead producing the 60-second interactive graph & Persona Pack launch walkthrough.",
+      "warmth": 4
+    },
+    {
+      "id": "P_SOFIA",
+      "name": "Sofia Gomez",
+      "display_name": "Sofia Gomez",
+      "aliases": [
+        {
+          "text": "Sofia"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "leadership",
+          "label": "Product Manager"
+        }
+      ],
+      "closeness": "close",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_sofia"
+      ],
+      "is_owner": false,
+      "summary": "Product manager coordinating v1 launch milestones, partner pilots, and scope priorities.",
+      "warmth": 3
+    },
+    {
+      "id": "P_DAVID",
+      "name": "David Brooks",
+      "display_name": "David Brooks",
+      "aliases": [
+        {
+          "text": "David"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "leadership",
+          "label": "Co-founder"
+        }
+      ],
+      "closeness": "close",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_david"
+      ],
+      "is_owner": false,
+      "summary": "Co-founder championing the 3 orthogonal skills architecture and open-ecosystem strategy.",
+      "warmth": 4
+    },
+    {
+      "id": "P_HANNAH",
+      "name": "Hannah Cho",
+      "display_name": "Hannah Cho",
+      "aliases": [
+        {
+          "text": "Hannah"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "leadership",
+          "label": "Head of Ops"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_hannah"
+      ],
+      "is_owner": false,
+      "summary": "Operations lead managing commercial licensing workflow and community logistics.",
+      "warmth": 3
+    },
+    {
+      "id": "P_VICTOR",
+      "name": "Victor Novak",
+      "display_name": "Victor Novak",
+      "aliases": [
+        {
+          "text": "Victor"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "leadership",
+          "label": "Growth & Comms"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_victor"
+      ],
+      "is_owner": false,
+      "summary": "Head of developer marketing crafting Launch HN positioning and README storytelling.",
+      "warmth": 3
+    },
+    {
+      "id": "P_RACHEL",
+      "name": "Rachel Stern",
+      "display_name": "Rachel Stern",
+      "aliases": [
+        {
+          "text": "Rachel"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "leadership",
+          "label": "Partnerships"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_rachel"
+      ],
+      "is_owner": false,
+      "summary": "Ecosystem partnerships lead coordinating personal-agent runtime integrations.",
+      "warmth": 3
+    },
+    {
+      "id": "P_ARIA",
+      "name": "Aria Rossi",
+      "display_name": "Aria Rossi",
+      "aliases": [
+        {
+          "text": "Aria"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "collaborator",
+          "label": "Today AI Partner"
+        }
+      ],
+      "closeness": "close",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_aria"
+      ],
+      "is_owner": false,
+      "summary": "Ecosystem lead integrating Mirrorborn Persona Packs into Today AI as read-only Markdown.",
+      "warmth": 4
+    },
+    {
+      "id": "P_LUCAS",
+      "name": "Lucas Meyer",
+      "display_name": "Lucas Meyer",
+      "aliases": [
+        {
+          "text": "Lucas"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "collaborator",
+          "label": "Muse Runtime"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_lucas"
+      ],
+      "is_owner": false,
+      "summary": "Core engineer at Muse validating CORE.md and people/*.md persona mounting.",
+      "warmth": 4
+    },
+    {
+      "id": "P_AMARA",
+      "name": "Amara Okafor",
+      "display_name": "Amara Okafor",
+      "aliases": [
+        {
+          "text": "Amara"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "collaborator",
+          "label": "Distinct Agent"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_amara"
+      ],
+      "is_owner": false,
+      "summary": "Runtime architect wiring nightly mirrorborn-update into Distinct's native cron scheduler.",
+      "warmth": 3
+    },
+    {
+      "id": "P_DIEGO",
+      "name": "Diego Alvarez",
+      "display_name": "Diego Alvarez",
+      "aliases": [
+        {
+          "text": "Diego"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "collaborator",
+          "label": "OpenClaw Core"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_diego"
+      ],
+      "is_owner": false,
+      "summary": "Maintainer building OpenClaw's Tier 2 confirmation bridge for action-policy.md.",
+      "warmth": 4
+    },
+    {
+      "id": "P_MATEO",
+      "name": "Mateo Silva",
+      "display_name": "Mateo Silva",
+      "aliases": [
+        {
+          "text": "Mateo"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "collaborator",
+          "label": "IM Design Partner"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_mateo"
+      ],
+      "is_owner": false,
+      "summary": "Early design partner testing mirrorborn-act drafts across Slack and Telegram.",
+      "warmth": 3
+    },
+    {
+      "id": "P_ZARA",
+      "name": "Zara Ahmed",
+      "display_name": "Zara Ahmed",
+      "aliases": [
+        {
+          "text": "Zara"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "collaborator",
+          "label": "Enterprise Pilot"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_zara"
+      ],
+      "is_owner": false,
+      "summary": "Enterprise engineering director evaluating commercial licensing for internal teams.",
+      "warmth": 2
+    },
+    {
+      "id": "P_ETHAN",
+      "name": "Ethan Cole",
+      "display_name": "Ethan Cole",
+      "aliases": [
+        {
+          "text": "Ethan"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "collaborator",
+          "label": "Local LLM Partner"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_ethan"
+      ],
+      "is_owner": false,
+      "summary": "Hardware & local model partner benchmarking Ollama + Persona Pack latency on RTX 5090.",
+      "warmth": 3
+    },
+    {
+      "id": "P_NADIA",
+      "name": "Nadia Benali",
+      "display_name": "Nadia Benali",
+      "aliases": [
+        {
+          "text": "Nadia"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "collaborator",
+          "label": "macOS Agent Lead"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_nadia"
+      ],
+      "is_owner": false,
+      "summary": "Exploring macOS voice+screen desktop agent integration for Mirrorborn v1.1.",
+      "warmth": 4
+    },
+    {
+      "id": "P_SORA",
+      "name": "Sora Takahashi",
+      "display_name": "Sora Takahashi",
+      "aliases": [
+        {
+          "text": "Sora"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "collaborator",
+          "label": "Calendar Bridge"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_sora"
+      ],
+      "is_owner": false,
+      "summary": "Indie builder connecting verified free-slot calendar lookups for Tier 1 scheduling replies.",
+      "warmth": 3
+    },
+    {
+      "id": "P_EMIL",
+      "name": "Emil Lindqvist",
+      "display_name": "Emil Lindqvist",
+      "aliases": [
+        {
+          "text": "Emil"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "collaborator",
+          "label": "Notion Adapter"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_emil"
+      ],
+      "is_owner": false,
+      "summary": "Partner testing Phase 0 dynamic ingestion over Notion workspaces and meeting transcripts.",
+      "warmth": 3
+    },
+    {
+      "id": "P_NOAH",
+      "name": "Noah Kim",
+      "display_name": "Noah Kim",
+      "aliases": [
+        {
+          "text": "Noah"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "advisor",
+          "label": "Privacy Advisor"
+        }
+      ],
+      "closeness": "close",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_noah"
+      ],
+      "is_owner": false,
+      "summary": "Security & privacy advisor championing physical per-scope directory isolation.",
+      "warmth": 3
+    },
+    {
+      "id": "P_EVELYN",
+      "name": "Dr. Evelyn Park",
+      "display_name": "Dr. Evelyn Park",
+      "aliases": [
+        {
+          "text": "Evelyn"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "advisor",
+          "label": "HCI Researcher"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_evelyn"
+      ],
+      "is_owner": false,
+      "summary": "HCI professor researching graduated autonomy and human-in-the-loop twin trust.",
+      "warmth": 3
+    },
+    {
+      "id": "P_OWEN",
+      "name": "Owen Grant",
+      "display_name": "Owen Grant",
+      "aliases": [
+        {
+          "text": "Owen"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "advisor",
+          "label": "OSS Legal Advisor"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_owen"
+      ],
+      "is_owner": false,
+      "summary": "Open-source licensing advisor who recommended PolyForm Noncommercial 1.0.0.",
+      "warmth": 3
+    },
+    {
+      "id": "P_RAJ",
+      "name": "Prof. Raj Mehta",
+      "display_name": "Prof. Raj Mehta",
+      "aliases": [
+        {
+          "text": "Raj"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "advisor",
+          "label": "KG Systems"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_raj"
+      ],
+      "is_owner": false,
+      "summary": "Knowledge-graph researcher advising on append-only evidence provenance and temporal claims.",
+      "warmth": 3
+    },
+    {
+      "id": "P_INGRID",
+      "name": "Ingrid Solberg",
+      "display_name": "Ingrid Solberg",
+      "aliases": [
+        {
+          "text": "Ingrid"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "advisor",
+          "label": "Voice Modeling"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_ingrid"
+      ],
+      "is_owner": false,
+      "summary": "Computational linguist advising on few-shot self-message sampling for tone fidelity.",
+      "warmth": 4
+    },
+    {
+      "id": "P_HELENA",
+      "name": "Dr. Helena Vance",
+      "display_name": "Dr. Helena Vance",
+      "aliases": [
+        {
+          "text": "Helena"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "advisor",
+          "label": "AI Safety Policy"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_helena"
+      ],
+      "is_owner": false,
+      "summary": "AI governance researcher reviewing physical scope isolation as a practical privacy pattern.",
+      "warmth": 3
+    },
+    {
+      "id": "P_KAI",
+      "name": "Kai Zhang",
+      "display_name": "Kai Zhang",
+      "aliases": [
+        {
+          "text": "Kai"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "community",
+          "label": "OSS Maintainer"
+        }
+      ],
+      "closeness": "close",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_kai"
+      ],
+      "is_owner": false,
+      "summary": "Open-source maintainer reviewing Mirrorborn's Agent-as-Adapter Phase 0 design.",
+      "warmth": 4
+    },
+    {
+      "id": "P_NINA",
+      "name": "Nina Kowalski",
+      "display_name": "Nina Kowalski",
+      "aliases": [
+        {
+          "text": "Nina"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "community",
+          "label": "Skills Author"
+        }
+      ],
+      "closeness": "close",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_nina"
+      ],
+      "is_owner": false,
+      "summary": "Agent skills author validating the one-paste bootstrap prompt in Claude Code & Codex.",
+      "warmth": 4
+    },
+    {
+      "id": "P_TOMAS",
+      "name": "Tomas Herrera",
+      "display_name": "Tomas Herrera",
+      "aliases": [
+        {
+          "text": "Tomas"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "community",
+          "label": "Obsidian Author"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_tomas"
+      ],
+      "is_owner": false,
+      "summary": "PKM community author contributing an Obsidian vault ingestion guide for Phase 0.",
+      "warmth": 4
+    },
+    {
+      "id": "P_YUKI",
+      "name": "Yuki Tanaka",
+      "display_name": "Yuki Tanaka",
+      "aliases": [
+        {
+          "text": "Yuki"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "community",
+          "label": "i18n Reviewer"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_yuki"
+      ],
+      "is_owner": false,
+      "summary": "Bilingual UX contributor auditing CJK typography and graph label wrapping.",
+      "warmth": 4
+    },
+    {
+      "id": "P_OSCAR",
+      "name": "Oscar Lind",
+      "display_name": "Oscar Lind",
+      "aliases": [
+        {
+          "text": "Oscar"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "community",
+          "label": "CI Contributor"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_oscar"
+      ],
+      "is_owner": false,
+      "summary": "OSS contributor submitting a GitHub Pages publishing template for interactive graphs.",
+      "warmth": 3
+    },
+    {
+      "id": "P_FATIMA",
+      "name": "Fatima Zahra",
+      "display_name": "Fatima Zahra",
+      "aliases": [
+        {
+          "text": "Fatima"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "community",
+          "label": "Rust Enthusiast"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_fatima"
+      ],
+      "is_owner": false,
+      "summary": "Community member prototyping fast local corpus indexing benchmarks.",
+      "warmth": 3
+    },
+    {
+      "id": "P_LEO",
+      "name": "Leo Rossi",
+      "display_name": "Leo Rossi",
+      "aliases": [
+        {
+          "text": "Leo"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "community",
+          "label": "Prompt Engineer"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_leo"
+      ],
+      "is_owner": false,
+      "summary": "Contributor refining Tier 2 escalation alert templates for mobile push clarity.",
+      "warmth": 3
+    },
+    {
+      "id": "P_MEILING",
+      "name": "Mei-Ling Zhou",
+      "display_name": "Mei-Ling Zhou",
+      "aliases": [
+        {
+          "text": "Mei-Ling"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "community",
+          "label": "Graph Viz Fan"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_meiling"
+      ],
+      "is_owner": false,
+      "summary": "Data-viz enthusiast suggesting warm-tone cluster palettes and zoom-to-fit shortcuts.",
+      "warmth": 4
+    },
+    {
+      "id": "P_SAMIR",
+      "name": "Samir Haddad",
+      "display_name": "Samir Haddad",
+      "aliases": [
+        {
+          "text": "Samir"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "community",
+          "label": "Self-Hoster"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_samir"
+      ],
+      "is_owner": false,
+      "summary": "Privacy-first self-hoster testing completely offline HTML graph rendering.",
+      "warmth": 3
+    },
+    {
+      "id": "P_CLARA",
+      "name": "Clara Jensen",
+      "display_name": "Clara Jensen",
+      "aliases": [
+        {
+          "text": "Clara"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "community",
+          "label": "Podcast Host"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_clara"
+      ],
+      "is_owner": false,
+      "summary": "Developer-tools podcast host interested in an episode on inspectable digital twins.",
+      "warmth": 4
+    },
+    {
+      "id": "P_BEN",
+      "name": "Ben Foster",
+      "display_name": "Ben Foster",
+      "aliases": [
+        {
+          "text": "Ben"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "friend",
+          "label": "Former Teammate"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_ben"
+      ],
+      "is_owner": false,
+      "summary": "Former engineering teammate giving candid UX feedback on the 50-node graph preview.",
+      "warmth": 4
+    },
+    {
+      "id": "P_DANIEL",
+      "name": "Daniel Cho",
+      "display_name": "Daniel Cho",
+      "aliases": [
+        {
+          "text": "Daniel"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "friend",
+          "label": "Alumni Founder"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_daniel"
+      ],
+      "is_owner": false,
+      "summary": "Startup founder friend testing Mirrorborn on his own founder notes and advisor threads.",
+      "warmth": 4
+    },
+    {
+      "id": "P_HANNA",
+      "name": "Hanna Berg",
+      "display_name": "Hanna Berg",
+      "aliases": [
+        {
+          "text": "Hanna"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "friend",
+          "label": "Design Friend"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_hanna"
+      ],
+      "is_owner": false,
+      "summary": "Product designer friend who reviewed the compact right-hand inspector typography.",
+      "warmth": 4
+    },
+    {
+      "id": "P_KEVIN",
+      "name": "Kevin O'Brien",
+      "display_name": "Kevin O'Brien",
+      "aliases": [
+        {
+          "text": "Kevin"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "friend",
+          "label": "Angel Peer"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_kevin"
+      ],
+      "is_owner": false,
+      "summary": "Technical angel investor sharing candid feedback on open-source vs commercial licensing.",
+      "warmth": 3
+    },
+    {
+      "id": "P_MINA",
+      "name": "Mina Park",
+      "display_name": "Mina Park",
+      "aliases": [
+        {
+          "text": "Mina"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "friend",
+          "label": "Staff Eng Peer"
+        }
+      ],
+      "closeness": "regular",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_mina"
+      ],
+      "is_owner": false,
+      "summary": "Staff engineer peer comparing Mirrorborn's Markdown packs against RAG vector memory.",
+      "warmth": 4
+    },
+    {
+      "id": "P_SAM",
+      "name": "Sam Chen",
+      "display_name": "Sam Chen",
+      "aliases": [
+        {
+          "text": "Sam"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "family",
+          "label": "Younger Brother"
+        }
+      ],
+      "closeness": "inner",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_sam"
+      ],
+      "is_owner": false,
+      "summary": "Alex's younger brother (private family circle).",
+      "warmth": 5
+    },
+    {
+      "id": "P_MEI",
+      "name": "Mei Chen",
+      "display_name": "Mei Chen",
+      "aliases": [
+        {
+          "text": "Mom"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "family",
+          "label": "Mother"
+        }
+      ],
+      "closeness": "inner",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_mei"
+      ],
+      "is_owner": false,
+      "summary": "Alex's mother (private family circle).",
+      "warmth": 5
+    },
+    {
+      "id": "P_RYAN",
+      "name": "Ryan Park",
+      "display_name": "Ryan Park",
+      "aliases": [
+        {
+          "text": "Ryan"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "friend",
+          "label": "College Roommate"
+        }
+      ],
+      "closeness": "close",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_ryan"
+      ],
+      "is_owner": false,
+      "summary": "College roommate planning January Tahoe ski trip (private circle).",
+      "warmth": 5
+    },
+    {
+      "id": "P_JESS",
+      "name": "Jess Miller",
+      "display_name": "Jess Miller",
+      "aliases": [
+        {
+          "text": "Jess"
+        }
+      ],
+      "relation_to_owner": [
+        {
+          "type": "friend",
+          "label": "Climbing Partner"
+        }
+      ],
+      "closeness": "close",
+      "merged_from": [],
+      "accounts": [
+        "acct_p_jess"
+      ],
+      "is_owner": false,
+      "summary": "Weekend bouldering partner in San Francisco (private circle).",
+      "warmth": 4
+    }
+  ],
+  "claims": [
+    {
+      "id": "R01",
+      "kind": "relation",
+      "subject": "P_ALEX",
+      "object": "P_MAYA",
+      "predicate": "colleague",
+      "value": "Design Lead on Mirrorborn",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m01",
+          "quote": "lock the force-directed graph physics and hover card layout"
+        }
+      ]
+    },
+    {
+      "id": "R02",
+      "kind": "relation",
+      "subject": "P_ALEX",
+      "object": "P_LIAM",
+      "predicate": "colleague",
+      "value": "Infra & Python Stdlib Lead",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m05",
+          "quote": "Zero-dep Python 3.10 stdlib build passed all 64 tests"
+        }
+      ]
+    },
+    {
+      "id": "R03",
+      "kind": "relation",
+      "subject": "P_ALEX",
+      "object": "P_CHLOE",
+      "predicate": "colleague",
+      "value": "Frontend & Graph UI Engineer",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m07",
+          "quote": "Wired the EN/ZH bilingual toggle"
+        }
+      ]
+    },
+    {
+      "id": "R04",
+      "kind": "relation",
+      "subject": "P_ALEX",
+      "object": "P_MARCUS",
+      "predicate": "colleague",
+      "value": "Security & Privacy Engineer",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m09",
+          "quote": "Locked Tier 3 hard blocks"
+        }
+      ]
+    },
+    {
+      "id": "R05",
+      "kind": "relation",
+      "subject": "P_ALEX",
+      "object": "P_PRIYA",
+      "predicate": "colleague",
+      "value": "Eval & Voice Calibration Lead",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m11",
+          "quote": "Voice-style calibration benchmark"
+        }
+      ]
+    },
+    {
+      "id": "R06",
+      "kind": "relation",
+      "subject": "P_ALEX",
+      "object": "P_KENJI",
+      "predicate": "colleague",
+      "value": "Persona Pack Compiler Engineer",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m12",
+          "quote": "deterministic scope compilation handles 250+ people graphs"
+        }
+      ]
+    },
+    {
+      "id": "R07",
+      "kind": "relation",
+      "subject": "P_ALEX",
+      "object": "P_TARO",
+      "predicate": "colleague",
+      "value": "Graph Physics & Layout Engineer",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m13",
+          "quote": "Tuned radial repulsion and AABB label collision solver"
+        }
+      ]
+    },
+    {
+      "id": "R08",
+      "kind": "relation",
+      "subject": "P_ALEX",
+      "object": "P_CLAIRE",
+      "predicate": "colleague",
+      "value": "Spec & Documentation Lead",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m14",
+          "quote": "Finished spec/corpus-v1.md and spec/persona-pack-v1.md"
+        }
+      ]
+    },
+    {
+      "id": "R09",
+      "kind": "relation",
+      "subject": "P_ALEX",
+      "object": "P_SOFIA",
+      "predicate": "leadership",
+      "value": "Product Manager",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m17",
+          "quote": "Are we targeting Dec 28 for the public v1 release?"
+        }
+      ]
+    },
+    {
+      "id": "R10",
+      "kind": "relation",
+      "subject": "P_ALEX",
+      "object": "P_DAVID",
+      "predicate": "leadership",
+      "value": "Co-founder",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m19",
+          "quote": "Shipping as 3 orthogonal skills"
+        }
+      ]
+    },
+    {
+      "id": "R11",
+      "kind": "relation",
+      "subject": "P_ALEX",
+      "object": "P_HANNAH",
+      "predicate": "leadership",
+      "value": "Head of Operations",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m21",
+          "quote": "Commercial licensing inbox is routed to personalcontext26@gmail.com."
+        }
+      ]
+    },
+    {
+      "id": "R12",
+      "kind": "relation",
+      "subject": "P_ALEX",
+      "object": "P_VICTOR",
+      "predicate": "leadership",
+      "value": "Head of Growth & Comms",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m22",
+          "quote": "Drafted the Launch HN and GitHub README positioning"
+        }
+      ]
+    },
+    {
+      "id": "R13",
+      "kind": "relation",
+      "subject": "P_ALEX",
+      "object": "P_RACHEL",
+      "predicate": "leadership",
+      "value": "Ecosystem Partnerships Lead",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m30",
+          "quote": "Today AI can mount persona-pack/work/ directly"
+        }
+      ]
+    },
+    {
+      "id": "R14",
+      "kind": "relation",
+      "subject": "P_ALEX",
+      "object": "P_NOAH",
+      "predicate": "advisor",
+      "value": "Privacy & Security Advisor",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m23",
+          "quote": "Keep personal scopes physically separated from work packs"
+        }
+      ]
+    },
+    {
+      "id": "R15",
+      "kind": "relation",
+      "subject": "P_ALEX",
+      "object": "P_EVELYN",
+      "predicate": "advisor",
+      "value": "HCI Research Advisor",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m25",
+          "quote": "Graduated 4-tier autonomy builds real user trust"
+        }
+      ]
+    },
+    {
+      "id": "R16",
+      "kind": "relation",
+      "subject": "P_ALEX",
+      "object": "P_OWEN",
+      "predicate": "advisor",
+      "value": "OSS Legal Advisor",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m26",
+          "quote": "Use PolyForm Noncommercial 1.0.0 instead of MIT"
+        }
+      ]
+    },
+    {
+      "id": "R17",
+      "kind": "relation",
+      "subject": "P_ALEX",
+      "object": "P_RAJ",
+      "predicate": "advisor",
+      "value": "Knowledge Graph Advisor",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m28",
+          "quote": "Treating claims as append-only evidence records"
+        }
+      ]
+    },
+    {
+      "id": "R18",
+      "kind": "relation",
+      "subject": "P_ALEX",
+      "object": "P_INGRID",
+      "predicate": "advisor",
+      "value": "Voice & Style Advisor",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m29",
+          "quote": "Sampling 5-8 recent owner messages before drafting"
+        }
+      ]
+    },
+    {
+      "id": "R19",
+      "kind": "relation",
+      "subject": "P_ALEX",
+      "object": "P_ARIA",
+      "predicate": "collaborator",
+      "value": "Today AI Ecosystem Lead",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m30",
+          "quote": "Today AI can mount persona-pack/work/ directly"
+        }
+      ]
+    },
+    {
+      "id": "R20",
+      "kind": "relation",
+      "subject": "P_ALEX",
+      "object": "P_LUCAS",
+      "predicate": "collaborator",
+      "value": "Muse Runtime Engineer",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m33",
+          "quote": "Muse agent successfully consumed CORE.md + people/*.md"
+        }
+      ]
+    },
+    {
+      "id": "R21",
+      "kind": "relation",
+      "subject": "P_ALEX",
+      "object": "P_AMARA",
+      "predicate": "collaborator",
+      "value": "Distinct Agent Architect",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m34",
+          "quote": "Distinct personal agent wired nightly mirrorborn-update"
+        }
+      ]
+    },
+    {
+      "id": "R22",
+      "kind": "relation",
+      "subject": "P_ALEX",
+      "object": "P_DIEGO",
+      "predicate": "collaborator",
+      "value": "OpenClaw Core Maintainer",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m35",
+          "quote": "OpenClaw gateway adapter reads action-policy.md directly"
+        }
+      ]
+    },
+    {
+      "id": "R23",
+      "kind": "relation",
+      "subject": "P_ALEX",
+      "object": "P_MATEO",
+      "predicate": "collaborator",
+      "value": "IM Design Partner",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m31",
+          "quote": "Tested mirrorborn-act in Tier 0 draft mode across Slack and Telegram"
+        }
+      ]
+    },
+    {
+      "id": "R24",
+      "kind": "relation",
+      "subject": "P_ALEX",
+      "object": "P_ZARA",
+      "predicate": "collaborator",
+      "value": "Enterprise Pilot Lead",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m32",
+          "quote": "wants a commercial license quote once v1 is public"
+        }
+      ]
+    },
+    {
+      "id": "R25",
+      "kind": "relation",
+      "subject": "P_ALEX",
+      "object": "P_KAI",
+      "predicate": "community",
+      "value": "OSS Maintainer",
+      "dimension": "community",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m36",
+          "quote": "Love the Agent-as-Adapter Phase 0 idea"
+        }
+      ]
+    },
+    {
+      "id": "R26",
+      "kind": "relation",
+      "subject": "P_ALEX",
+      "object": "P_NINA",
+      "predicate": "community",
+      "value": "Agent Skills Author",
+      "dimension": "community",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m37",
+          "quote": "Tested the one-paste bootstrap prompt in Claude Code and Codex"
+        }
+      ]
+    },
+    {
+      "id": "R27",
+      "kind": "relation",
+      "subject": "P_ALEX",
+      "object": "P_TOMAS",
+      "predicate": "community",
+      "value": "Obsidian PKM Contributor",
+      "dimension": "community",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m38",
+          "quote": "Phase 0 ingestion recipe for Obsidian vaults"
+        }
+      ]
+    },
+    {
+      "id": "R28",
+      "kind": "relation",
+      "subject": "P_ALEX",
+      "object": "P_DANIEL",
+      "predicate": "friend",
+      "value": "Alumni Founder Peer",
+      "dimension": "community",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m40",
+          "quote": "Tried the graph viewer on my own notes"
+        }
+      ]
+    },
+    {
+      "id": "R29",
+      "kind": "relation",
+      "subject": "P_ALEX",
+      "object": "P_KEVIN",
+      "predicate": "friend",
+      "value": "Technical Angel Peer",
+      "dimension": "community",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m26",
+          "quote": "PolyForm Noncommercial 1.0.0"
+        }
+      ]
+    },
+    {
+      "id": "R30",
+      "kind": "relation",
+      "subject": "P_ALEX",
+      "object": "P_MINA",
+      "predicate": "friend",
+      "value": "Staff Engineer Peer",
+      "dimension": "community",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m40",
+          "quote": "finally a personal memory I can actually inspect"
+        }
+      ]
+    },
+    {
+      "id": "R31",
+      "kind": "relation",
+      "subject": "P_ALEX",
+      "object": "P_SAM",
+      "predicate": "family",
+      "value": "Younger brother",
+      "dimension": "family",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m41",
+          "quote": "Mom asked if you're flying home for New Year's dinner."
+        }
+      ]
+    },
+    {
+      "id": "R32",
+      "kind": "relation",
+      "subject": "P_ALEX",
+      "object": "P_MEI",
+      "predicate": "family",
+      "value": "Mother",
+      "dimension": "family",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m41",
+          "quote": "Mom asked if you're flying home"
+        }
+      ]
+    },
+    {
+      "id": "R33",
+      "kind": "relation",
+      "subject": "P_ALEX",
+      "object": "P_RYAN",
+      "predicate": "friend",
+      "value": "College roommate",
+      "dimension": "personal",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m43",
+          "quote": "Ski trip in Tahoe still on for mid-January?"
+        }
+      ]
+    },
+    {
+      "id": "R34",
+      "kind": "relation",
+      "subject": "P_ALEX",
+      "object": "P_JESS",
+      "predicate": "friend",
+      "value": "Weekend climbing partner",
+      "dimension": "personal",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m43",
+          "quote": "private circle"
+        }
+      ]
+    },
+    {
+      "id": "R35",
+      "kind": "relation",
+      "subject": "P_SAM",
+      "object": "P_MEI",
+      "predicate": "family",
+      "value": "Mother and son",
+      "dimension": "family",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m41",
+          "quote": "Mom asked if you're flying home"
+        }
+      ]
+    },
+    {
+      "id": "R36",
+      "kind": "relation",
+      "subject": "P_MAYA",
+      "object": "P_CHLOE",
+      "predicate": "collaborates_with",
+      "value": "Pair on graph_view.html & modal cards",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m07",
+          "quote": "modal reading cards in graph_view.html"
+        }
+      ]
+    },
+    {
+      "id": "R37",
+      "kind": "relation",
+      "subject": "P_MAYA",
+      "object": "P_TARO",
+      "predicate": "collaborates_with",
+      "value": "Co-tune force physics & label readability",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m13",
+          "quote": "dense 50-node clusters stay readable"
+        }
+      ]
+    },
+    {
+      "id": "R38",
+      "kind": "relation",
+      "subject": "P_MAYA",
+      "object": "P_SANA",
+      "predicate": "mentors",
+      "value": "Co-design editorial palette & delta pills",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m16",
+          "quote": "editorial palette and pill-style +NEW / UPDATED delta badges"
+        }
+      ]
+    },
+    {
+      "id": "R39",
+      "kind": "relation",
+      "subject": "P_CHLOE",
+      "object": "P_TARO",
+      "predicate": "collaborates_with",
+      "value": "Canvas hit-testing & force-layout sync",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m13",
+          "quote": "radial repulsion and AABB label collision solver"
+        }
+      ]
+    },
+    {
+      "id": "R40",
+      "kind": "relation",
+      "subject": "P_CHLOE",
+      "object": "P_SANA",
+      "predicate": "collaborates_with",
+      "value": "CSS tokens & high-contrast typography",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m16",
+          "quote": "compact editorial palette"
+        }
+      ]
+    },
+    {
+      "id": "R41",
+      "kind": "relation",
+      "subject": "P_LIAM",
+      "object": "P_MARCUS",
+      "predicate": "collaborates_with",
+      "value": "Co-own CI & release_check.py privacy gates",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m10",
+          "quote": "release_check.py fails closed"
+        }
+      ]
+    },
+    {
+      "id": "R42",
+      "kind": "relation",
+      "subject": "P_LIAM",
+      "object": "P_KENJI",
+      "predicate": "collaborates_with",
+      "value": "Zero-dep compiler performance & UTF-8",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m12",
+          "quote": "deterministic scope compilation handles 250+ people graphs"
+        }
+      ]
+    },
+    {
+      "id": "R43",
+      "kind": "relation",
+      "subject": "P_LIAM",
+      "object": "P_DEVON",
+      "predicate": "collaborates_with",
+      "value": "Automated regression fixtures for delta merges",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m15",
+          "quote": "regression fixtures for nightly delta merging"
+        }
+      ]
+    },
+    {
+      "id": "R44",
+      "kind": "relation",
+      "subject": "P_LIAM",
+      "object": "P_GABE",
+      "predicate": "collaborates_with",
+      "value": "One-step CLI rendering ergonomics",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m05",
+          "quote": "Zero-dep Python 3.10 stdlib build"
+        }
+      ]
+    },
+    {
+      "id": "R45",
+      "kind": "relation",
+      "subject": "P_KENJI",
+      "object": "P_DEVON",
+      "predicate": "collaborates_with",
+      "value": "Incremental claim-superseding test suite",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m15",
+          "quote": "superseded-claim archiving"
+        }
+      ]
+    },
+    {
+      "id": "R46",
+      "kind": "relation",
+      "subject": "P_KENJI",
+      "object": "P_PRIYA",
+      "predicate": "collaborates_with",
+      "value": "Shared corpus schema for v0.2 evals",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m11",
+          "quote": "holdout eval harness"
+        }
+      ]
+    },
+    {
+      "id": "R47",
+      "kind": "relation",
+      "subject": "P_CLAIRE",
+      "object": "P_GABE",
+      "predicate": "collaborates_with",
+      "value": "Copy-paste CLI walkthroughs in specs",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m14",
+          "quote": "minimal copy-paste examples"
+        }
+      ]
+    },
+    {
+      "id": "R48",
+      "kind": "relation",
+      "subject": "P_CLAIRE",
+      "object": "P_MARCUS",
+      "predicate": "collaborates_with",
+      "value": "Documenting Tier 0–3 safety policy rules",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m09",
+          "quote": "Locked Tier 3 hard blocks"
+        }
+      ]
+    },
+    {
+      "id": "R49",
+      "kind": "relation",
+      "subject": "P_MAYA",
+      "object": "P_HANNA",
+      "predicate": "friend",
+      "value": "Design critique exchange on right-pane hierarchy",
+      "dimension": "community",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m02",
+          "quote": "keep node labels crisp and right-pane rows scannable"
+        }
+      ]
+    },
+    {
+      "id": "R50",
+      "kind": "relation",
+      "subject": "P_SOFIA",
+      "object": "P_DAVID",
+      "predicate": "collaborates_with",
+      "value": "v1 launch scope & modular skill strategy",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m19",
+          "quote": "Shipping as 3 orthogonal skills"
+        }
+      ]
+    },
+    {
+      "id": "R51",
+      "kind": "relation",
+      "subject": "P_SOFIA",
+      "object": "P_VICTOR",
+      "predicate": "collaborates_with",
+      "value": "Launch HN & README narrative alignment",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m22",
+          "quote": "Launch HN and GitHub README positioning"
+        }
+      ]
+    },
+    {
+      "id": "R52",
+      "kind": "relation",
+      "subject": "P_SOFIA",
+      "object": "P_RACHEL",
+      "predicate": "collaborates_with",
+      "value": "Design-partner rollout schedule",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m17",
+          "quote": "public v1 release"
+        }
+      ]
+    },
+    {
+      "id": "R53",
+      "kind": "relation",
+      "subject": "P_HANNAH",
+      "object": "P_OWEN",
+      "predicate": "advised_by",
+      "value": "PolyForm Noncommercial & commercial terms",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m26",
+          "quote": "PolyForm Noncommercial 1.0.0"
+        }
+      ]
+    },
+    {
+      "id": "R54",
+      "kind": "relation",
+      "subject": "P_HANNAH",
+      "object": "P_ZARA",
+      "predicate": "coordinates",
+      "value": "Enterprise commercial license inquiry",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m32",
+          "quote": "commercial license quote"
+        }
+      ]
+    },
+    {
+      "id": "R55",
+      "kind": "relation",
+      "subject": "P_RACHEL",
+      "object": "P_ARIA",
+      "predicate": "coordinates",
+      "value": "Today AI Persona Pack onboarding",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m30",
+          "quote": "Today AI can mount persona-pack/work/"
+        }
+      ]
+    },
+    {
+      "id": "R56",
+      "kind": "relation",
+      "subject": "P_RACHEL",
+      "object": "P_LUCAS",
+      "predicate": "coordinates",
+      "value": "Muse runtime compatibility verification",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m33",
+          "quote": "Muse agent successfully consumed CORE.md"
+        }
+      ]
+    },
+    {
+      "id": "R57",
+      "kind": "relation",
+      "subject": "P_RACHEL",
+      "object": "P_AMARA",
+      "predicate": "coordinates",
+      "value": "Distinct nightly scheduler pilot",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m34",
+          "quote": "Distinct personal agent wired nightly mirrorborn-update"
+        }
+      ]
+    },
+    {
+      "id": "R58",
+      "kind": "relation",
+      "subject": "P_VICTOR",
+      "object": "P_CLARA",
+      "predicate": "coordinates",
+      "value": "Developer-tools podcast interview booking",
+      "dimension": "community",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m22",
+          "quote": "evidence-backed digital twins"
+        }
+      ]
+    },
+    {
+      "id": "R59",
+      "kind": "relation",
+      "subject": "P_ARIA",
+      "object": "P_LUCAS",
+      "predicate": "ecosystem_peers",
+      "value": "Shared Markdown Persona Pack spec feedback",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m33",
+          "quote": "consumed CORE.md + people/*.md"
+        }
+      ]
+    },
+    {
+      "id": "R60",
+      "kind": "relation",
+      "subject": "P_DIEGO",
+      "object": "P_MATEO",
+      "predicate": "collaborates_with",
+      "value": "Slack/Telegram Tier 0 & Tier 2 routing tests",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m35",
+          "quote": "enforce Tier 2 confirmation pings"
+        }
+      ]
+    },
+    {
+      "id": "R61",
+      "kind": "relation",
+      "subject": "P_AMARA",
+      "object": "P_SORA",
+      "predicate": "collaborates_with",
+      "value": "Calendar free-slot lookup for Tier 1 replies",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m34",
+          "quote": "native cron scheduler"
+        }
+      ]
+    },
+    {
+      "id": "R62",
+      "kind": "relation",
+      "subject": "P_ARIA",
+      "object": "P_EMIL",
+      "predicate": "collaborates_with",
+      "value": "Notion workspace Phase 0 ingestion pilot",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m30",
+          "quote": "read-only Markdown folder"
+        }
+      ]
+    },
+    {
+      "id": "R63",
+      "kind": "relation",
+      "subject": "P_DIEGO",
+      "object": "P_MARCUS",
+      "predicate": "collaborates_with",
+      "value": "Aligning OpenClaw safety hooks with Tier 3",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m35",
+          "quote": "reads action-policy.md directly"
+        }
+      ]
+    },
+    {
+      "id": "R64",
+      "kind": "relation",
+      "subject": "P_MARCUS",
+      "object": "P_NOAH",
+      "predicate": "advised_by",
+      "value": "Physical scope isolation threat model",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m23",
+          "quote": "physically separated from work packs"
+        }
+      ]
+    },
+    {
+      "id": "R65",
+      "kind": "relation",
+      "subject": "P_MAYA",
+      "object": "P_EVELYN",
+      "predicate": "advised_by",
+      "value": "Graduated autonomy & inspectable UI trust",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m25",
+          "quote": "Graduated 4-tier autonomy"
+        }
+      ]
+    },
+    {
+      "id": "R66",
+      "kind": "relation",
+      "subject": "P_KENJI",
+      "object": "P_RAJ",
+      "predicate": "advised_by",
+      "value": "Append-only provenance & temporal claim graph",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m28",
+          "quote": "append-only evidence records"
+        }
+      ]
+    },
+    {
+      "id": "R67",
+      "kind": "relation",
+      "subject": "P_PRIYA",
+      "object": "P_INGRID",
+      "predicate": "advised_by",
+      "value": "Few-shot voice calibration & style metrics",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m29",
+          "quote": "Sampling 5-8 recent owner messages"
+        }
+      ]
+    },
+    {
+      "id": "R68",
+      "kind": "relation",
+      "subject": "P_NOAH",
+      "object": "P_RAJ",
+      "predicate": "academic_peers",
+      "value": "Co-authored workshop note on auditable memory",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m28",
+          "quote": "avoids silent profile drift"
+        }
+      ]
+    },
+    {
+      "id": "R69",
+      "kind": "relation",
+      "subject": "P_KAI",
+      "object": "P_NINA",
+      "predicate": "community_peers",
+      "value": "Co-reviewing cross-agent skill conventions",
+      "dimension": "community",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m37",
+          "quote": "one-paste bootstrap prompt"
+        }
+      ]
+    },
+    {
+      "id": "R70",
+      "kind": "relation",
+      "subject": "P_KAI",
+      "object": "P_TOMAS",
+      "predicate": "community_peers",
+      "value": "Phase 0 markdown & vault adapter recipes",
+      "dimension": "community",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m38",
+          "quote": "Obsidian vaults + Markdown meeting notes"
+        }
+      ]
+    },
+    {
+      "id": "R71",
+      "kind": "relation",
+      "subject": "P_CHLOE",
+      "object": "P_YUKI",
+      "predicate": "collaborates_with",
+      "value": "CJK font stack & bilingual layout QA",
+      "dimension": "community",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m39",
+          "quote": "Reviewed CJK typography"
+        }
+      ]
+    },
+    {
+      "id": "R72",
+      "kind": "relation",
+      "subject": "P_KAI",
+      "object": "P_FATIMA",
+      "predicate": "community_peers",
+      "value": "Local corpus indexing speed benchmarks",
+      "dimension": "community",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m36",
+          "quote": "Agent-as-Adapter Phase 0"
+        }
+      ]
+    },
+    {
+      "id": "R73",
+      "kind": "relation",
+      "subject": "P_NINA",
+      "object": "P_LEO",
+      "predicate": "community_peers",
+      "value": "Refining Tier 2 escalation alert prompts",
+      "dimension": "community",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m37",
+          "quote": "Claude Code and Codex"
+        }
+      ]
+    },
+    {
+      "id": "R74",
+      "kind": "relation",
+      "subject": "P_SANA",
+      "object": "P_MEILING",
+      "predicate": "community_peers",
+      "value": "Warm editorial palette & zoom shortcuts",
+      "dimension": "community",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m16",
+          "quote": "compact editorial palette"
+        }
+      ]
+    },
+    {
+      "id": "R75",
+      "kind": "relation",
+      "subject": "P_NOAH",
+      "object": "P_SAMIR",
+      "predicate": "community_peers",
+      "value": "Offline-only HTML graph privacy verification",
+      "dimension": "community",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m23",
+          "quote": "physically separated from work packs"
+        }
+      ]
+    },
+    {
+      "id": "R76",
+      "kind": "relation",
+      "subject": "P_DANIEL",
+      "object": "P_MINA",
+      "predicate": "friend",
+      "value": "Comparing Markdown Persona Packs vs RAG",
+      "dimension": "community",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m40",
+          "quote": "personal memory I can actually inspect"
+        }
+      ]
+    },
+    {
+      "id": "R77",
+      "kind": "relation",
+      "subject": "P_DAVID",
+      "object": "P_KEVIN",
+      "predicate": "friend",
+      "value": "Open-source noncommercial licensing strategy",
+      "dimension": "community",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m26",
+          "quote": "PolyForm Noncommercial 1.0.0"
+        }
+      ]
+    },
+    {
+      "id": "F01",
+      "kind": "fact",
+      "subject": "P_ALEX",
+      "predicate": "Engineering Principle",
+      "value": "Keeps core Mirrorborn scripts strictly Python 3.10+ stdlib with zero third-party dependencies",
+      "dimension": "work_career",
+      "topic": "architecture",
+      "time": {
+        "at": "2026-12-04"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m06",
+          "quote": "Keep it zero-dep—no pandas, no pydantic, no heavy build chain."
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "kind": "fact",
+      "subject": "P_ALEX",
+      "predicate": "Launch Gate",
+      "value": "Requires polished EN/ZH synthetic graphs and zero-failure release_check.py before public v1 launch",
+      "dimension": "projects",
+      "topic": "launch",
+      "time": {
+        "at": "2026-12-11"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m18",
+          "quote": "Only if both EN and ZH synthetic graphs look great and release_check passes with zero warnings."
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "kind": "fact",
+      "subject": "P_ALEX",
+      "predicate": "Privacy Architecture",
+      "value": "Compiles each authorized scope (work/public/full) into its own physically isolated Markdown directory",
+      "dimension": "projects",
+      "topic": "security",
+      "time": {
+        "at": "2026-12-13"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m24",
+          "quote": "100%. Each scope compiles to its own standalone Markdown directory."
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "kind": "fact",
+      "subject": "P_ALEX",
+      "predicate": "Licensing Decision",
+      "value": "Selected PolyForm Noncommercial 1.0.0 so personal/research use is free while commercial use requires authorization",
+      "dimension": "work_career",
+      "topic": "licensing",
+      "time": {
+        "at": "2026-12-15"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m27",
+          "quote": "switched LICENSE to PolyForm-Noncommercial-1.0.0."
+        }
+      ]
+    },
+    {
+      "id": "F05",
+      "kind": "fact",
+      "subject": "P_ALEX",
+      "predicate": "Onboarding Strategy",
+      "value": "Provides a one-paste self-adapting bootstrap prompt at the top of README for any personal agent",
+      "dimension": "projects",
+      "topic": "architecture",
+      "time": {
+        "at": "2026-12-12"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m20",
+          "quote": "Plus a one-paste bootstrap prompt right at the top of README so any agent self-installs."
+        }
+      ]
+    },
+    {
+      "id": "F06",
+      "kind": "fact",
+      "subject": "P_ALEX",
+      "predicate": "UI Interaction Principle",
+      "value": "Prefers toggle-on-second-click node selection and crisp scannable inspector rows over dense walls of text",
+      "dimension": "projects",
+      "topic": "graph-ui",
+      "time": {
+        "at": "2026-12-05"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m08",
+          "quote": "Clicking a selected node a second time should reset back to the owner overview."
+        }
+      ]
+    },
+    {
+      "id": "F07",
+      "kind": "fact",
+      "subject": "P_ALEX",
+      "predicate": "Release Hygiene Mandate",
+      "value": "Mandates fail-closed regex scanning in release_check.py for local paths, private emails, and API keys",
+      "dimension": "projects",
+      "topic": "security",
+      "time": {
+        "at": "2026-12-06"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m10",
+          "quote": "Make sure release_check.py fails closed on any local user paths, emails, or API keys."
+        }
+      ]
+    },
+    {
+      "id": "F08",
+      "kind": "fact",
+      "subject": "P_ALEX",
+      "predicate": "Holiday Travel",
+      "value": "Booked Dec 30 evening flight home for New Year's family dinner",
+      "dimension": "lifestyle",
+      "topic": "personal",
+      "time": {
+        "at": "2026-12-19"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m42",
+          "quote": "Booked the Dec 30 evening flight already, don't worry."
+        }
+      ]
+    },
+    {
+      "id": "F09",
+      "kind": "fact",
+      "subject": "P_MAYA",
+      "predicate": "Relocation",
+      "value": "Moving design studio to Seattle in January 2027",
+      "dimension": "lifestyle",
+      "topic": "team",
+      "time": {
+        "at": "2026-12-03"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m03",
+          "quote": "I'm moving my design studio to Seattle in January."
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "kind": "fact",
+      "subject": "P_MAYA",
+      "predicate": "Graph Visual System",
+      "value": "Designed the organic force-directed graph, muted editorial palette, and compact 46/54 split layout",
+      "dimension": "work_career",
+      "topic": "graph-ui",
+      "time": {
+        "at": "2026-12-01"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m01",
+          "quote": "lock the force-directed graph physics and hover card layout"
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "kind": "fact",
+      "subject": "P_LIAM",
+      "predicate": "Zero-Dep Pipeline",
+      "value": "Maintains Python 3.10+ stdlib compilation pipeline passing 64 tests in 0.4s on Windows and macOS",
+      "dimension": "work_career",
+      "topic": "architecture",
+      "time": {
+        "at": "2026-12-04"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m05",
+          "quote": "Zero-dep Python 3.10 stdlib build passed all 64 tests in 0.4s across Windows and macOS."
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "kind": "fact",
+      "subject": "P_CHLOE",
+      "predicate": "Bilingual Graph UI",
+      "value": "Implemented instant EN/ZH toggle, richness-scaled node sizing, and click-to-expand modal reading cards",
+      "dimension": "projects",
+      "topic": "graph-ui",
+      "time": {
+        "at": "2026-12-05"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m07",
+          "quote": "Wired the EN/ZH bilingual toggle, richness-scaled node radii, and modal reading cards"
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "kind": "fact",
+      "subject": "P_MARCUS",
+      "predicate": "Tier 3 Hard Blocks",
+      "value": "Enforced unconditional hard blocks on password managers, checkout pages, elevated OS prompts, and destructive commands",
+      "dimension": "projects",
+      "topic": "security",
+      "time": {
+        "at": "2026-12-06"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m09",
+          "quote": "Locked Tier 3 hard blocks: password managers, checkout flows, elevated prompts, and destructive shell commands."
+        }
+      ]
+    },
+    {
+      "id": "F14",
+      "kind": "fact",
+      "subject": "P_PRIYA",
+      "predicate": "Voice Calibration Eval",
+      "value": "Prepared voice-style calibration benchmark and holdout eval harness for v0.2",
+      "dimension": "projects",
+      "topic": "evals",
+      "time": {
+        "at": "2026-12-07"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m11",
+          "quote": "Voice-style calibration benchmark and holdout eval harness are ready for v0.2."
+        }
+      ]
+    },
+    {
+      "id": "F15",
+      "kind": "fact",
+      "subject": "P_KENJI",
+      "predicate": "Compiler Scaling",
+      "value": "Verified deterministic scope compilation handles 250+ people graphs in under 120ms",
+      "dimension": "projects",
+      "topic": "architecture",
+      "time": {
+        "at": "2026-12-08"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m12",
+          "quote": "Verified deterministic scope compilation handles 250+ people graphs in under 120ms."
+        }
+      ]
+    },
+    {
+      "id": "F16",
+      "kind": "fact",
+      "subject": "P_TARO",
+      "predicate": "Collision-Free Layout",
+      "value": "Tuned radial cluster repulsion and AABB label solver so dense 50-node graphs stay overlap-free",
+      "dimension": "projects",
+      "topic": "graph-ui",
+      "time": {
+        "at": "2026-12-09"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m13",
+          "quote": "Tuned radial repulsion and AABB label collision solver so dense 50-node clusters stay readable."
+        }
+      ]
+    },
+    {
+      "id": "F17",
+      "kind": "fact",
+      "subject": "P_CLAIRE",
+      "predicate": "Spec Authoring",
+      "value": "Completed corpus-v1.md, persona-pack-v1.md, and action-policy-v1.md with minimal copy-paste examples",
+      "dimension": "projects",
+      "topic": "docs",
+      "time": {
+        "at": "2026-12-09"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m14",
+          "quote": "Finished spec/corpus-v1.md and spec/persona-pack-v1.md with minimal copy-paste examples."
+        }
+      ]
+    },
+    {
+      "id": "F18",
+      "kind": "fact",
+      "subject": "P_DEVON",
+      "predicate": "Delta Regression Suite",
+      "value": "Built deterministic regression fixtures covering nightly delta merges and superseded-claim archiving",
+      "dimension": "projects",
+      "topic": "architecture",
+      "time": {
+        "at": "2026-12-10"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m15",
+          "quote": "Added regression fixtures for nightly delta merging and superseded-claim archiving."
+        }
+      ]
+    },
+    {
+      "id": "F19",
+      "kind": "fact",
+      "subject": "P_SANA",
+      "predicate": "Delta Badge Design",
+      "value": "Crafted high-legibility emerald (+NEW) and amber (UPDATED) pill badges for delta-diff views",
+      "dimension": "projects",
+      "topic": "graph-ui",
+      "time": {
+        "at": "2026-12-10"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m16",
+          "quote": "Built the compact editorial palette and pill-style +NEW / UPDATED delta badges"
+        }
+      ]
+    },
+    {
+      "id": "F20",
+      "kind": "fact",
+      "subject": "P_GABE",
+      "predicate": "One-Step Render UX",
+      "value": "Made --corpus optional in render_graph_view.py so any knowledge.json renders to HTML in one command",
+      "dimension": "projects",
+      "topic": "architecture",
+      "time": {
+        "at": "2026-12-04"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m05",
+          "quote": "Zero-dep Python 3.10 stdlib build"
+        }
+      ]
+    },
+    {
+      "id": "F21",
+      "kind": "fact",
+      "subject": "P_SOFIA",
+      "predicate": "Launch Coordination",
+      "value": "Coordinating Dec 28 public v1 release gates and partner pilot readiness",
+      "dimension": "projects",
+      "topic": "launch",
+      "time": {
+        "at": "2026-12-11"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m17",
+          "quote": "Are we targeting Dec 28 for the public v1 release?"
+        }
+      ]
+    },
+    {
+      "id": "F22",
+      "kind": "fact",
+      "subject": "P_DAVID",
+      "predicate": "Modular Skill Strategy",
+      "value": "Championed 3 orthogonal skills (profile, update, act) so external agents never couple to internal files",
+      "dimension": "work_career",
+      "topic": "architecture",
+      "time": {
+        "at": "2026-12-12"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m19",
+          "quote": "Shipping as 3 orthogonal skills makes Mirrorborn trivially pluggable"
+        }
+      ]
+    },
+    {
+      "id": "F23",
+      "kind": "fact",
+      "subject": "P_HANNAH",
+      "predicate": "Commercial Licensing",
+      "value": "Routes commercial licensing inquiries to personalcontext26@gmail.com under PolyForm Noncommercial 1.0.0",
+      "dimension": "work_career",
+      "topic": "licensing",
+      "time": {
+        "at": "2026-12-12"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m21",
+          "quote": "Commercial licensing inbox is routed to personalcontext26@gmail.com."
+        }
+      ]
+    },
+    {
+      "id": "F24",
+      "kind": "fact",
+      "subject": "P_VICTOR",
+      "predicate": "Launch Storytelling",
+      "value": "Drafted Launch HN post and README narrative around inspectable, evidence-backed digital twins",
+      "dimension": "projects",
+      "topic": "launch",
+      "time": {
+        "at": "2026-12-13"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m22",
+          "quote": "Drafted the Launch HN and GitHub README positioning"
+        }
+      ]
+    },
+    {
+      "id": "F25",
+      "kind": "fact",
+      "subject": "P_RACHEL",
+      "predicate": "Runtime Partnerships",
+      "value": "Coordinates Persona Pack compatibility across Today AI, Muse, Distinct, and OpenClaw",
+      "dimension": "projects",
+      "topic": "ecosystem",
+      "time": {
+        "at": "2026-12-16"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m30",
+          "quote": "Today AI can mount persona-pack/work/ directly"
+        }
+      ]
+    },
+    {
+      "id": "F26",
+      "kind": "fact",
+      "subject": "P_ARIA",
+      "predicate": "Today AI Mounting",
+      "value": "Today AI mounts persona-pack/work/ directly as a read-only Markdown folder with zero custom glue",
+      "dimension": "projects",
+      "topic": "ecosystem",
+      "time": {
+        "at": "2026-12-16"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m30",
+          "quote": "Today AI can mount persona-pack/work/ directly as a read-only Markdown folder."
+        }
+      ]
+    },
+    {
+      "id": "F27",
+      "kind": "fact",
+      "subject": "P_LUCAS",
+      "predicate": "Muse Compatibility",
+      "value": "Confirmed Muse personal agent reads CORE.md and people/*.md cleanly on first mount",
+      "dimension": "projects",
+      "topic": "ecosystem",
+      "time": {
+        "at": "2026-12-18"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m33",
+          "quote": "Muse agent successfully consumed CORE.md + people/*.md on first mount."
+        }
+      ]
+    },
+    {
+      "id": "F28",
+      "kind": "fact",
+      "subject": "P_AMARA",
+      "predicate": "Distinct Cron Sync",
+      "value": "Wired nightly mirrorborn-update directly into Distinct's native cron scheduler",
+      "dimension": "projects",
+      "topic": "ecosystem",
+      "time": {
+        "at": "2026-12-18"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m34",
+          "quote": "Distinct personal agent wired nightly mirrorborn-update into its native cron scheduler."
+        }
+      ]
+    },
+    {
+      "id": "F29",
+      "kind": "fact",
+      "subject": "P_DIEGO",
+      "predicate": "OpenClaw Safety Hook",
+      "value": "Built OpenClaw gateway adapter reading action-policy.md to trigger Tier 2 confirmation pings",
+      "dimension": "projects",
+      "topic": "security",
+      "time": {
+        "at": "2026-12-18"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m35",
+          "quote": "OpenClaw gateway adapter reads action-policy.md directly to enforce Tier 2 confirmation pings."
+        }
+      ]
+    },
+    {
+      "id": "F30",
+      "kind": "fact",
+      "subject": "P_MATEO",
+      "predicate": "IM Draft Validation",
+      "value": "Verified mirrorborn-act Tier 0 draft mode across Slack and Telegram with zero bot boilerplate",
+      "dimension": "projects",
+      "topic": "ecosystem",
+      "time": {
+        "at": "2026-12-17"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m31",
+          "quote": "Tested mirrorborn-act in Tier 0 draft mode across Slack and Telegram"
+        }
+      ]
+    },
+    {
+      "id": "F31",
+      "kind": "fact",
+      "subject": "P_ZARA",
+      "predicate": "Enterprise Interest",
+      "value": "Requested commercial license pricing for deploying scoped Persona Packs across her engineering org",
+      "dimension": "projects",
+      "topic": "licensing",
+      "time": {
+        "at": "2026-12-17"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m32",
+          "quote": "Our platform team wants a commercial license quote once v1 is public."
+        }
+      ]
+    },
+    {
+      "id": "F32",
+      "kind": "fact",
+      "subject": "P_SORA",
+      "predicate": "Calendar Free-Slots",
+      "value": "Prototyped read-only calendar free-slot verification for Tier 1 habitual scheduling replies",
+      "dimension": "projects",
+      "topic": "ecosystem",
+      "time": {
+        "at": "2026-12-18"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m34",
+          "quote": "native cron scheduler"
+        }
+      ]
+    },
+    {
+      "id": "F33",
+      "kind": "fact",
+      "subject": "P_EMIL",
+      "predicate": "Notion Phase 0 Pilot",
+      "value": "Tested Agent-as-Adapter Phase 0 over exported Notion project pages and weekly standup notes",
+      "dimension": "projects",
+      "topic": "ecosystem",
+      "time": {
+        "at": "2026-12-16"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m30",
+          "quote": "read-only Markdown folder"
+        }
+      ]
+    },
+    {
+      "id": "F34",
+      "kind": "fact",
+      "subject": "P_NOAH",
+      "predicate": "Isolation Mandate",
+      "value": "Advised physical per-scope directory separation rather than prompt-only confidentiality rules",
+      "dimension": "projects",
+      "topic": "security",
+      "time": {
+        "at": "2026-12-13"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m23",
+          "quote": "Keep personal scopes physically separated from work packs—never rely on prompt instructions alone."
+        }
+      ]
+    },
+    {
+      "id": "F35",
+      "kind": "fact",
+      "subject": "P_EVELYN",
+      "predicate": "Graduated Autonomy",
+      "value": "Validated that 4-tier graduated autonomy dramatically increases user comfort with action-taking twins",
+      "dimension": "projects",
+      "topic": "security",
+      "time": {
+        "at": "2026-12-14"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m25",
+          "quote": "Graduated 4-tier autonomy builds real user trust."
+        }
+      ]
+    },
+    {
+      "id": "F36",
+      "kind": "fact",
+      "subject": "P_OWEN",
+      "predicate": "License Selection",
+      "value": "Recommended PolyForm Noncommercial 1.0.0 to keep personal/academic use open while reserving commercial rights",
+      "dimension": "work_career",
+      "topic": "licensing",
+      "time": {
+        "at": "2026-12-15"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m26",
+          "quote": "Use PolyForm Noncommercial 1.0.0 instead of MIT"
+        }
+      ]
+    },
+    {
+      "id": "F37",
+      "kind": "fact",
+      "subject": "P_RAJ",
+      "predicate": "Temporal Provenance",
+      "value": "Advised modeling claims as append-only evidence records with explicit time validity to prevent silent drift",
+      "dimension": "projects",
+      "topic": "architecture",
+      "time": {
+        "at": "2026-12-15"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m28",
+          "quote": "Treating claims as append-only evidence records with time validity avoids silent profile drift."
+        }
+      ]
+    },
+    {
+      "id": "F38",
+      "kind": "fact",
+      "subject": "P_INGRID",
+      "predicate": "Voice Grounding",
+      "value": "Recommended sampling 5–8 recent self-typed messages in the active chat over static persona adjectives",
+      "dimension": "projects",
+      "topic": "evals",
+      "time": {
+        "at": "2026-12-16"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m29",
+          "quote": "Sampling 5-8 recent owner messages before drafting beats static adjectives"
+        }
+      ]
+    },
+    {
+      "id": "F39",
+      "kind": "fact",
+      "subject": "P_KAI",
+      "predicate": "Phase 0 Endorsement",
+      "value": "Endorsed Agent-as-Adapter Phase 0 for ingesting arbitrary chat exports without IM vendor lock-in",
+      "dimension": "projects",
+      "topic": "architecture",
+      "time": {
+        "at": "2026-12-18"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m36",
+          "quote": "Love the Agent-as-Adapter Phase 0 idea—no brittle platform-specific exporters."
+        }
+      ]
+    },
+    {
+      "id": "F40",
+      "kind": "fact",
+      "subject": "P_NINA",
+      "predicate": "Bootstrap Verification",
+      "value": "Confirmed the one-paste bootstrap prompt installs all 3 skills cleanly in Claude Code and Codex",
+      "dimension": "projects",
+      "topic": "launch",
+      "time": {
+        "at": "2026-12-19"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m37",
+          "quote": "Tested the one-paste bootstrap prompt in Claude Code and Codex—worked on first try."
+        }
+      ]
+    },
+    {
+      "id": "F41",
+      "kind": "fact",
+      "subject": "P_TOMAS",
+      "predicate": "Obsidian Recipe",
+      "value": "Contributed a Phase 0 ingestion recipe for Obsidian vaults and Markdown meeting notes",
+      "dimension": "projects",
+      "topic": "ecosystem",
+      "time": {
+        "at": "2026-12-19"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m38",
+          "quote": "Contributed a Phase 0 ingestion recipe for Obsidian vaults + Markdown meeting notes."
+        }
+      ]
+    },
+    {
+      "id": "F42",
+      "kind": "fact",
+      "subject": "P_YUKI",
+      "predicate": "CJK Typography Audit",
+      "value": "Audited Chinese/Japanese typography and zero-wrap label spacing across Safari, Chrome, and Edge",
+      "dimension": "projects",
+      "topic": "graph-ui",
+      "time": {
+        "at": "2026-12-19"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m39",
+          "quote": "Reviewed CJK typography and bilingual label wrapping"
+        }
+      ]
+    },
+    {
+      "id": "F43",
+      "kind": "fact",
+      "subject": "P_DANIEL",
+      "predicate": "Inspectable Memory",
+      "value": "Praised Mirrorborn's interactive graph for making personal agent memory auditable instead of opaque",
+      "dimension": "projects",
+      "topic": "graph-ui",
+      "time": {
+        "at": "2026-12-19"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m40",
+          "quote": "finally a personal memory I can actually inspect and audit."
+        }
+      ]
+    },
+    {
+      "id": "F44",
+      "kind": "fact",
+      "subject": "P_RYAN",
+      "predicate": "Ski Plan",
+      "value": "Organizing mid-January Tahoe ski trip",
+      "dimension": "lifestyle",
+      "topic": "personal",
+      "time": {
+        "at": "2026-12-20"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m43",
+          "quote": "Ski trip in Tahoe still on for mid-January?"
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "kind": "relation",
+      "subject": "P_ALEX",
+      "object": "P_ELENA",
+      "predicate": "colleague",
+      "value": "DevRel lead for interactive walkthrough",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m44",
+          "quote": "produce the 60-second interactive graph & Persona Pack walkthrough"
+        }
+      ],
+      "added_in": "D20261221"
+    },
+    {
+      "id": "D02",
+      "kind": "relation",
+      "subject": "P_ELENA",
+      "object": "P_MAYA",
+      "predicate": "collaborates_with",
+      "value": "Coordinating visual polish for README showcase",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m46",
+          "quote": "high-DPI README screenshots"
+        }
+      ],
+      "added_in": "D20261221"
+    },
+    {
+      "id": "D03",
+      "kind": "relation",
+      "subject": "P_ALEX",
+      "object": "P_ETHAN",
+      "predicate": "collaborator",
+      "value": "Local LLM hardware benchmark partner",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m48",
+          "quote": "Benchmarking Mirrorborn Persona Pack with local Ollama models"
+        }
+      ],
+      "added_in": "D20261221"
+    },
+    {
+      "id": "D04",
+      "kind": "relation",
+      "subject": "P_ETHAN",
+      "object": "P_KENJI",
+      "predicate": "collaborates_with",
+      "value": "Profiling local context window & pack size",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m48",
+          "quote": "RTX 5090 workstation"
+        }
+      ],
+      "added_in": "D20261221"
+    },
+    {
+      "id": "D05",
+      "kind": "relation",
+      "subject": "P_ALEX",
+      "object": "P_BEN",
+      "predicate": "friend",
+      "value": "Former engineering teammate",
+      "dimension": "community",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m49",
+          "quote": "Saw the dense 50-node multi-circle graph preview"
+        }
+      ],
+      "added_in": "D20261221"
+    },
+    {
+      "id": "D06",
+      "kind": "relation",
+      "subject": "P_ALEX",
+      "object": "P_NADIA",
+      "predicate": "collaborator",
+      "value": "macOS v1.1 voice+screen desktop agent partner",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m51",
+          "quote": "macOS voice+screen desktop agent prototype for Mirrorborn v1.1"
+        }
+      ],
+      "added_in": "D20261221"
+    },
+    {
+      "id": "D07",
+      "kind": "relation",
+      "subject": "P_NADIA",
+      "object": "P_EVELYN",
+      "predicate": "advised_by",
+      "value": "Human-priority interruption & overlay HCI",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m51",
+          "quote": "macOS voice+screen desktop agent prototype"
+        }
+      ],
+      "added_in": "D20261221"
+    },
+    {
+      "id": "D08",
+      "kind": "relation",
+      "subject": "P_KAI",
+      "object": "P_OSCAR",
+      "predicate": "community_peers",
+      "value": "GitHub Pages static graph publishing workflow",
+      "dimension": "community",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m52",
+          "quote": "GitHub Actions workflow template for publishing interactive graphs"
+        }
+      ],
+      "added_in": "D20261221"
+    },
+    {
+      "id": "D09",
+      "kind": "relation",
+      "subject": "P_NOAH",
+      "object": "P_HELENA",
+      "predicate": "academic_peers",
+      "value": "Co-reviewing physical scope isolation as a privacy standard",
+      "dimension": "work",
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m53",
+          "quote": "physical scope isolation as a practical privacy pattern"
+        }
+      ],
+      "added_in": "D20261221"
+    },
+    {
+      "id": "D10",
+      "kind": "fact",
+      "subject": "P_ELENA",
+      "predicate": "Walkthrough Script",
+      "value": "Filming 60-second showcase highlighting multi-circle force graph and nightly delta diff view",
+      "dimension": "projects",
+      "topic": "launch",
+      "time": {
+        "at": "2026-12-21"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m45",
+          "quote": "Let's highlight the multi-circle force graph and nightly delta diff view first."
+        }
+      ],
+      "added_in": "D20261221"
+    },
+    {
+      "id": "D11",
+      "kind": "fact",
+      "subject": "P_MAYA",
+      "predicate": "Delta Pill Polish",
+      "value": "Shipped emerald (+NEW) and amber (UPDATED) delta pill badges plus high-DPI README screenshots",
+      "dimension": "projects",
+      "topic": "graph-ui",
+      "time": {
+        "at": "2026-12-21"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m46",
+          "quote": "Polished emerald (+NEW) and amber (UPDATED) delta pill badges and high-DPI README screenshots."
+        }
+      ],
+      "added_in": "D20261221"
+    },
+    {
+      "id": "D12",
+      "kind": "fact",
+      "subject": "P_ETHAN",
+      "predicate": "Local Model Benchmark",
+      "value": "Verified low-latency Persona Pack inference with local Ollama models on RTX 5090",
+      "dimension": "projects",
+      "topic": "ecosystem",
+      "time": {
+        "at": "2026-12-21"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m48",
+          "quote": "Benchmarking Mirrorborn Persona Pack with local Ollama models on an RTX 5090 workstation."
+        }
+      ],
+      "added_in": "D20261221"
+    },
+    {
+      "id": "D13",
+      "kind": "fact",
+      "subject": "P_BEN",
+      "predicate": "Graph Preview Feedback",
+      "value": "Highlighted the 50-node multi-circle graph as a major leap over opaque vector memory",
+      "dimension": "interests",
+      "topic": "graph-ui",
+      "time": {
+        "at": "2026-12-21"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m49",
+          "quote": "Saw the dense 50-node multi-circle graph preview—huge leap over opaque vector stores."
+        }
+      ],
+      "added_in": "D20261221"
+    },
+    {
+      "id": "D14",
+      "kind": "fact",
+      "subject": "P_LIAM",
+      "predicate": "Windows UTF-8 Tests",
+      "value": "Added automated Windows UTF-8 test coverage for compile_persona_pack.py and render_delta_graph_view.py",
+      "dimension": "projects",
+      "topic": "architecture",
+      "time": {
+        "at": "2026-12-21"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m50",
+          "quote": "Added Windows UTF-8 test coverage for compile_persona_pack.py and render_delta_graph_view.py."
+        }
+      ],
+      "added_in": "D20261221"
+    },
+    {
+      "id": "D15",
+      "kind": "fact",
+      "subject": "P_NADIA",
+      "predicate": "v1.1 Desktop Prototype",
+      "value": "Prototyping a macOS voice+screen desktop agent wired to Mirrorborn's 4-tier action-policy.md",
+      "dimension": "projects",
+      "topic": "ecosystem",
+      "time": {
+        "at": "2026-12-21"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m51",
+          "quote": "Planning a macOS voice+screen desktop agent prototype for Mirrorborn v1.1."
+        }
+      ],
+      "added_in": "D20261221"
+    },
+    {
+      "id": "D16",
+      "kind": "fact",
+      "subject": "P_OSCAR",
+      "predicate": "GitHub Pages Action",
+      "value": "Submitted a zero-config GitHub Actions template to publish interactive HTML graphs on GitHub Pages",
+      "dimension": "projects",
+      "topic": "launch",
+      "time": {
+        "at": "2026-12-21"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m52",
+          "quote": "Submitted a GitHub Actions workflow template for publishing interactive graphs on GitHub Pages."
+        }
+      ],
+      "added_in": "D20261221"
+    },
+    {
+      "id": "D17",
+      "kind": "fact",
+      "subject": "P_HELENA",
+      "predicate": "Privacy Pattern Note",
+      "value": "Published a policy review endorsing Mirrorborn's physical per-scope directory isolation",
+      "dimension": "projects",
+      "topic": "security",
+      "time": {
+        "at": "2026-12-21"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m53",
+          "quote": "Published a review note praising Mirrorborn's physical scope isolation as a practical privacy pattern."
+        }
+      ],
+      "added_in": "D20261221"
+    },
+    {
+      "id": "D18",
+      "kind": "fact",
+      "subject": "P_SOFIA",
+      "predicate": "v1.0 Readiness Sign-off",
+      "value": "Confirmed EN/ZH graphs, 3 skills, and zero-failure release_check meet v1.0 launch criteria",
+      "dimension": "projects",
+      "topic": "launch",
+      "time": {
+        "at": "2026-12-21"
+      },
+      "status": "accepted",
+      "evidence": [
+        {
+          "message_id": "m45",
+          "quote": "highlight the multi-circle force graph and nightly delta diff view first"
+        }
+      ],
+      "added_in": "D20261221"
+    }
+  ],
+  "dyads": [
+    {
+      "person": "P_MAYA",
+      "closeness": "close",
+      "registers": [
+        "direct",
+        "creative"
+      ],
+      "summary": "Fast, crisp design reviews with clear visual constraints and warm rapport.",
+      "warmth": {
+        "level": 4,
+        "label": "warm",
+        "reason": "Direct encouragement and zero fluff.",
+        "evidence": [
+          {
+            "message_id": "m04",
+            "quote": "Huge upgrade. Let's grab coffee before you fly out."
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "message_id": "m02",
+          "quote": "Yep, keep node labels crisp and right-pane rows scannable."
+        }
+      ]
+    },
+    {
+      "person": "P_LIAM",
+      "closeness": "close",
+      "registers": [
+        "concise",
+        "technical"
+      ],
+      "summary": "High-trust engineering syncs focused on zero-dependency simplicity.",
+      "warmth": {
+        "level": 4,
+        "label": "warm",
+        "reason": "Short, high-signal mutual respect.",
+        "evidence": [
+          {
+            "message_id": "m06",
+            "quote": "Clean. Keep it zero-dep—no pandas, no pydantic."
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "message_id": "m06",
+          "quote": "Clean. Keep it zero-dep—no pandas, no pydantic."
+        }
+      ]
+    },
+    {
+      "person": "P_DAVID",
+      "closeness": "close",
+      "registers": [
+        "strategic",
+        "direct"
+      ],
+      "summary": "Co-founder alignment on modular 3-skill architecture and ecosystem openness.",
+      "warmth": {
+        "level": 4,
+        "label": "warm",
+        "reason": "Shared product instincts and rapid agreement.",
+        "evidence": [
+          {
+            "message_id": "m20",
+            "quote": "Agreed. Plus a one-paste bootstrap prompt right at the top of README"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "message_id": "m20",
+          "quote": "Agreed. Plus a one-paste bootstrap prompt right at the top of README"
+        }
+      ]
+    },
+    {
+      "person": "P_SOFIA",
+      "closeness": "close",
+      "registers": [
+        "structured",
+        "milestone-driven"
+      ],
+      "summary": "Launch-gate discussions balancing visual quality with deterministic release checks.",
+      "warmth": {
+        "level": 3,
+        "label": "steady",
+        "reason": "Crisp decision-making on launch dates.",
+        "evidence": [
+          {
+            "message_id": "m18",
+            "quote": "Only if both EN and ZH synthetic graphs look great and release_check passes"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "message_id": "m18",
+          "quote": "Only if both EN and ZH synthetic graphs look great and release_check passes"
+        }
+      ]
+    },
+    {
+      "person": "P_NOAH",
+      "closeness": "close",
+      "registers": [
+        "rigorous",
+        "privacy-first"
+      ],
+      "summary": "Security reviews emphasizing structural physical isolation over prompt-only policies.",
+      "warmth": {
+        "level": 3,
+        "label": "steady",
+        "reason": "Principled architectural alignment.",
+        "evidence": [
+          {
+            "message_id": "m24",
+            "quote": "100%. Each scope compiles to its own standalone Markdown directory."
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "message_id": "m24",
+          "quote": "100%. Each scope compiles to its own standalone Markdown directory."
+        }
+      ]
+    },
+    {
+      "person": "P_ARIA",
+      "closeness": "close",
+      "registers": [
+        "collaborative",
+        "ecosystem"
+      ],
+      "summary": "Smooth partner integration validating zero-code Markdown Persona Pack mounting.",
+      "warmth": {
+        "level": 4,
+        "label": "warm",
+        "reason": "Enthusiastic partner feedback.",
+        "evidence": [
+          {
+            "message_id": "m30",
+            "quote": "Today AI can mount persona-pack/work/ directly as a read-only Markdown folder."
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "message_id": "m30",
+          "quote": "Today AI can mount persona-pack/work/ directly as a read-only Markdown folder."
+        }
+      ]
+    },
+    {
+      "person": "P_SAM",
+      "closeness": "inner",
+      "registers": [
+        "casual",
+        "family"
+      ],
+      "summary": "Relaxed sibling banter about family holidays (excluded from work scope).",
+      "warmth": {
+        "level": 5,
+        "label": "very warm",
+        "reason": "Close family tie.",
+        "evidence": [
+          {
+            "message_id": "m42",
+            "quote": "Booked the Dec 30 evening flight already, don't worry."
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "message_id": "m42",
+          "quote": "Booked the Dec 30 evening flight already, don't worry."
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "RL01",
+      "title": "Keep replies to 1–2 direct spoken lines",
+      "principle": "Answer directly with zero assistant fluff; affirm or set a clear constraint in 1–2 short lines.",
+      "profile_layer": "common",
+      "applies_to": "all",
+      "subclaims": [
+        {
+          "text": "Avoid numbered essays or robotic greetings in everyday chat."
+        }
+      ]
+    },
+    {
+      "id": "RL02",
+      "title": "Enforce physical scope isolation over prompt rules",
+      "principle": "Never rely on prompt wording alone to hide private contacts; compile separate physical directories per scope.",
+      "profile_layer": "common",
+      "applies_to": "work",
+      "subclaims": [
+        {
+          "text": "Private family and personal friends must never appear inside persona-pack/work/."
+        }
+      ]
+    },
+    {
+      "id": "RL03",
+      "title": "Hold all commitments & deadlines at Tier 2",
+      "principle": "Any external promise, launch date commitment, or commercial quote must pause for explicit owner approval.",
+      "profile_layer": "common",
+      "applies_to": "work",
+      "subclaims": [
+        {
+          "text": "Route commercial licensing inquiries to personalcontext26@gmail.com."
+        }
+      ]
+    },
+    {
+      "id": "RL04",
+      "title": "Prefer zero-dependency stdlib simplicity",
+      "principle": "Reject heavy runtime dependencies in core scripts so any personal agent can run Mirrorborn anywhere.",
+      "profile_layer": "common",
+      "applies_to": "work",
+      "subclaims": [
+        {
+          "text": "Python 3.10+ standard library only for all core build and render scripts."
+        }
+      ]
+    },
+    {
+      "id": "RL05",
+      "title": "Never fabricate precedent when uncertain",
+      "principle": "If a situation has no clear evidence in the Persona Pack, drop immediately to Tier 2 Hold & Escalate.",
+      "profile_layer": "common",
+      "applies_to": "all",
+      "subclaims": [
+        {
+          "text": "Sample 5–8 recent self-typed messages in the active chat before drafting."
+        }
+      ]
+    }
+  ],
+  "queue": []
+}

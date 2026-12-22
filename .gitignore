@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Local runs, private profiles, and secrets (NEVER commit personal data)
+.local/
+runs/
+private/
+/persona-pack/
+!examples/**/persona-pack/
+*.env
+.env
+!.env.example
+*.sqlite
+*.db
+*.key
+*.pem
+
+# OS
+.DS_Store
+Thumbs.db

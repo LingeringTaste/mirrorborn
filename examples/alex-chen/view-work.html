@@ -1,0 +1,1509 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mirrorborn — Persona Knowledge Graph</title>
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --surface: #ffffff;
+    --surface-2: #faf9f6;
+    --surface-3: #f1eee8;
+    --border: rgba(28, 31, 38, 0.085);
+    --border-strong: rgba(28, 31, 38, 0.16);
+    --text: #1c1f26;
+    --muted: #616877;
+    --subtle: #8b92a1;
+    --accent: #4c6291;
+    --accent-soft: rgba(76, 98, 145, 0.085);
+    --accent-border: rgba(76, 98, 145, 0.28);
+    --jade: #2f7d68;
+    --jade-soft: rgba(47, 125, 104, 0.09);
+    --jade-border: rgba(47, 125, 104, 0.28);
+    --amber: #b87633;
+    --amber-soft: rgba(184, 118, 51, 0.09);
+    --amber-border: rgba(184, 118, 51, 0.28);
+    --radius: 11px;
+    --gap: 12px;
+    --pad: 18px;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%; width: 100%; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 14px; overflow: hidden; -webkit-font-smoothing: antialiased;
+  }
+  button, input { font: inherit; color: inherit; }
+
+  .ctrl {
+    border: 1px solid var(--border-strong); background: var(--surface-2); border-radius: 7px;
+    padding: 4px 10px; font-size: 12px; cursor: pointer; white-space: nowrap; transition: all .12s;
+  }
+  .ctrl:hover { border-color: var(--accent); color: var(--text); }
+  .ctrl.on { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+  .ctrl.delta-btn.on { background: var(--jade); border-color: var(--jade); color: #fff; }
+
+  .pill {
+    display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px;
+    border-radius: 999px; font-size: 11.5px; border: 1px solid var(--border);
+    background: var(--surface); cursor: pointer; white-space: nowrap; transition: all .12s;
+  }
+  .pill:hover { border-color: var(--accent-border); }
+  .pill.active { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); font-weight: 600; }
+  .pill .sw { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+  .badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+  .badge.new { background: var(--jade-soft); color: var(--jade); border: 1px solid var(--jade-border); }
+  .badge.upd { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+
+  /* Full-Height 46/54 Master-Detail Workspace (No Topbar Clutter) */
+  main.workspace {
+    height: 100vh; width: 100%; display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: var(--gap); padding: var(--gap); overflow: hidden;
+  }
+  @media (max-width: 960px) {
+    html, body { overflow: auto; }
+    main.workspace { height: auto; grid-template-columns: 1fr; overflow: visible; }
+    .graph-panel { min-height: 500px; }
+  }
+
+  .panel {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    display: flex; flex-direction: column; min-height: 0; min-width: 0; overflow: hidden;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  }
+  .panel-hd {
+    padding: 10px 14px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; flex-shrink: 0;
+  }
+  .panel-title { font-weight: 700; font-size: 13.5px; display: inline-flex; align-items: center; gap: 7px; }
+  .panel-title .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .sub { font-size: 11.5px; color: var(--muted); }
+
+  /* Left Graph Pane */
+  .graph-filters {
+    padding: 7px 14px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap; background: var(--surface-2); flex-shrink: 0;
+  }
+  .graph-wrap { position: relative; flex: 1; min-height: 0; width: 100%; overflow: hidden; }
+  .graph-wrap canvas { width: 100%; height: 100%; display: block; cursor: grab; }
+  .graph-legend {
+    padding: 7px 14px; border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    font-size: 11.5px; color: var(--muted); background: var(--surface-2); flex-shrink: 0;
+  }
+  .graph-legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .graph-legend i { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+
+  #deltaFloat {
+    position: absolute; top: 12px; right: 12px; width: min(310px, calc(100% - 24px));
+    max-height: 60%; overflow: auto;
+    background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(8px);
+    border: 1px solid var(--border-strong); border-radius: var(--radius);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.10); padding: 10px 12px; z-index: 20; display: none;
+  }
+  #deltaFloat h4 { margin: 0 0 8px; font-size: 13px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .df-item { padding: 6px 8px; border-radius: 7px; background: var(--surface-2); border-left: 2.5px solid var(--jade); margin-bottom: 6px; font-size: 12px; line-height: 1.45; }
+  .df-item.upd { border-left-color: var(--amber); }
+
+  /* Right Inspector Pane — Crystal-Clear 3-Level Editorial Hierarchy */
+  .hero {
+    padding: 16px var(--pad) 13px; border-bottom: 1px solid var(--border);
+    background: var(--surface); flex-shrink: 0; min-width: 0;
+  }
+  .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .hero-name { font-size: 20px; font-weight: 750; letter-spacing: -0.02em; display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+  .hero-summary { margin: 7px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--text); max-width: 78ch; }
+  .hero-meta { margin-top: 7px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .hero-tools { margin-top: 11px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .search-box {
+    flex: 1; min-width: 140px; padding: 6px 11px; border-radius: 8px;
+    border: 1px solid var(--border-strong); background: var(--surface-2); font-size: 13px; outline: none; transition: border-color .12s;
+  }
+  .search-box:focus { border-color: var(--accent); background: var(--surface); }
+
+  .inspector-body {
+    flex: 1; min-height: 0; min-width: 0; overflow-y: auto; overflow-x: hidden;
+    padding: 4px var(--pad) 24px;
+    display: flex; flex-direction: column;
+  }
+
+  /* LEVEL 1: Unmistakable Section Header (Tinted bar only, no redundant leading dot) */
+  .acc-sec {
+    padding: 16px 0 12px; border-bottom: 1px solid var(--border); min-width: 0; flex-shrink: 0;
+  }
+  .acc-sec:last-child { border-bottom: none; }
+  .acc-sec.delta-sec {
+    margin: 12px 0 4px; padding: 11px 14px; border-radius: 9px;
+    border: 1px solid var(--amber-border); background: var(--amber-soft);
+  }
+  .acc-hd {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    cursor: pointer; user-select: none; padding-bottom: 2px;
+  }
+  .acc-left { display: inline-flex; align-items: center; gap: 9px; min-width: 0; }
+  .acc-bar { width: 3.5px; height: 15px; border-radius: 2px; background: var(--accent); flex-shrink: 0; transition: opacity .15s; }
+  .acc-sec.collapsed .acc-bar { opacity: 0.35; }
+  .acc-sec.delta-sec .acc-bar { background: var(--amber); }
+  .acc-title { font-size: 14.5px; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+  .acc-cnt {
+    font-size: 11px; color: var(--muted); background: var(--surface-3);
+    padding: 1px 7px; border-radius: 999px; font-weight: 500;
+  }
+  .pop-link {
+    border: 1px solid transparent; background: transparent; padding: 3px 8px; border-radius: 6px;
+    font-size: 12px; color: var(--accent); cursor: pointer; white-space: nowrap; font-weight: 500;
+  }
+  .pop-link:hover { background: var(--accent-soft); border-color: var(--accent-border); }
+
+  .acc-body { margin-top: 8px; display: flex; flex-direction: column; min-width: 0; }
+  .acc-sec.collapsed .acc-body { display: none; }
+
+  /* LEVEL 2 (Light, Scannable Record Title) & Expandable Detail */
+  .rec-list { display: flex; flex-direction: column; }
+  .rec-row {
+    padding: 7px 8px; border-top: 1px solid var(--border); border-radius: 6px;
+    display: flex; flex-direction: column; gap: 0; transition: background .1s; cursor: pointer;
+  }
+  .rec-row:first-child { border-top: none; }
+  .rec-row:hover { background: var(--surface-2); }
+  .rec-row.is-new { border-left: 3px solid var(--jade); padding-left: 10px; }
+  .rec-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; }
+  .rec-title-wrap { display: inline-flex; align-items: center; gap: 7px; min-width: 0; flex: 1; }
+  .rec-chev { font-size: 9px; color: var(--subtle); flex-shrink: 0; transition: transform .14s ease; display: inline-block; width: 9px; }
+  .rec-row.expanded .rec-chev { transform: rotate(90deg); color: var(--accent); }
+  .rec-key {
+    font-size: 13px; font-weight: 400; color: #363c48;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .rec-row.expanded .rec-key { color: var(--accent); font-weight: 600; white-space: normal; }
+  .rec-meta { font-size: 11px; color: var(--subtle); white-space: nowrap; flex-shrink: 0; font-weight: 400; }
+  .rec-detail {
+    display: none; margin-top: 7px; padding-left: 16px;
+    flex-direction: column; gap: 6px;
+  }
+  .rec-row.expanded .rec-detail { display: flex; }
+  .rec-val { font-size: 13.5px; line-height: 1.65; color: var(--text); font-weight: 400; }
+  .rec-sublist {
+    margin: 2px 0 0; padding: 6px 0 2px 16px; border-left: 2px solid var(--border);
+    font-size: 12.5px; line-height: 1.6; color: var(--muted); list-style: disc;
+  }
+  .rec-sublist li { margin-bottom: 4px; }
+  .rec-sublist li:last-child { margin-bottom: 0; }
+  .quote {
+    margin-top: 4px; padding: 6px 10px; border-left: 2px solid var(--border-strong);
+    background: var(--surface-2); border-radius: 0 6px 6px 0;
+    font-size: 12px; color: var(--muted); line-height: 1.55;
+  }
+  .quote b { color: var(--text); font-weight: 600; }
+
+  /* Spacious, High-Contrast Reading Cards inside Pop-up Modal */
+  .modal-body .rec-list { gap: 12px; }
+  .modal-body .rec-row {
+    border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2);
+    padding: 13px 16px; cursor: pointer;
+  }
+  .modal-body .rec-row:hover { border-color: var(--border-strong); background: var(--surface); }
+  .modal-body .rec-row.expanded .rec-key { font-size: 14px; font-weight: 650; color: var(--text); }
+  .modal-body .rec-detail { margin-top: 9px; padding-left: 0; gap: 9px; }
+  .modal-body .rec-val { font-size: 13.5px; line-height: 1.7; color: var(--text); }
+  .modal-body .rec-sublist {
+    margin-top: 4px; padding: 8px 12px 8px 24px; border-left: 2.5px solid var(--accent-border);
+    background: var(--surface); border-radius: 0 7px 7px 0; color: var(--muted);
+  }
+  .modal-body .rec-sublist li { margin-bottom: 5px; }
+
+  /* Dyad tags strip */
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .tag-chip {
+    display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 6px;
+    background: var(--surface-3); color: var(--text); font-size: 12px;
+  }
+
+  /* Connected People — Adaptive single-line chips, ZERO name wrapping */
+  .rel-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 7px;
+  }
+  .rel-chip {
+    display: flex; align-items: center; gap: 8px; padding: 7px 10px;
+    border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2);
+    cursor: pointer; text-align: left; min-width: 0; transition: all .12s;
+  }
+  .rel-chip:hover { border-color: var(--accent-border); background: var(--accent-soft); }
+  .rel-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .rel-name { font-weight: 600; font-size: 13px; color: var(--text); white-space: nowrap; flex-shrink: 0; }
+  .rel-role {
+    font-size: 11.5px; color: var(--muted);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    min-width: 0; flex: 1; text-align: right;
+  }
+  .rel-chip.is-new { border-color: var(--jade-border); }
+
+  .delta-row { font-size: 12.5px; line-height: 1.55; color: var(--text); padding: 2px 0; }
+  .delta-row b { font-weight: 600; }
+  .group-footer {
+    margin-top: 8px; padding: 7px 10px; border-radius: 7px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    font-size: 12px; color: var(--accent); font-weight: 600;
+    cursor: pointer; text-align: center; transition: all .12s;
+  }
+  .group-footer:hover { background: var(--accent-soft); border-color: var(--accent-border); }
+  .empty { color: var(--subtle); padding: 6px 4px; font-size: 12.5px; }
+
+  /* Centered Pop-up Modal with Search + Scroll */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.36);
+    backdrop-filter: blur(4px); z-index: 100;
+    display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    width: min(880px, 94vw); max-height: 85vh; background: var(--surface);
+    border: 1px solid var(--border-strong); border-radius: 14px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.20);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .modal-hd {
+    padding: 14px 18px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0;
+  }
+  .modal-title { font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; }
+  .modal-tools {
+    padding: 9px 18px; border-bottom: 1px solid var(--border); background: var(--surface-2);
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex-shrink: 0;
+  }
+  .modal-body {
+    flex: 1; min-height: 0; overflow-y: auto; padding: 12px 18px 20px;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .close-btn {
+    border: 1px solid var(--border-strong); background: var(--surface-2); border-radius: 7px;
+    padding: 4px 10px; font-size: 12px; cursor: pointer;
+  }
+  .close-btn:hover { border-color: var(--accent); color: var(--accent); }
+</style>
+<meta name="profile-template-sha256" content="f6a91d68395e5b3ccc101f298519d71dae49bde58be9e0da273acf2027f04775">
+</head>
+<body>
+<main class="workspace">
+  <!-- LEFT: Interactive Multi-Circle Relationship Graph -->
+  <section class="panel graph-panel">
+    <div class="panel-hd">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <span class="panel-title"><span class="dot"></span><span id="graphTitle"></span></span>
+        <span class="sub" id="metaCounts"></span>
+      </div>
+      <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
+        <label class="sub" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer">
+          <input type="checkbox" id="chkThirdParty" checked />
+          <span id="lblThirdParty"></span>
+        </label>
+        <button class="ctrl" id="btnResetView"></button>
+        <button class="ctrl delta-btn" id="btnDeltaOnly" style="display:none"></button>
+        <button class="ctrl" id="btnLang">中文</button>
+      </div>
+    </div>
+    <div class="graph-filters" id="circleFilters"></div>
+    <div class="graph-wrap">
+      <canvas id="graphCanvas"></canvas>
+      <div id="deltaFloat"></div>
+    </div>
+    <div class="graph-legend" id="graphLegend"></div>
+  </section>
+
+  <!-- RIGHT: Full-Section Collapsible Person Inspector -->
+  <section class="panel inspector-panel">
+    <div class="hero" id="heroPane"></div>
+    <div class="inspector-body" id="inspectorBody"></div>
+  </section>
+</main>
+
+<!-- Pop-up Modal for Viewing Full Group with Search + Scroll -->
+<div class="modal-backdrop" id="groupModal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-hd">
+      <span class="modal-title" id="modalTitle"></span>
+      <button class="close-btn" id="btnCloseModal"></button>
+    </div>
+    <div class="modal-tools" id="modalTools"></div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+const DATA = {"owner": "P_ALEX", "snapshot": "5f94157f48af03f54ffc", "person_notes": [], "owner_feedback": [], "people": [{"id": "P_ALEX", "name": "Alex Chen", "display": "Alex Chen", "aliases": [{"text": "Alex"}], "rel": [], "close": "owner", "summary": "Founder & tech lead building Mirrorborn. Prefers zero-dependency Python stdlib tooling, crisp 1–2 line replies, visual evidence-backed memory, and strict physical isolation between work and personal scopes.", "merged": [], "accounts": ["alex"], "owner": true, "adjust": [], "note": "", "reference": null, "life_sources": {"routines": [{"id": "rt1", "title": "Deep work mornings (09:00–11:30)", "summary": "Protects mornings for architecture and coding; prefers async text over ad-hoc calls.", "evidence": [{"message_id": "m02", "quote": "Send the Figma link when ready."}], "ev": [{"id": "m02", "q": "Send the Figma link when ready.", "role": "supports", "person": "", "t": "2026-12-01T09:17", "who": "本人", "ctx": "Yep, keep node labels crisp and right-pane rows scannable. Send the Figma link when ready."}]}, {"id": "rt2", "title": "Nightly delta-diff review", "summary": "Scans delta-view-work.html before wrapping up each evening to audit newly extracted people and facts.", "evidence": [{"message_id": "m46", "quote": "Polished emerald (+NEW) and amber (UPDATED) delta pill badges"}], "ev": [{"id": "m46", "q": "Polished emerald (+NEW) and amber (UPDATED) delta pill badges", "role": "supports", "person": "", "t": "2026-12-21T09:10", "who": "Maya Lin", "ctx": "Polished emerald (+NEW) and amber (UPDATED) delta pill badges and high-DPI README screenshots."}]}, {"id": "rt3", "title": "Weekly partner office hours (Thu)", "summary": "Syncs with Today AI, Muse, Distinct, and OpenClaw maintainers on Persona Pack portability.", "evidence": [{"message_id": "m30", "quote": "Today AI can mount persona-pack/work/ directly"}], "ev": [{"id": "m30", "q": "Today AI can mount persona-pack/work/ directly", "role": "supports", "person": "", "t": "2026-12-16T18:10", "who": "Aria Rossi", "ctx": "Today AI can mount persona-pack/work/ directly as a read-only Markdown folder."}]}, {"id": "rt4", "title": "Friday zero-dep hygiene check", "summary": "Runs release_check.py and stdlib unit tests before cutting any milestone tag.", "evidence": [{"message_id": "m10", "quote": "Make sure release_check.py fails closed"}], "ev": [{"id": "m10", "q": "Make sure release_check.py fails closed", "role": "supports", "person": "", "t": "2026-12-06T15:33", "who": "本人", "ctx": "Good. Make sure release_check.py fails closed on any local user paths, emails, or API keys."}]}], "threads": [{"id": "th1", "title": "Mirrorborn v1.0 public launch", "summary": "Shipping 3 orthogonal skills, EN/ZH interactive force-directed graphs, and one-paste self-install prompt.", "evidence": [{"message_id": "m18", "quote": "Only if both EN and ZH synthetic graphs look great and release_check passes"}], "ev": [{"id": "m18", "q": "Only if both EN and ZH synthetic graphs look great and release_check passes", "role": "supports", "person": "", "t": "2026-12-11T16:12", "who": "本人", "ctx": "Only if both EN and ZH synthetic graphs look great and release_check passes with zero warnings."}]}, {"id": "th2", "title": "Interactive Walkthrough & Screenshots", "summary": "Producing 60-second graph & Persona Pack walkthrough with Elena Park and Maya Lin.", "evidence": [{"message_id": "m45", "quote": "Let's highlight the multi-circle force graph and nightly delta diff view first."}], "ev": [{"id": "m45", "q": "Let's highlight the multi-circle force graph and nightly delta diff view first.", "role": "supports", "person": "", "t": "2026-12-21T08:43", "who": "本人", "ctx": "Welcome Elena! Let's highlight the multi-circle force graph and nightly delta diff view first."}]}, {"id": "th3", "title": "Multi-Agent Ecosystem Portability", "summary": "Validating zero-code Markdown mounting across Today AI, Muse, Distinct, Claude Code, and Codex.", "evidence": [{"message_id": "m33", "quote": "Muse agent successfully consumed CORE.md + people/*.md on first mount."}], "ev": [{"id": "m33", "q": "Muse agent successfully consumed CORE.md + people/*.md on first mount.", "role": "supports", "person": "", "t": "2026-12-18T08:30", "who": "Lucas Meyer", "ctx": "Muse agent successfully consumed CORE.md + people/*.md on first mount."}]}, {"id": "th4", "title": "v1.1 macOS Desktop Agent Practice", "summary": "Exploring voice+screen macOS runtimes wired to action-policy.md after v1 ships.", "evidence": [{"message_id": "m51", "quote": "Planning a macOS voice+screen desktop agent prototype for Mirrorborn v1.1."}], "ev": [{"id": "m51", "q": "Planning a macOS voice+screen desktop agent prototype for Mirrorborn v1.1.", "role": "supports", "person": "", "t": "2026-12-21T10:15", "who": "Nadia Benali", "ctx": "Planning a macOS voice+screen desktop agent prototype for Mirrorborn v1.1."}]}], "commitments": [{"id": "cm1", "title": "Commercial licensing inquiries", "summary": "Route commercial inquiries (e.g. Zara Ahmed) through personalcontext26@gmail.com under PolyForm Noncommercial 1.0.0.", "evidence": [{"message_id": "m21", "quote": "Commercial licensing inbox is routed to personalcontext26@gmail.com."}], "ev": [{"id": "m21", "q": "Commercial licensing inbox is routed to personalcontext26@gmail.com.", "role": "supports", "person": "", "t": "2026-12-12T15:05", "who": "Hannah Cho", "ctx": "Commercial licensing inbox is routed to personalcontext26@gmail.com."}]}, {"id": "cm2", "title": "v0.2 Holdout Eval Release", "summary": "Publish voice-calibration and incremental merge benchmark suite with Priya Nair after v1 lands.", "evidence": [{"message_id": "m11", "quote": "Voice-style calibration benchmark and holdout eval harness are ready for v0.2."}], "ev": [{"id": "m11", "q": "Voice-style calibration benchmark and holdout eval harness are ready for v0.2.", "role": "supports", "person": "", "t": "2026-12-07T13:20", "who": "Priya Nair", "ctx": "Voice-style calibration benchmark and holdout eval harness are ready for v0.2."}]}, {"id": "cm3", "title": "Seattle farewell coffee with Maya", "summary": "Grab coffee before Maya moves her design studio to Seattle in January.", "evidence": [{"message_id": "m04", "quote": "Let's grab coffee before you fly out."}], "ev": [{"id": "m04", "q": "Let's grab coffee before you fly out.", "role": "supports", "person": "", "t": "2026-12-03T11:21", "who": "本人", "ctx": "Huge upgrade. Let's grab coffee before you fly out."}]}], "owner_calibrations": [], "excluded_historical_events": []}, "trajectory": null}, {"id": "P_MAYA", "name": "Maya Lin", "display": "Maya Lin", "aliases": [{"text": "Maya"}], "rel": [{"type": "colleague", "label": "Design Lead"}], "close": "close", "summary": "Design lead owning the interactive graph view, editorial palette, bilingual UI, and delta-diff visual system.", "merged": [], "accounts": ["acct_p_maya"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_LIAM", "name": "Liam Patel", "display": "Liam Patel", "aliases": [{"text": "Liam"}], "rel": [{"type": "colleague", "label": "Infra Lead"}], "close": "close", "summary": "Infra engineer maintaining zero-dependency Python stdlib scripts, UTF-8 compatibility, and cross-platform tests.", "merged": [], "accounts": ["acct_p_liam"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_CHLOE", "name": "Chloe Wu", "display": "Chloe Wu", "aliases": [{"text": "Chloe"}], "rel": [{"type": "colleague", "label": "Frontend Engineer"}], "close": "close", "summary": "Frontend engineer building graph_view.html interactions, modal cards, and instant EN/ZH i18n.", "merged": [], "accounts": ["acct_p_chloe"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_MARCUS", "name": "Marcus Reed", "display": "Marcus Reed", "aliases": [{"text": "Marcus"}], "rel": [{"type": "colleague", "label": "Security Engineer"}], "close": "close", "summary": "Security engineer owning Tier 3 hard blocks, threat modeling, and release_check.py privacy gates.", "merged": [], "accounts": ["acct_p_marcus"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_PRIYA", "name": "Priya Nair", "display": "Priya Nair", "aliases": [{"text": "Priya"}], "rel": [{"type": "colleague", "label": "Eval Lead"}], "close": "regular", "summary": "Evaluation engineer leading voice-calibration metrics and the v0.2 holdout benchmark suite.", "merged": [], "accounts": ["acct_p_priya"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_KENJI", "name": "Kenji Sato", "display": "Kenji Sato", "aliases": [{"text": "Kenji"}], "rel": [{"type": "colleague", "label": "Compiler Engineer"}], "close": "regular", "summary": "Systems engineer optimizing scope projection and Persona Pack compilation for 250+ node graphs.", "merged": [], "accounts": ["acct_p_kenji"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_TARO", "name": "Taro Watanabe", "display": "Taro Watanabe", "aliases": [{"text": "Taro"}], "rel": [{"type": "colleague", "label": "Graph Physics"}], "close": "regular", "summary": "Visualization engineer tuning force-directed physics, radial clustering, and AABB label de-overlap.", "merged": [], "accounts": ["acct_p_taro"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_CLAIRE", "name": "Claire Dupont", "display": "Claire Dupont", "aliases": [{"text": "Claire"}], "rel": [{"type": "colleague", "label": "Docs & Specs"}], "close": "regular", "summary": "Technical writer authoring corpus-v1, persona-pack-v1, and action-policy-v1 specifications.", "merged": [], "accounts": ["acct_p_claire"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_DEVON", "name": "Devon Brooks", "display": "Devon Brooks", "aliases": [{"text": "Devon"}], "rel": [{"type": "colleague", "label": "QA Automation"}], "close": "regular", "summary": "Quality engineer building regression fixtures for nightly delta merging and claim superseding.", "merged": [], "accounts": ["acct_p_devon"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_SANA", "name": "Sana Al-Mansoor", "display": "Sana Al-Mansoor", "aliases": [{"text": "Sana"}], "rel": [{"type": "colleague", "label": "Visual Designer"}], "close": "regular", "summary": "Visual designer crafting editorial typography, badge palettes, and high-DPI showcase assets.", "merged": [], "accounts": ["acct_p_sana"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_GABE", "name": "Gabe Morales", "display": "Gabe Morales", "aliases": [{"text": "Gabe"}], "rel": [{"type": "colleague", "label": "CLI Tooling"}], "close": "regular", "summary": "Developer-experience engineer refining one-step render commands and zero-install workflows.", "merged": [], "accounts": ["acct_p_gabe"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_ELENA", "name": "Elena Park", "display": "Elena Park", "aliases": [{"text": "Elena"}], "rel": [{"type": "colleague", "label": "DevRel Lead"}], "close": "regular", "summary": "DevRel lead producing the 60-second interactive graph & Persona Pack launch walkthrough.", "merged": [], "accounts": ["acct_p_elena"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_SOFIA", "name": "Sofia Gomez", "display": "Sofia Gomez", "aliases": [{"text": "Sofia"}], "rel": [{"type": "leadership", "label": "Product Manager"}], "close": "close", "summary": "Product manager coordinating v1 launch milestones, partner pilots, and scope priorities.", "merged": [], "accounts": ["acct_p_sofia"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_DAVID", "name": "David Brooks", "display": "David Brooks", "aliases": [{"text": "David"}], "rel": [{"type": "leadership", "label": "Co-founder"}], "close": "close", "summary": "Co-founder championing the 3 orthogonal skills architecture and open-ecosystem strategy.", "merged": [], "accounts": ["acct_p_david"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_HANNAH", "name": "Hannah Cho", "display": "Hannah Cho", "aliases": [{"text": "Hannah"}], "rel": [{"type": "leadership", "label": "Head of Ops"}], "close": "regular", "summary": "Operations lead managing commercial licensing workflow and community logistics.", "merged": [], "accounts": ["acct_p_hannah"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_VICTOR", "name": "Victor Novak", "display": "Victor Novak", "aliases": [{"text": "Victor"}], "rel": [{"type": "leadership", "label": "Growth & Comms"}], "close": "regular", "summary": "Head of developer marketing crafting Launch HN positioning and README storytelling.", "merged": [], "accounts": ["acct_p_victor"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_RACHEL", "name": "Rachel Stern", "display": "Rachel Stern", "aliases": [{"text": "Rachel"}], "rel": [{"type": "leadership", "label": "Partnerships"}], "close": "regular", "summary": "Ecosystem partnerships lead coordinating personal-agent runtime integrations.", "merged": [], "accounts": ["acct_p_rachel"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_ARIA", "name": "Aria Rossi", "display": "Aria Rossi", "aliases": [{"text": "Aria"}], "rel": [{"type": "collaborator", "label": "Today AI Partner"}], "close": "close", "summary": "Ecosystem lead integrating Mirrorborn Persona Packs into Today AI as read-only Markdown.", "merged": [], "accounts": ["acct_p_aria"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_LUCAS", "name": "Lucas Meyer", "display": "Lucas Meyer", "aliases": [{"text": "Lucas"}], "rel": [{"type": "collaborator", "label": "Muse Runtime"}], "close": "regular", "summary": "Core engineer at Muse validating CORE.md and people/*.md persona mounting.", "merged": [], "accounts": ["acct_p_lucas"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_AMARA", "name": "Amara Okafor", "display": "Amara Okafor", "aliases": [{"text": "Amara"}], "rel": [{"type": "collaborator", "label": "Distinct Agent"}], "close": "regular", "summary": "Runtime architect wiring nightly mirrorborn-update into Distinct's native cron scheduler.", "merged": [], "accounts": ["acct_p_amara"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_DIEGO", "name": "Diego Alvarez", "display": "Diego Alvarez", "aliases": [{"text": "Diego"}], "rel": [{"type": "collaborator", "label": "OpenClaw Core"}], "close": "regular", "summary": "Maintainer building OpenClaw's Tier 2 confirmation bridge for action-policy.md.", "merged": [], "accounts": ["acct_p_diego"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_MATEO", "name": "Mateo Silva", "display": "Mateo Silva", "aliases": [{"text": "Mateo"}], "rel": [{"type": "collaborator", "label": "IM Design Partner"}], "close": "regular", "summary": "Early design partner testing mirrorborn-act drafts across Slack and Telegram.", "merged": [], "accounts": ["acct_p_mateo"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_ZARA", "name": "Zara Ahmed", "display": "Zara Ahmed", "aliases": [{"text": "Zara"}], "rel": [{"type": "collaborator", "label": "Enterprise Pilot"}], "close": "regular", "summary": "Enterprise engineering director evaluating commercial licensing for internal teams.", "merged": [], "accounts": ["acct_p_zara"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_ETHAN", "name": "Ethan Cole", "display": "Ethan Cole", "aliases": [{"text": "Ethan"}], "rel": [{"type": "collaborator", "label": "Local LLM Partner"}], "close": "regular", "summary": "Hardware & local model partner benchmarking Ollama + Persona Pack latency on RTX 5090.", "merged": [], "accounts": ["acct_p_ethan"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_NADIA", "name": "Nadia Benali", "display": "Nadia Benali", "aliases": [{"text": "Nadia"}], "rel": [{"type": "collaborator", "label": "macOS Agent Lead"}], "close": "regular", "summary": "Exploring macOS voice+screen desktop agent integration for Mirrorborn v1.1.", "merged": [], "accounts": ["acct_p_nadia"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_SORA", "name": "Sora Takahashi", "display": "Sora Takahashi", "aliases": [{"text": "Sora"}], "rel": [{"type": "collaborator", "label": "Calendar Bridge"}], "close": "regular", "summary": "Indie builder connecting verified free-slot calendar lookups for Tier 1 scheduling replies.", "merged": [], "accounts": ["acct_p_sora"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_EMIL", "name": "Emil Lindqvist", "display": "Emil Lindqvist", "aliases": [{"text": "Emil"}], "rel": [{"type": "collaborator", "label": "Notion Adapter"}], "close": "regular", "summary": "Partner testing Phase 0 dynamic ingestion over Notion workspaces and meeting transcripts.", "merged": [], "accounts": ["acct_p_emil"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_NOAH", "name": "Noah Kim", "display": "Noah Kim", "aliases": [{"text": "Noah"}], "rel": [{"type": "advisor", "label": "Privacy Advisor"}], "close": "close", "summary": "Security & privacy advisor championing physical per-scope directory isolation.", "merged": [], "accounts": ["acct_p_noah"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_EVELYN", "name": "Dr. Evelyn Park", "display": "Dr. Evelyn Park", "aliases": [{"text": "Evelyn"}], "rel": [{"type": "advisor", "label": "HCI Researcher"}], "close": "regular", "summary": "HCI professor researching graduated autonomy and human-in-the-loop twin trust.", "merged": [], "accounts": ["acct_p_evelyn"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_OWEN", "name": "Owen Grant", "display": "Owen Grant", "aliases": [{"text": "Owen"}], "rel": [{"type": "advisor", "label": "OSS Legal Advisor"}], "close": "regular", "summary": "Open-source licensing advisor who recommended PolyForm Noncommercial 1.0.0.", "merged": [], "accounts": ["acct_p_owen"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_RAJ", "name": "Prof. Raj Mehta", "display": "Prof. Raj Mehta", "aliases": [{"text": "Raj"}], "rel": [{"type": "advisor", "label": "KG Systems"}], "close": "regular", "summary": "Knowledge-graph researcher advising on append-only evidence provenance and temporal claims.", "merged": [], "accounts": ["acct_p_raj"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_INGRID", "name": "Ingrid Solberg", "display": "Ingrid Solberg", "aliases": [{"text": "Ingrid"}], "rel": [{"type": "advisor", "label": "Voice Modeling"}], "close": "regular", "summary": "Computational linguist advising on few-shot self-message sampling for tone fidelity.", "merged": [], "accounts": ["acct_p_ingrid"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_HELENA", "name": "Dr. Helena Vance", "display": "Dr. Helena Vance", "aliases": [{"text": "Helena"}], "rel": [{"type": "advisor", "label": "AI Safety Policy"}], "close": "regular", "summary": "AI governance researcher reviewing physical scope isolation as a practical privacy pattern.", "merged": [], "accounts": ["acct_p_helena"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_KAI", "name": "Kai Zhang", "display": "Kai Zhang", "aliases": [{"text": "Kai"}], "rel": [{"type": "community", "label": "OSS Maintainer"}], "close": "close", "summary": "Open-source maintainer reviewing Mirrorborn's Agent-as-Adapter Phase 0 design.", "merged": [], "accounts": ["acct_p_kai"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_NINA", "name": "Nina Kowalski", "display": "Nina Kowalski", "aliases": [{"text": "Nina"}], "rel": [{"type": "community", "label": "Skills Author"}], "close": "close", "summary": "Agent skills author validating the one-paste bootstrap prompt in Claude Code & Codex.", "merged": [], "accounts": ["acct_p_nina"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_TOMAS", "name": "Tomas Herrera", "display": "Tomas Herrera", "aliases": [{"text": "Tomas"}], "rel": [{"type": "community", "label": "Obsidian Author"}], "close": "regular", "summary": "PKM community author contributing an Obsidian vault ingestion guide for Phase 0.", "merged": [], "accounts": ["acct_p_tomas"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_YUKI", "name": "Yuki Tanaka", "display": "Yuki Tanaka", "aliases": [{"text": "Yuki"}], "rel": [{"type": "community", "label": "i18n Reviewer"}], "close": "regular", "summary": "Bilingual UX contributor auditing CJK typography and graph label wrapping.", "merged": [], "accounts": ["acct_p_yuki"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_OSCAR", "name": "Oscar Lind", "display": "Oscar Lind", "aliases": [{"text": "Oscar"}], "rel": [{"type": "community", "label": "CI Contributor"}], "close": "regular", "summary": "OSS contributor submitting a GitHub Pages publishing template for interactive graphs.", "merged": [], "accounts": ["acct_p_oscar"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_FATIMA", "name": "Fatima Zahra", "display": "Fatima Zahra", "aliases": [{"text": "Fatima"}], "rel": [{"type": "community", "label": "Rust Enthusiast"}], "close": "regular", "summary": "Community member prototyping fast local corpus indexing benchmarks.", "merged": [], "accounts": ["acct_p_fatima"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_LEO", "name": "Leo Rossi", "display": "Leo Rossi", "aliases": [{"text": "Leo"}], "rel": [{"type": "community", "label": "Prompt Engineer"}], "close": "regular", "summary": "Contributor refining Tier 2 escalation alert templates for mobile push clarity.", "merged": [], "accounts": ["acct_p_leo"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_MEILING", "name": "Mei-Ling Zhou", "display": "Mei-Ling Zhou", "aliases": [{"text": "Mei-Ling"}], "rel": [{"type": "community", "label": "Graph Viz Fan"}], "close": "regular", "summary": "Data-viz enthusiast suggesting warm-tone cluster palettes and zoom-to-fit shortcuts.", "merged": [], "accounts": ["acct_p_meiling"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_SAMIR", "name": "Samir Haddad", "display": "Samir Haddad", "aliases": [{"text": "Samir"}], "rel": [{"type": "community", "label": "Self-Hoster"}], "close": "regular", "summary": "Privacy-first self-hoster testing completely offline HTML graph rendering.", "merged": [], "accounts": ["acct_p_samir"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_CLARA", "name": "Clara Jensen", "display": "Clara Jensen", "aliases": [{"text": "Clara"}], "rel": [{"type": "community", "label": "Podcast Host"}], "close": "regular", "summary": "Developer-tools podcast host interested in an episode on inspectable digital twins.", "merged": [], "accounts": ["acct_p_clara"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_BEN", "name": "Ben Foster", "display": "Ben Foster", "aliases": [{"text": "Ben"}], "rel": [{"type": "friend", "label": "Former Teammate"}], "close": "regular", "summary": "Former engineering teammate giving candid UX feedback on the 50-node graph preview.", "merged": [], "accounts": ["acct_p_ben"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_DANIEL", "name": "Daniel Cho", "display": "Daniel Cho", "aliases": [{"text": "Daniel"}], "rel": [{"type": "friend", "label": "Alumni Founder"}], "close": "regular", "summary": "Startup founder friend testing Mirrorborn on his own founder notes and advisor threads.", "merged": [], "accounts": ["acct_p_daniel"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_HANNA", "name": "Hanna Berg", "display": "Hanna Berg", "aliases": [{"text": "Hanna"}], "rel": [{"type": "friend", "label": "Design Friend"}], "close": "regular", "summary": "Product designer friend who reviewed the compact right-hand inspector typography.", "merged": [], "accounts": ["acct_p_hanna"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_KEVIN", "name": "Kevin O'Brien", "display": "Kevin O'Brien", "aliases": [{"text": "Kevin"}], "rel": [{"type": "friend", "label": "Angel Peer"}], "close": "regular", "summary": "Technical angel investor sharing candid feedback on open-source vs commercial licensing.", "merged": [], "accounts": ["acct_p_kevin"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}, {"id": "P_MINA", "name": "Mina Park", "display": "Mina Park", "aliases": [{"text": "Mina"}], "rel": [{"type": "friend", "label": "Staff Eng Peer"}], "close": "regular", "summary": "Staff engineer peer comparing Mirrorborn's Markdown packs against RAG vector memory.", "merged": [], "accounts": ["acct_p_mina"], "owner": false, "adjust": [], "note": "", "reference": null, "life_sources": null, "trajectory": null}], "claims": [{"id": "R01", "kind": "relation", "s": "P_ALEX", "o": "P_MAYA", "pred": "colleague", "value": "Design Lead on Mirrorborn", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m01", "q": "lock the force-directed graph physics and hover card layout", "role": "supports", "person": "", "t": "2026-12-01T09:15", "who": "Maya Lin", "ctx": "Alex, can we lock the force-directed graph physics and hover card layout before Friday?"}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R02", "kind": "relation", "s": "P_ALEX", "o": "P_LIAM", "pred": "colleague", "value": "Infra & Python Stdlib Lead", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m05", "q": "Zero-dep Python 3.10 stdlib build passed all 64 tests", "role": "supports", "person": "", "t": "2026-12-04T14:00", "who": "Liam Patel", "ctx": "Zero-dep Python 3.10 stdlib build passed all 64 tests in 0.4s across Windows and macOS."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R03", "kind": "relation", "s": "P_ALEX", "o": "P_CHLOE", "pred": "colleague", "value": "Frontend & Graph UI Engineer", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m07", "q": "Wired the EN/ZH bilingual toggle", "role": "supports", "person": "", "t": "2026-12-05T10:10", "who": "Chloe Wu", "ctx": "Wired the EN/ZH bilingual toggle, richness-scaled node radii, and modal reading cards in graph_view.html."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R04", "kind": "relation", "s": "P_ALEX", "o": "P_MARCUS", "pred": "colleague", "value": "Security & Privacy Engineer", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m09", "q": "Locked Tier 3 hard blocks", "role": "supports", "person": "", "t": "2026-12-06T15:30", "who": "Marcus Reed", "ctx": "Locked Tier 3 hard blocks: password managers, checkout flows, elevated prompts, and destructive shell commands."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R05", "kind": "relation", "s": "P_ALEX", "o": "P_PRIYA", "pred": "colleague", "value": "Eval & Voice Calibration Lead", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m11", "q": "Voice-style calibration benchmark", "role": "supports", "person": "", "t": "2026-12-07T13:20", "who": "Priya Nair", "ctx": "Voice-style calibration benchmark and holdout eval harness are ready for v0.2."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R06", "kind": "relation", "s": "P_ALEX", "o": "P_KENJI", "pred": "colleague", "value": "Persona Pack Compiler Engineer", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m12", "q": "deterministic scope compilation handles 250+ people graphs", "role": "supports", "person": "", "t": "2026-12-08T17:00", "who": "Kenji Sato", "ctx": "Verified deterministic scope compilation handles 250+ people graphs in under 120ms."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R07", "kind": "relation", "s": "P_ALEX", "o": "P_TARO", "pred": "colleague", "value": "Graph Physics & Layout Engineer", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m13", "q": "Tuned radial repulsion and AABB label collision solver", "role": "supports", "person": "", "t": "2026-12-09T11:20", "who": "Taro Watanabe", "ctx": "Tuned radial repulsion and AABB label collision solver so dense 50-node clusters stay readable."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R08", "kind": "relation", "s": "P_ALEX", "o": "P_CLAIRE", "pred": "colleague", "value": "Spec & Documentation Lead", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m14", "q": "Finished spec/corpus-v1.md and spec/persona-pack-v1.md", "role": "supports", "person": "", "t": "2026-12-09T16:45", "who": "Claire Dupont", "ctx": "Finished spec/corpus-v1.md and spec/persona-pack-v1.md with minimal copy-paste examples."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R09", "kind": "relation", "s": "P_ALEX", "o": "P_SOFIA", "pred": "leadership", "value": "Product Manager", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m17", "q": "Are we targeting Dec 28 for the public v1 release?", "role": "supports", "person": "", "t": "2026-12-11T16:10", "who": "Sofia Gomez", "ctx": "Are we targeting Dec 28 for the public v1 release?"}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R10", "kind": "relation", "s": "P_ALEX", "o": "P_DAVID", "pred": "leadership", "value": "Co-founder", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m19", "q": "Shipping as 3 orthogonal skills", "role": "supports", "person": "", "t": "2026-12-12T09:40", "who": "David Brooks", "ctx": "Shipping as 3 orthogonal skills (profile, update, act) makes Mirrorborn trivially pluggable into any personal agent."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R11", "kind": "relation", "s": "P_ALEX", "o": "P_HANNAH", "pred": "leadership", "value": "Head of Operations", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m21", "q": "Commercial licensing inbox is routed to personalcontext26@gmail.com.", "role": "supports", "person": "", "t": "2026-12-12T15:05", "who": "Hannah Cho", "ctx": "Commercial licensing inbox is routed to personalcontext26@gmail.com."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R12", "kind": "relation", "s": "P_ALEX", "o": "P_VICTOR", "pred": "leadership", "value": "Head of Growth & Comms", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m22", "q": "Drafted the Launch HN and GitHub README positioning", "role": "supports", "person": "", "t": "2026-12-13T10:15", "who": "Victor Novak", "ctx": "Drafted the Launch HN and GitHub README positioning around evidence-backed digital twins."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R13", "kind": "relation", "s": "P_ALEX", "o": "P_RACHEL", "pred": "leadership", "value": "Ecosystem Partnerships Lead", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m30", "q": "Today AI can mount persona-pack/work/ directly", "role": "supports", "person": "", "t": "2026-12-16T18:10", "who": "Aria Rossi", "ctx": "Today AI can mount persona-pack/work/ directly as a read-only Markdown folder."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R14", "kind": "relation", "s": "P_ALEX", "o": "P_NOAH", "pred": "advisor", "value": "Privacy & Security Advisor", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m23", "q": "Keep personal scopes physically separated from work packs", "role": "supports", "person": "", "t": "2026-12-13T14:00", "who": "Noah Kim", "ctx": "Keep personal scopes physically separated from work packs—never rely on prompt instructions alone."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R15", "kind": "relation", "s": "P_ALEX", "o": "P_EVELYN", "pred": "advisor", "value": "HCI Research Advisor", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m25", "q": "Graduated 4-tier autonomy builds real user trust", "role": "supports", "person": "", "t": "2026-12-14T14:20", "who": "Dr. Evelyn Park", "ctx": "Graduated 4-tier autonomy (Guide -> Habitual Auto -> Hold & Escalate -> Hard Block) builds real user trust."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R16", "kind": "relation", "s": "P_ALEX", "o": "P_OWEN", "pred": "advisor", "value": "OSS Legal Advisor", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m26", "q": "Use PolyForm Noncommercial 1.0.0 instead of MIT", "role": "supports", "person": "", "t": "2026-12-15T15:00", "who": "Owen Grant", "ctx": "Use PolyForm Noncommercial 1.0.0 instead of MIT if commercial deployments require prior authorization."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R17", "kind": "relation", "s": "P_ALEX", "o": "P_RAJ", "pred": "advisor", "value": "Knowledge Graph Advisor", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m28", "q": "Treating claims as append-only evidence records", "role": "supports", "person": "", "t": "2026-12-15T18:30", "who": "Prof. Raj Mehta", "ctx": "Treating claims as append-only evidence records with time validity avoids silent profile drift."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R18", "kind": "relation", "s": "P_ALEX", "o": "P_INGRID", "pred": "advisor", "value": "Voice & Style Advisor", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m29", "q": "Sampling 5-8 recent owner messages before drafting", "role": "supports", "person": "", "t": "2026-12-16T09:00", "who": "Ingrid Solberg", "ctx": "Sampling 5-8 recent owner messages before drafting beats static adjectives for matching real tone."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R19", "kind": "relation", "s": "P_ALEX", "o": "P_ARIA", "pred": "collaborator", "value": "Today AI Ecosystem Lead", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m30", "q": "Today AI can mount persona-pack/work/ directly", "role": "supports", "person": "", "t": "2026-12-16T18:10", "who": "Aria Rossi", "ctx": "Today AI can mount persona-pack/work/ directly as a read-only Markdown folder."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R20", "kind": "relation", "s": "P_ALEX", "o": "P_LUCAS", "pred": "collaborator", "value": "Muse Runtime Engineer", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m33", "q": "Muse agent successfully consumed CORE.md + people/*.md", "role": "supports", "person": "", "t": "2026-12-18T08:30", "who": "Lucas Meyer", "ctx": "Muse agent successfully consumed CORE.md + people/*.md on first mount."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R21", "kind": "relation", "s": "P_ALEX", "o": "P_AMARA", "pred": "collaborator", "value": "Distinct Agent Architect", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m34", "q": "Distinct personal agent wired nightly mirrorborn-update", "role": "supports", "person": "", "t": "2026-12-18T11:20", "who": "Amara Okafor", "ctx": "Distinct personal agent wired nightly mirrorborn-update into its native cron scheduler."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R22", "kind": "relation", "s": "P_ALEX", "o": "P_DIEGO", "pred": "collaborator", "value": "OpenClaw Core Maintainer", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m35", "q": "OpenClaw gateway adapter reads action-policy.md directly", "role": "supports", "person": "", "t": "2026-12-18T14:40", "who": "Diego Alvarez", "ctx": "OpenClaw gateway adapter reads action-policy.md directly to enforce Tier 2 confirmation pings."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R23", "kind": "relation", "s": "P_ALEX", "o": "P_MATEO", "pred": "collaborator", "value": "IM Design Partner", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m31", "q": "Tested mirrorborn-act in Tier 0 draft mode across Slack and Telegram", "role": "supports", "person": "", "t": "2026-12-17T12:00", "who": "Mateo Silva", "ctx": "Tested mirrorborn-act in Tier 0 draft mode across Slack and Telegram with zero bot boilerplate."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R24", "kind": "relation", "s": "P_ALEX", "o": "P_ZARA", "pred": "collaborator", "value": "Enterprise Pilot Lead", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m32", "q": "wants a commercial license quote once v1 is public", "role": "supports", "person": "", "t": "2026-12-17T15:50", "who": "Zara Ahmed", "ctx": "Our platform team wants a commercial license quote once v1 is public."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R25", "kind": "relation", "s": "P_ALEX", "o": "P_KAI", "pred": "community", "value": "OSS Maintainer", "dir": "", "dim": "community", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m36", "q": "Love the Agent-as-Adapter Phase 0 idea", "role": "supports", "person": "", "t": "2026-12-18T16:40", "who": "Kai Zhang", "ctx": "Love the Agent-as-Adapter Phase 0 idea—no brittle platform-specific exporters."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R26", "kind": "relation", "s": "P_ALEX", "o": "P_NINA", "pred": "community", "value": "Agent Skills Author", "dir": "", "dim": "community", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m37", "q": "Tested the one-paste bootstrap prompt in Claude Code and Codex", "role": "supports", "person": "", "t": "2026-12-19T11:15", "who": "Nina Kowalski", "ctx": "Tested the one-paste bootstrap prompt in Claude Code and Codex—worked on first try."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R27", "kind": "relation", "s": "P_ALEX", "o": "P_TOMAS", "pred": "community", "value": "Obsidian PKM Contributor", "dir": "", "dim": "community", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m38", "q": "Phase 0 ingestion recipe for Obsidian vaults", "role": "supports", "person": "", "t": "2026-12-19T14:10", "who": "Tomas Herrera", "ctx": "Contributed a Phase 0 ingestion recipe for Obsidian vaults + Markdown meeting notes."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R28", "kind": "relation", "s": "P_ALEX", "o": "P_DANIEL", "pred": "friend", "value": "Alumni Founder Peer", "dir": "", "dim": "community", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m40", "q": "Tried the graph viewer on my own notes", "role": "supports", "person": "", "t": "2026-12-19T19:00", "who": "Daniel Cho", "ctx": "Tried the graph viewer on my own notes—finally a personal memory I can actually inspect and audit."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R29", "kind": "relation", "s": "P_ALEX", "o": "P_KEVIN", "pred": "friend", "value": "Technical Angel Peer", "dir": "", "dim": "community", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m26", "q": "PolyForm Noncommercial 1.0.0", "role": "supports", "person": "", "t": "2026-12-15T15:00", "who": "Owen Grant", "ctx": "Use PolyForm Noncommercial 1.0.0 instead of MIT if commercial deployments require prior authorization."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R30", "kind": "relation", "s": "P_ALEX", "o": "P_MINA", "pred": "friend", "value": "Staff Engineer Peer", "dir": "", "dim": "community", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m40", "q": "finally a personal memory I can actually inspect", "role": "supports", "person": "", "t": "2026-12-19T19:00", "who": "Daniel Cho", "ctx": "Tried the graph viewer on my own notes—finally a personal memory I can actually inspect and audit."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R36", "kind": "relation", "s": "P_MAYA", "o": "P_CHLOE", "pred": "collaborates_with", "value": "Pair on graph_view.html & modal cards", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m07", "q": "modal reading cards in graph_view.html", "role": "supports", "person": "", "t": "2026-12-05T10:10", "who": "Chloe Wu", "ctx": "Wired the EN/ZH bilingual toggle, richness-scaled node radii, and modal reading cards in graph_view.html."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R37", "kind": "relation", "s": "P_MAYA", "o": "P_TARO", "pred": "collaborates_with", "value": "Co-tune force physics & label readability", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m13", "q": "dense 50-node clusters stay readable", "role": "supports", "person": "", "t": "2026-12-09T11:20", "who": "Taro Watanabe", "ctx": "Tuned radial repulsion and AABB label collision solver so dense 50-node clusters stay readable."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R38", "kind": "relation", "s": "P_MAYA", "o": "P_SANA", "pred": "mentors", "value": "Co-design editorial palette & delta pills", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m16", "q": "editorial palette and pill-style +NEW / UPDATED delta badges", "role": "supports", "person": "", "t": "2026-12-10T14:30", "who": "Sana Al-Mansoor", "ctx": "Built the compact editorial palette and pill-style +NEW / UPDATED delta badges with Maya."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R39", "kind": "relation", "s": "P_CHLOE", "o": "P_TARO", "pred": "collaborates_with", "value": "Canvas hit-testing & force-layout sync", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m13", "q": "radial repulsion and AABB label collision solver", "role": "supports", "person": "", "t": "2026-12-09T11:20", "who": "Taro Watanabe", "ctx": "Tuned radial repulsion and AABB label collision solver so dense 50-node clusters stay readable."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R40", "kind": "relation", "s": "P_CHLOE", "o": "P_SANA", "pred": "collaborates_with", "value": "CSS tokens & high-contrast typography", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m16", "q": "compact editorial palette", "role": "supports", "person": "", "t": "2026-12-10T14:30", "who": "Sana Al-Mansoor", "ctx": "Built the compact editorial palette and pill-style +NEW / UPDATED delta badges with Maya."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R41", "kind": "relation", "s": "P_LIAM", "o": "P_MARCUS", "pred": "collaborates_with", "value": "Co-own CI & release_check.py privacy gates", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m10", "q": "release_check.py fails closed", "role": "supports", "person": "", "t": "2026-12-06T15:33", "who": "本人", "ctx": "Good. Make sure release_check.py fails closed on any local user paths, emails, or API keys."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R42", "kind": "relation", "s": "P_LIAM", "o": "P_KENJI", "pred": "collaborates_with", "value": "Zero-dep compiler performance & UTF-8", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m12", "q": "deterministic scope compilation handles 250+ people graphs", "role": "supports", "person": "", "t": "2026-12-08T17:00", "who": "Kenji Sato", "ctx": "Verified deterministic scope compilation handles 250+ people graphs in under 120ms."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R43", "kind": "relation", "s": "P_LIAM", "o": "P_DEVON", "pred": "collaborates_with", "value": "Automated regression fixtures for delta merges", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m15", "q": "regression fixtures for nightly delta merging", "role": "supports", "person": "", "t": "2026-12-10T09:10", "who": "Devon Brooks", "ctx": "Added regression fixtures for nightly delta merging and superseded-claim archiving."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R44", "kind": "relation", "s": "P_LIAM", "o": "P_GABE", "pred": "collaborates_with", "value": "One-step CLI rendering ergonomics", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m05", "q": "Zero-dep Python 3.10 stdlib build", "role": "supports", "person": "", "t": "2026-12-04T14:00", "who": "Liam Patel", "ctx": "Zero-dep Python 3.10 stdlib build passed all 64 tests in 0.4s across Windows and macOS."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R45", "kind": "relation", "s": "P_KENJI", "o": "P_DEVON", "pred": "collaborates_with", "value": "Incremental claim-superseding test suite", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m15", "q": "superseded-claim archiving", "role": "supports", "person": "", "t": "2026-12-10T09:10", "who": "Devon Brooks", "ctx": "Added regression fixtures for nightly delta merging and superseded-claim archiving."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R46", "kind": "relation", "s": "P_KENJI", "o": "P_PRIYA", "pred": "collaborates_with", "value": "Shared corpus schema for v0.2 evals", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m11", "q": "holdout eval harness", "role": "supports", "person": "", "t": "2026-12-07T13:20", "who": "Priya Nair", "ctx": "Voice-style calibration benchmark and holdout eval harness are ready for v0.2."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R47", "kind": "relation", "s": "P_CLAIRE", "o": "P_GABE", "pred": "collaborates_with", "value": "Copy-paste CLI walkthroughs in specs", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m14", "q": "minimal copy-paste examples", "role": "supports", "person": "", "t": "2026-12-09T16:45", "who": "Claire Dupont", "ctx": "Finished spec/corpus-v1.md and spec/persona-pack-v1.md with minimal copy-paste examples."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R48", "kind": "relation", "s": "P_CLAIRE", "o": "P_MARCUS", "pred": "collaborates_with", "value": "Documenting Tier 0–3 safety policy rules", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m09", "q": "Locked Tier 3 hard blocks", "role": "supports", "person": "", "t": "2026-12-06T15:30", "who": "Marcus Reed", "ctx": "Locked Tier 3 hard blocks: password managers, checkout flows, elevated prompts, and destructive shell commands."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R49", "kind": "relation", "s": "P_MAYA", "o": "P_HANNA", "pred": "friend", "value": "Design critique exchange on right-pane hierarchy", "dir": "", "dim": "community", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m02", "q": "keep node labels crisp and right-pane rows scannable", "role": "supports", "person": "", "t": "2026-12-01T09:17", "who": "本人", "ctx": "Yep, keep node labels crisp and right-pane rows scannable. Send the Figma link when ready."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R50", "kind": "relation", "s": "P_SOFIA", "o": "P_DAVID", "pred": "collaborates_with", "value": "v1 launch scope & modular skill strategy", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m19", "q": "Shipping as 3 orthogonal skills", "role": "supports", "person": "", "t": "2026-12-12T09:40", "who": "David Brooks", "ctx": "Shipping as 3 orthogonal skills (profile, update, act) makes Mirrorborn trivially pluggable into any personal agent."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R51", "kind": "relation", "s": "P_SOFIA", "o": "P_VICTOR", "pred": "collaborates_with", "value": "Launch HN & README narrative alignment", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m22", "q": "Launch HN and GitHub README positioning", "role": "supports", "person": "", "t": "2026-12-13T10:15", "who": "Victor Novak", "ctx": "Drafted the Launch HN and GitHub README positioning around evidence-backed digital twins."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R52", "kind": "relation", "s": "P_SOFIA", "o": "P_RACHEL", "pred": "collaborates_with", "value": "Design-partner rollout schedule", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m17", "q": "public v1 release", "role": "supports", "person": "", "t": "2026-12-11T16:10", "who": "Sofia Gomez", "ctx": "Are we targeting Dec 28 for the public v1 release?"}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R53", "kind": "relation", "s": "P_HANNAH", "o": "P_OWEN", "pred": "advised_by", "value": "PolyForm Noncommercial & commercial terms", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m26", "q": "PolyForm Noncommercial 1.0.0", "role": "supports", "person": "", "t": "2026-12-15T15:00", "who": "Owen Grant", "ctx": "Use PolyForm Noncommercial 1.0.0 instead of MIT if commercial deployments require prior authorization."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R54", "kind": "relation", "s": "P_HANNAH", "o": "P_ZARA", "pred": "coordinates", "value": "Enterprise commercial license inquiry", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m32", "q": "commercial license quote", "role": "supports", "person": "", "t": "2026-12-17T15:50", "who": "Zara Ahmed", "ctx": "Our platform team wants a commercial license quote once v1 is public."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R55", "kind": "relation", "s": "P_RACHEL", "o": "P_ARIA", "pred": "coordinates", "value": "Today AI Persona Pack onboarding", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m30", "q": "Today AI can mount persona-pack/work/", "role": "supports", "person": "", "t": "2026-12-16T18:10", "who": "Aria Rossi", "ctx": "Today AI can mount persona-pack/work/ directly as a read-only Markdown folder."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R56", "kind": "relation", "s": "P_RACHEL", "o": "P_LUCAS", "pred": "coordinates", "value": "Muse runtime compatibility verification", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m33", "q": "Muse agent successfully consumed CORE.md", "role": "supports", "person": "", "t": "2026-12-18T08:30", "who": "Lucas Meyer", "ctx": "Muse agent successfully consumed CORE.md + people/*.md on first mount."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R57", "kind": "relation", "s": "P_RACHEL", "o": "P_AMARA", "pred": "coordinates", "value": "Distinct nightly scheduler pilot", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m34", "q": "Distinct personal agent wired nightly mirrorborn-update", "role": "supports", "person": "", "t": "2026-12-18T11:20", "who": "Amara Okafor", "ctx": "Distinct personal agent wired nightly mirrorborn-update into its native cron scheduler."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R58", "kind": "relation", "s": "P_VICTOR", "o": "P_CLARA", "pred": "coordinates", "value": "Developer-tools podcast interview booking", "dir": "", "dim": "community", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m22", "q": "evidence-backed digital twins", "role": "supports", "person": "", "t": "2026-12-13T10:15", "who": "Victor Novak", "ctx": "Drafted the Launch HN and GitHub README positioning around evidence-backed digital twins."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R59", "kind": "relation", "s": "P_ARIA", "o": "P_LUCAS", "pred": "ecosystem_peers", "value": "Shared Markdown Persona Pack spec feedback", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m33", "q": "consumed CORE.md + people/*.md", "role": "supports", "person": "", "t": "2026-12-18T08:30", "who": "Lucas Meyer", "ctx": "Muse agent successfully consumed CORE.md + people/*.md on first mount."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R60", "kind": "relation", "s": "P_DIEGO", "o": "P_MATEO", "pred": "collaborates_with", "value": "Slack/Telegram Tier 0 & Tier 2 routing tests", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m35", "q": "enforce Tier 2 confirmation pings", "role": "supports", "person": "", "t": "2026-12-18T14:40", "who": "Diego Alvarez", "ctx": "OpenClaw gateway adapter reads action-policy.md directly to enforce Tier 2 confirmation pings."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R61", "kind": "relation", "s": "P_AMARA", "o": "P_SORA", "pred": "collaborates_with", "value": "Calendar free-slot lookup for Tier 1 replies", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m34", "q": "native cron scheduler", "role": "supports", "person": "", "t": "2026-12-18T11:20", "who": "Amara Okafor", "ctx": "Distinct personal agent wired nightly mirrorborn-update into its native cron scheduler."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R62", "kind": "relation", "s": "P_ARIA", "o": "P_EMIL", "pred": "collaborates_with", "value": "Notion workspace Phase 0 ingestion pilot", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m30", "q": "read-only Markdown folder", "role": "supports", "person": "", "t": "2026-12-16T18:10", "who": "Aria Rossi", "ctx": "Today AI can mount persona-pack/work/ directly as a read-only Markdown folder."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R63", "kind": "relation", "s": "P_DIEGO", "o": "P_MARCUS", "pred": "collaborates_with", "value": "Aligning OpenClaw safety hooks with Tier 3", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m35", "q": "reads action-policy.md directly", "role": "supports", "person": "", "t": "2026-12-18T14:40", "who": "Diego Alvarez", "ctx": "OpenClaw gateway adapter reads action-policy.md directly to enforce Tier 2 confirmation pings."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R64", "kind": "relation", "s": "P_MARCUS", "o": "P_NOAH", "pred": "advised_by", "value": "Physical scope isolation threat model", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m23", "q": "physically separated from work packs", "role": "supports", "person": "", "t": "2026-12-13T14:00", "who": "Noah Kim", "ctx": "Keep personal scopes physically separated from work packs—never rely on prompt instructions alone."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R65", "kind": "relation", "s": "P_MAYA", "o": "P_EVELYN", "pred": "advised_by", "value": "Graduated autonomy & inspectable UI trust", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m25", "q": "Graduated 4-tier autonomy", "role": "supports", "person": "", "t": "2026-12-14T14:20", "who": "Dr. Evelyn Park", "ctx": "Graduated 4-tier autonomy (Guide -> Habitual Auto -> Hold & Escalate -> Hard Block) builds real user trust."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R66", "kind": "relation", "s": "P_KENJI", "o": "P_RAJ", "pred": "advised_by", "value": "Append-only provenance & temporal claim graph", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m28", "q": "append-only evidence records", "role": "supports", "person": "", "t": "2026-12-15T18:30", "who": "Prof. Raj Mehta", "ctx": "Treating claims as append-only evidence records with time validity avoids silent profile drift."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R67", "kind": "relation", "s": "P_PRIYA", "o": "P_INGRID", "pred": "advised_by", "value": "Few-shot voice calibration & style metrics", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m29", "q": "Sampling 5-8 recent owner messages", "role": "supports", "person": "", "t": "2026-12-16T09:00", "who": "Ingrid Solberg", "ctx": "Sampling 5-8 recent owner messages before drafting beats static adjectives for matching real tone."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R68", "kind": "relation", "s": "P_NOAH", "o": "P_RAJ", "pred": "academic_peers", "value": "Co-authored workshop note on auditable memory", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m28", "q": "avoids silent profile drift", "role": "supports", "person": "", "t": "2026-12-15T18:30", "who": "Prof. Raj Mehta", "ctx": "Treating claims as append-only evidence records with time validity avoids silent profile drift."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R69", "kind": "relation", "s": "P_KAI", "o": "P_NINA", "pred": "community_peers", "value": "Co-reviewing cross-agent skill conventions", "dir": "", "dim": "community", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m37", "q": "one-paste bootstrap prompt", "role": "supports", "person": "", "t": "2026-12-19T11:15", "who": "Nina Kowalski", "ctx": "Tested the one-paste bootstrap prompt in Claude Code and Codex—worked on first try."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R70", "kind": "relation", "s": "P_KAI", "o": "P_TOMAS", "pred": "community_peers", "value": "Phase 0 markdown & vault adapter recipes", "dir": "", "dim": "community", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m38", "q": "Obsidian vaults + Markdown meeting notes", "role": "supports", "person": "", "t": "2026-12-19T14:10", "who": "Tomas Herrera", "ctx": "Contributed a Phase 0 ingestion recipe for Obsidian vaults + Markdown meeting notes."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R71", "kind": "relation", "s": "P_CHLOE", "o": "P_YUKI", "pred": "collaborates_with", "value": "CJK font stack & bilingual layout QA", "dir": "", "dim": "community", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m39", "q": "Reviewed CJK typography", "role": "supports", "person": "", "t": "2026-12-19T16:25", "who": "Yuki Tanaka", "ctx": "Reviewed CJK typography and bilingual label wrapping across Safari, Chrome, and Edge."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R72", "kind": "relation", "s": "P_KAI", "o": "P_FATIMA", "pred": "community_peers", "value": "Local corpus indexing speed benchmarks", "dir": "", "dim": "community", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m36", "q": "Agent-as-Adapter Phase 0", "role": "supports", "person": "", "t": "2026-12-18T16:40", "who": "Kai Zhang", "ctx": "Love the Agent-as-Adapter Phase 0 idea—no brittle platform-specific exporters."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R73", "kind": "relation", "s": "P_NINA", "o": "P_LEO", "pred": "community_peers", "value": "Refining Tier 2 escalation alert prompts", "dir": "", "dim": "community", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m37", "q": "Claude Code and Codex", "role": "supports", "person": "", "t": "2026-12-19T11:15", "who": "Nina Kowalski", "ctx": "Tested the one-paste bootstrap prompt in Claude Code and Codex—worked on first try."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R74", "kind": "relation", "s": "P_SANA", "o": "P_MEILING", "pred": "community_peers", "value": "Warm editorial palette & zoom shortcuts", "dir": "", "dim": "community", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m16", "q": "compact editorial palette", "role": "supports", "person": "", "t": "2026-12-10T14:30", "who": "Sana Al-Mansoor", "ctx": "Built the compact editorial palette and pill-style +NEW / UPDATED delta badges with Maya."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R75", "kind": "relation", "s": "P_NOAH", "o": "P_SAMIR", "pred": "community_peers", "value": "Offline-only HTML graph privacy verification", "dir": "", "dim": "community", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m23", "q": "physically separated from work packs", "role": "supports", "person": "", "t": "2026-12-13T14:00", "who": "Noah Kim", "ctx": "Keep personal scopes physically separated from work packs—never rely on prompt instructions alone."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R76", "kind": "relation", "s": "P_DANIEL", "o": "P_MINA", "pred": "friend", "value": "Comparing Markdown Persona Packs vs RAG", "dir": "", "dim": "community", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m40", "q": "personal memory I can actually inspect", "role": "supports", "person": "", "t": "2026-12-19T19:00", "who": "Daniel Cho", "ctx": "Tried the graph viewer on my own notes—finally a personal memory I can actually inspect and audit."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "R77", "kind": "relation", "s": "P_DAVID", "o": "P_KEVIN", "pred": "friend", "value": "Open-source noncommercial licensing strategy", "dir": "", "dim": "community", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m26", "q": "PolyForm Noncommercial 1.0.0", "role": "supports", "person": "", "t": "2026-12-15T15:00", "who": "Owen Grant", "ctx": "Use PolyForm Noncommercial 1.0.0 instead of MIT if commercial deployments require prior authorization."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "F01", "kind": "fact", "s": "P_ALEX", "o": null, "pred": "Engineering Principle", "value": "Keeps core Mirrorborn scripts strictly Python 3.10+ stdlib with zero third-party dependencies", "dir": "", "dim": "work_career", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-04"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m06", "q": "Keep it zero-dep—no pandas, no pydantic, no heavy build chain.", "role": "supports", "person": "", "t": "2026-12-04T14:02", "who": "本人", "ctx": "Clean. Keep it zero-dep—no pandas, no pydantic, no heavy build chain."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "F02", "kind": "fact", "s": "P_ALEX", "o": null, "pred": "Launch Gate", "value": "Requires polished EN/ZH synthetic graphs and zero-failure release_check.py before public v1 launch", "dir": "", "dim": "projects", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-11"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m18", "q": "Only if both EN and ZH synthetic graphs look great and release_check passes with zero warnings.", "role": "supports", "person": "", "t": "2026-12-11T16:12", "who": "本人", "ctx": "Only if both EN and ZH synthetic graphs look great and release_check passes with zero warnings."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "F03", "kind": "fact", "s": "P_ALEX", "o": null, "pred": "Privacy Architecture", "value": "Compiles each authorized scope (work/public/full) into its own physically isolated Markdown directory", "dir": "", "dim": "projects", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-13"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m24", "q": "100%. Each scope compiles to its own standalone Markdown directory.", "role": "supports", "person": "", "t": "2026-12-13T14:03", "who": "本人", "ctx": "100%. Each scope compiles to its own standalone Markdown directory."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "F04", "kind": "fact", "s": "P_ALEX", "o": null, "pred": "Licensing Decision", "value": "Selected PolyForm Noncommercial 1.0.0 so personal/research use is free while commercial use requires authorization", "dir": "", "dim": "work_career", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-15"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m27", "q": "switched LICENSE to PolyForm-Noncommercial-1.0.0.", "role": "supports", "person": "", "t": "2026-12-15T15:04", "who": "本人", "ctx": "Good catch—switched LICENSE to PolyForm-Noncommercial-1.0.0."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "F05", "kind": "fact", "s": "P_ALEX", "o": null, "pred": "Onboarding Strategy", "value": "Provides a one-paste self-adapting bootstrap prompt at the top of README for any personal agent", "dir": "", "dim": "projects", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-12"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m20", "q": "Plus a one-paste bootstrap prompt right at the top of README so any agent self-installs.", "role": "supports", "person": "", "t": "2026-12-12T09:42", "who": "本人", "ctx": "Agreed. Plus a one-paste bootstrap prompt right at the top of README so any agent self-installs."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "F06", "kind": "fact", "s": "P_ALEX", "o": null, "pred": "UI Interaction Principle", "value": "Prefers toggle-on-second-click node selection and crisp scannable inspector rows over dense walls of text", "dir": "", "dim": "projects", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-05"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m08", "q": "Clicking a selected node a second time should reset back to the owner overview.", "role": "supports", "person": "", "t": "2026-12-05T10:14", "who": "本人", "ctx": "Much cleaner. Clicking a selected node a second time should reset back to the owner overview."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "F07", "kind": "fact", "s": "P_ALEX", "o": null, "pred": "Release Hygiene Mandate", "value": "Mandates fail-closed regex scanning in release_check.py for local paths, private emails, and API keys", "dir": "", "dim": "projects", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-06"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m10", "q": "Make sure release_check.py fails closed on any local user paths, emails, or API keys.", "role": "supports", "person": "", "t": "2026-12-06T15:33", "who": "本人", "ctx": "Good. Make sure release_check.py fails closed on any local user paths, emails, or API keys."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "F09", "kind": "fact", "s": "P_MAYA", "o": null, "pred": "Relocation", "value": "Moving design studio to Seattle in January 2027", "dir": "", "dim": "lifestyle", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-03"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m03", "q": "I'm moving my design studio to Seattle in January.", "role": "supports", "person": "", "t": "2026-12-03T11:19", "who": "Maya Lin", "ctx": "Sent! Also I'm moving my design studio to Seattle in January."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "F10", "kind": "fact", "s": "P_MAYA", "o": null, "pred": "Graph Visual System", "value": "Designed the organic force-directed graph, muted editorial palette, and compact 46/54 split layout", "dir": "", "dim": "work_career", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-01"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m01", "q": "lock the force-directed graph physics and hover card layout", "role": "supports", "person": "", "t": "2026-12-01T09:15", "who": "Maya Lin", "ctx": "Alex, can we lock the force-directed graph physics and hover card layout before Friday?"}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "F11", "kind": "fact", "s": "P_LIAM", "o": null, "pred": "Zero-Dep Pipeline", "value": "Maintains Python 3.10+ stdlib compilation pipeline passing 64 tests in 0.4s on Windows and macOS", "dir": "", "dim": "work_career", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-04"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m05", "q": "Zero-dep Python 3.10 stdlib build passed all 64 tests in 0.4s across Windows and macOS.", "role": "supports", "person": "", "t": "2026-12-04T14:00", "who": "Liam Patel", "ctx": "Zero-dep Python 3.10 stdlib build passed all 64 tests in 0.4s across Windows and macOS."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "F12", "kind": "fact", "s": "P_CHLOE", "o": null, "pred": "Bilingual Graph UI", "value": "Implemented instant EN/ZH toggle, richness-scaled node sizing, and click-to-expand modal reading cards", "dir": "", "dim": "projects", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-05"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m07", "q": "Wired the EN/ZH bilingual toggle, richness-scaled node radii, and modal reading cards", "role": "supports", "person": "", "t": "2026-12-05T10:10", "who": "Chloe Wu", "ctx": "Wired the EN/ZH bilingual toggle, richness-scaled node radii, and modal reading cards in graph_view.html."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "F13", "kind": "fact", "s": "P_MARCUS", "o": null, "pred": "Tier 3 Hard Blocks", "value": "Enforced unconditional hard blocks on password managers, checkout pages, elevated OS prompts, and destructive commands", "dir": "", "dim": "projects", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-06"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m09", "q": "Locked Tier 3 hard blocks: password managers, checkout flows, elevated prompts, and destructive shell commands.", "role": "supports", "person": "", "t": "2026-12-06T15:30", "who": "Marcus Reed", "ctx": "Locked Tier 3 hard blocks: password managers, checkout flows, elevated prompts, and destructive shell commands."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "F14", "kind": "fact", "s": "P_PRIYA", "o": null, "pred": "Voice Calibration Eval", "value": "Prepared voice-style calibration benchmark and holdout eval harness for v0.2", "dir": "", "dim": "projects", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-07"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m11", "q": "Voice-style calibration benchmark and holdout eval harness are ready for v0.2.", "role": "supports", "person": "", "t": "2026-12-07T13:20", "who": "Priya Nair", "ctx": "Voice-style calibration benchmark and holdout eval harness are ready for v0.2."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "F15", "kind": "fact", "s": "P_KENJI", "o": null, "pred": "Compiler Scaling", "value": "Verified deterministic scope compilation handles 250+ people graphs in under 120ms", "dir": "", "dim": "projects", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-08"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m12", "q": "Verified deterministic scope compilation handles 250+ people graphs in under 120ms.", "role": "supports", "person": "", "t": "2026-12-08T17:00", "who": "Kenji Sato", "ctx": "Verified deterministic scope compilation handles 250+ people graphs in under 120ms."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "F16", "kind": "fact", "s": "P_TARO", "o": null, "pred": "Collision-Free Layout", "value": "Tuned radial cluster repulsion and AABB label solver so dense 50-node graphs stay overlap-free", "dir": "", "dim": "projects", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-09"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m13", "q": "Tuned radial repulsion and AABB label collision solver so dense 50-node clusters stay readable.", "role": "supports", "person": "", "t": "2026-12-09T11:20", "who": "Taro Watanabe", "ctx": "Tuned radial repulsion and AABB label collision solver so dense 50-node clusters stay readable."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "F17", "kind": "fact", "s": "P_CLAIRE", "o": null, "pred": "Spec Authoring", "value": "Completed corpus-v1.md, persona-pack-v1.md, and action-policy-v1.md with minimal copy-paste examples", "dir": "", "dim": "projects", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-09"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m14", "q": "Finished spec/corpus-v1.md and spec/persona-pack-v1.md with minimal copy-paste examples.", "role": "supports", "person": "", "t": "2026-12-09T16:45", "who": "Claire Dupont", "ctx": "Finished spec/corpus-v1.md and spec/persona-pack-v1.md with minimal copy-paste examples."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "F18", "kind": "fact", "s": "P_DEVON", "o": null, "pred": "Delta Regression Suite", "value": "Built deterministic regression fixtures covering nightly delta merges and superseded-claim archiving", "dir": "", "dim": "projects", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-10"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m15", "q": "Added regression fixtures for nightly delta merging and superseded-claim archiving.", "role": "supports", "person": "", "t": "2026-12-10T09:10", "who": "Devon Brooks", "ctx": "Added regression fixtures for nightly delta merging and superseded-claim archiving."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "F19", "kind": "fact", "s": "P_SANA", "o": null, "pred": "Delta Badge Design", "value": "Crafted high-legibility emerald (+NEW) and amber (UPDATED) pill badges for delta-diff views", "dir": "", "dim": "projects", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-10"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m16", "q": "Built the compact editorial palette and pill-style +NEW / UPDATED delta badges", "role": "supports", "person": "", "t": "2026-12-10T14:30", "who": "Sana Al-Mansoor", "ctx": "Built the compact editorial palette and pill-style +NEW / UPDATED delta badges with Maya."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "F20", "kind": "fact", "s": "P_GABE", "o": null, "pred": "One-Step Render UX", "value": "Made --corpus optional in render_graph_view.py so any knowledge.json renders to HTML in one command", "dir": "", "dim": "projects", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-04"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m05", "q": "Zero-dep Python 3.10 stdlib build", "role": "supports", "person": "", "t": "2026-12-04T14:00", "who": "Liam Patel", "ctx": "Zero-dep Python 3.10 stdlib build passed all 64 tests in 0.4s across Windows and macOS."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "F21", "kind": "fact", "s": "P_SOFIA", "o": null, "pred": "Launch Coordination", "value": "Coordinating Dec 28 public v1 release gates and partner pilot readiness", "dir": "", "dim": "projects", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-11"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m17", "q": "Are we targeting Dec 28 for the public v1 release?", "role": "supports", "person": "", "t": "2026-12-11T16:10", "who": "Sofia Gomez", "ctx": "Are we targeting Dec 28 for the public v1 release?"}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "F22", "kind": "fact", "s": "P_DAVID", "o": null, "pred": "Modular Skill Strategy", "value": "Championed 3 orthogonal skills (profile, update, act) so external agents never couple to internal files", "dir": "", "dim": "work_career", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-12"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m19", "q": "Shipping as 3 orthogonal skills makes Mirrorborn trivially pluggable", "role": "supports", "person": "", "t": "2026-12-12T09:40", "who": "David Brooks", "ctx": "Shipping as 3 orthogonal skills (profile, update, act) makes Mirrorborn trivially pluggable into any personal agent."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "F23", "kind": "fact", "s": "P_HANNAH", "o": null, "pred": "Commercial Licensing", "value": "Routes commercial licensing inquiries to personalcontext26@gmail.com under PolyForm Noncommercial 1.0.0", "dir": "", "dim": "work_career", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-12"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m21", "q": "Commercial licensing inbox is routed to personalcontext26@gmail.com.", "role": "supports", "person": "", "t": "2026-12-12T15:05", "who": "Hannah Cho", "ctx": "Commercial licensing inbox is routed to personalcontext26@gmail.com."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "F24", "kind": "fact", "s": "P_VICTOR", "o": null, "pred": "Launch Storytelling", "value": "Drafted Launch HN post and README narrative around inspectable, evidence-backed digital twins", "dir": "", "dim": "projects", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-13"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m22", "q": "Drafted the Launch HN and GitHub README positioning", "role": "supports", "person": "", "t": "2026-12-13T10:15", "who": "Victor Novak", "ctx": "Drafted the Launch HN and GitHub README positioning around evidence-backed digital twins."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "F25", "kind": "fact", "s": "P_RACHEL", "o": null, "pred": "Runtime Partnerships", "value": "Coordinates Persona Pack compatibility across Today AI, Muse, Distinct, and OpenClaw", "dir": "", "dim": "projects", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-16"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m30", "q": "Today AI can mount persona-pack/work/ directly", "role": "supports", "person": "", "t": "2026-12-16T18:10", "who": "Aria Rossi", "ctx": "Today AI can mount persona-pack/work/ directly as a read-only Markdown folder."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "F26", "kind": "fact", "s": "P_ARIA", "o": null, "pred": "Today AI Mounting", "value": "Today AI mounts persona-pack/work/ directly as a read-only Markdown folder with zero custom glue", "dir": "", "dim": "projects", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-16"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m30", "q": "Today AI can mount persona-pack/work/ directly as a read-only Markdown folder.", "role": "supports", "person": "", "t": "2026-12-16T18:10", "who": "Aria Rossi", "ctx": "Today AI can mount persona-pack/work/ directly as a read-only Markdown folder."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "F27", "kind": "fact", "s": "P_LUCAS", "o": null, "pred": "Muse Compatibility", "value": "Confirmed Muse personal agent reads CORE.md and people/*.md cleanly on first mount", "dir": "", "dim": "projects", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-18"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m33", "q": "Muse agent successfully consumed CORE.md + people/*.md on first mount.", "role": "supports", "person": "", "t": "2026-12-18T08:30", "who": "Lucas Meyer", "ctx": "Muse agent successfully consumed CORE.md + people/*.md on first mount."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "F28", "kind": "fact", "s": "P_AMARA", "o": null, "pred": "Distinct Cron Sync", "value": "Wired nightly mirrorborn-update directly into Distinct's native cron scheduler", "dir": "", "dim": "projects", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-18"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m34", "q": "Distinct personal agent wired nightly mirrorborn-update into its native cron scheduler.", "role": "supports", "person": "", "t": "2026-12-18T11:20", "who": "Amara Okafor", "ctx": "Distinct personal agent wired nightly mirrorborn-update into its native cron scheduler."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "F29", "kind": "fact", "s": "P_DIEGO", "o": null, "pred": "OpenClaw Safety Hook", "value": "Built OpenClaw gateway adapter reading action-policy.md to trigger Tier 2 confirmation pings", "dir": "", "dim": "projects", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-18"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m35", "q": "OpenClaw gateway adapter reads action-policy.md directly to enforce Tier 2 confirmation pings.", "role": "supports", "person": "", "t": "2026-12-18T14:40", "who": "Diego Alvarez", "ctx": "OpenClaw gateway adapter reads action-policy.md directly to enforce Tier 2 confirmation pings."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "F30", "kind": "fact", "s": "P_MATEO", "o": null, "pred": "IM Draft Validation", "value": "Verified mirrorborn-act Tier 0 draft mode across Slack and Telegram with zero bot boilerplate", "dir": "", "dim": "projects", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-17"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m31", "q": "Tested mirrorborn-act in Tier 0 draft mode across Slack and Telegram", "role": "supports", "person": "", "t": "2026-12-17T12:00", "who": "Mateo Silva", "ctx": "Tested mirrorborn-act in Tier 0 draft mode across Slack and Telegram with zero bot boilerplate."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "F31", "kind": "fact", "s": "P_ZARA", "o": null, "pred": "Enterprise Interest", "value": "Requested commercial license pricing for deploying scoped Persona Packs across her engineering org", "dir": "", "dim": "projects", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-17"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m32", "q": "Our platform team wants a commercial license quote once v1 is public.", "role": "supports", "person": "", "t": "2026-12-17T15:50", "who": "Zara Ahmed", "ctx": "Our platform team wants a commercial license quote once v1 is public."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "F32", "kind": "fact", "s": "P_SORA", "o": null, "pred": "Calendar Free-Slots", "value": "Prototyped read-only calendar free-slot verification for Tier 1 habitual scheduling replies", "dir": "", "dim": "projects", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-18"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m34", "q": "native cron scheduler", "role": "supports", "person": "", "t": "2026-12-18T11:20", "who": "Amara Okafor", "ctx": "Distinct personal agent wired nightly mirrorborn-update into its native cron scheduler."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "F33", "kind": "fact", "s": "P_EMIL", "o": null, "pred": "Notion Phase 0 Pilot", "value": "Tested Agent-as-Adapter Phase 0 over exported Notion project pages and weekly standup notes", "dir": "", "dim": "projects", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-16"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m30", "q": "read-only Markdown folder", "role": "supports", "person": "", "t": "2026-12-16T18:10", "who": "Aria Rossi", "ctx": "Today AI can mount persona-pack/work/ directly as a read-only Markdown folder."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "F34", "kind": "fact", "s": "P_NOAH", "o": null, "pred": "Isolation Mandate", "value": "Advised physical per-scope directory separation rather than prompt-only confidentiality rules", "dir": "", "dim": "projects", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-13"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m23", "q": "Keep personal scopes physically separated from work packs—never rely on prompt instructions alone.", "role": "supports", "person": "", "t": "2026-12-13T14:00", "who": "Noah Kim", "ctx": "Keep personal scopes physically separated from work packs—never rely on prompt instructions alone."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "F35", "kind": "fact", "s": "P_EVELYN", "o": null, "pred": "Graduated Autonomy", "value": "Validated that 4-tier graduated autonomy dramatically increases user comfort with action-taking twins", "dir": "", "dim": "projects", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-14"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m25", "q": "Graduated 4-tier autonomy builds real user trust.", "role": "supports", "person": "", "t": "2026-12-14T14:20", "who": "Dr. Evelyn Park", "ctx": "Graduated 4-tier autonomy (Guide -> Habitual Auto -> Hold & Escalate -> Hard Block) builds real user trust."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "F36", "kind": "fact", "s": "P_OWEN", "o": null, "pred": "License Selection", "value": "Recommended PolyForm Noncommercial 1.0.0 to keep personal/academic use open while reserving commercial rights", "dir": "", "dim": "work_career", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-15"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m26", "q": "Use PolyForm Noncommercial 1.0.0 instead of MIT", "role": "supports", "person": "", "t": "2026-12-15T15:00", "who": "Owen Grant", "ctx": "Use PolyForm Noncommercial 1.0.0 instead of MIT if commercial deployments require prior authorization."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "F37", "kind": "fact", "s": "P_RAJ", "o": null, "pred": "Temporal Provenance", "value": "Advised modeling claims as append-only evidence records with explicit time validity to prevent silent drift", "dir": "", "dim": "projects", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-15"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m28", "q": "Treating claims as append-only evidence records with time validity avoids silent profile drift.", "role": "supports", "person": "", "t": "2026-12-15T18:30", "who": "Prof. Raj Mehta", "ctx": "Treating claims as append-only evidence records with time validity avoids silent profile drift."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "F38", "kind": "fact", "s": "P_INGRID", "o": null, "pred": "Voice Grounding", "value": "Recommended sampling 5–8 recent self-typed messages in the active chat over static persona adjectives", "dir": "", "dim": "projects", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-16"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m29", "q": "Sampling 5-8 recent owner messages before drafting beats static adjectives", "role": "supports", "person": "", "t": "2026-12-16T09:00", "who": "Ingrid Solberg", "ctx": "Sampling 5-8 recent owner messages before drafting beats static adjectives for matching real tone."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "F39", "kind": "fact", "s": "P_KAI", "o": null, "pred": "Phase 0 Endorsement", "value": "Endorsed Agent-as-Adapter Phase 0 for ingesting arbitrary chat exports without IM vendor lock-in", "dir": "", "dim": "projects", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-18"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m36", "q": "Love the Agent-as-Adapter Phase 0 idea—no brittle platform-specific exporters.", "role": "supports", "person": "", "t": "2026-12-18T16:40", "who": "Kai Zhang", "ctx": "Love the Agent-as-Adapter Phase 0 idea—no brittle platform-specific exporters."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "F40", "kind": "fact", "s": "P_NINA", "o": null, "pred": "Bootstrap Verification", "value": "Confirmed the one-paste bootstrap prompt installs all 3 skills cleanly in Claude Code and Codex", "dir": "", "dim": "projects", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-19"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m37", "q": "Tested the one-paste bootstrap prompt in Claude Code and Codex—worked on first try.", "role": "supports", "person": "", "t": "2026-12-19T11:15", "who": "Nina Kowalski", "ctx": "Tested the one-paste bootstrap prompt in Claude Code and Codex—worked on first try."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "F41", "kind": "fact", "s": "P_TOMAS", "o": null, "pred": "Obsidian Recipe", "value": "Contributed a Phase 0 ingestion recipe for Obsidian vaults and Markdown meeting notes", "dir": "", "dim": "projects", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-19"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m38", "q": "Contributed a Phase 0 ingestion recipe for Obsidian vaults + Markdown meeting notes.", "role": "supports", "person": "", "t": "2026-12-19T14:10", "who": "Tomas Herrera", "ctx": "Contributed a Phase 0 ingestion recipe for Obsidian vaults + Markdown meeting notes."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "F42", "kind": "fact", "s": "P_YUKI", "o": null, "pred": "CJK Typography Audit", "value": "Audited Chinese/Japanese typography and zero-wrap label spacing across Safari, Chrome, and Edge", "dir": "", "dim": "projects", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-19"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m39", "q": "Reviewed CJK typography and bilingual label wrapping", "role": "supports", "person": "", "t": "2026-12-19T16:25", "who": "Yuki Tanaka", "ctx": "Reviewed CJK typography and bilingual label wrapping across Safari, Chrome, and Edge."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "F43", "kind": "fact", "s": "P_DANIEL", "o": null, "pred": "Inspectable Memory", "value": "Praised Mirrorborn's interactive graph for making personal agent memory auditable instead of opaque", "dir": "", "dim": "projects", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-19"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m40", "q": "finally a personal memory I can actually inspect and audit.", "role": "supports", "person": "", "t": "2026-12-19T19:00", "who": "Daniel Cho", "ctx": "Tried the graph viewer on my own notes—finally a personal memory I can actually inspect and audit."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "D01", "kind": "relation", "s": "P_ALEX", "o": "P_ELENA", "pred": "colleague", "value": "DevRel lead for interactive walkthrough", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m44", "q": "produce the 60-second interactive graph & Persona Pack walkthrough", "role": "supports", "person": "", "t": "2026-12-21T08:40", "who": "Elena Park", "ctx": "Hi Alex! Joining from DevRel to produce the 60-second interactive graph & Persona Pack walkthrough."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "D02", "kind": "relation", "s": "P_ELENA", "o": "P_MAYA", "pred": "collaborates_with", "value": "Coordinating visual polish for README showcase", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m46", "q": "high-DPI README screenshots", "role": "supports", "person": "", "t": "2026-12-21T09:10", "who": "Maya Lin", "ctx": "Polished emerald (+NEW) and amber (UPDATED) delta pill badges and high-DPI README screenshots."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "D03", "kind": "relation", "s": "P_ALEX", "o": "P_ETHAN", "pred": "collaborator", "value": "Local LLM hardware benchmark partner", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m48", "q": "Benchmarking Mirrorborn Persona Pack with local Ollama models", "role": "supports", "person": "", "t": "2026-12-21T09:30", "who": "Ethan Cole", "ctx": "Benchmarking Mirrorborn Persona Pack with local Ollama models on an RTX 5090 workstation."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "D04", "kind": "relation", "s": "P_ETHAN", "o": "P_KENJI", "pred": "collaborates_with", "value": "Profiling local context window & pack size", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m48", "q": "RTX 5090 workstation", "role": "supports", "person": "", "t": "2026-12-21T09:30", "who": "Ethan Cole", "ctx": "Benchmarking Mirrorborn Persona Pack with local Ollama models on an RTX 5090 workstation."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "D05", "kind": "relation", "s": "P_ALEX", "o": "P_BEN", "pred": "friend", "value": "Former engineering teammate", "dir": "", "dim": "community", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m49", "q": "Saw the dense 50-node multi-circle graph preview", "role": "supports", "person": "", "t": "2026-12-21T09:45", "who": "Ben Foster", "ctx": "Saw the dense 50-node multi-circle graph preview—huge leap over opaque vector stores."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "D06", "kind": "relation", "s": "P_ALEX", "o": "P_NADIA", "pred": "collaborator", "value": "macOS v1.1 voice+screen desktop agent partner", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m51", "q": "macOS voice+screen desktop agent prototype for Mirrorborn v1.1", "role": "supports", "person": "", "t": "2026-12-21T10:15", "who": "Nadia Benali", "ctx": "Planning a macOS voice+screen desktop agent prototype for Mirrorborn v1.1."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "D07", "kind": "relation", "s": "P_NADIA", "o": "P_EVELYN", "pred": "advised_by", "value": "Human-priority interruption & overlay HCI", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m51", "q": "macOS voice+screen desktop agent prototype", "role": "supports", "person": "", "t": "2026-12-21T10:15", "who": "Nadia Benali", "ctx": "Planning a macOS voice+screen desktop agent prototype for Mirrorborn v1.1."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "D08", "kind": "relation", "s": "P_KAI", "o": "P_OSCAR", "pred": "community_peers", "value": "GitHub Pages static graph publishing workflow", "dir": "", "dim": "community", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m52", "q": "GitHub Actions workflow template for publishing interactive graphs", "role": "supports", "person": "", "t": "2026-12-21T10:25", "who": "Oscar Lind", "ctx": "Submitted a GitHub Actions workflow template for publishing interactive graphs on GitHub Pages."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "D09", "kind": "relation", "s": "P_NOAH", "o": "P_HELENA", "pred": "academic_peers", "value": "Co-reviewing physical scope isolation as a privacy standard", "dir": "", "dim": "work", "basis": "", "src": "", "mod": "", "time": {}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m53", "q": "physical scope isolation as a practical privacy pattern", "role": "supports", "person": "", "t": "2026-12-21T10:40", "who": "Dr. Helena Vance", "ctx": "Published a review note praising Mirrorborn's physical scope isolation as a practical privacy pattern."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "D10", "kind": "fact", "s": "P_ELENA", "o": null, "pred": "Walkthrough Script", "value": "Filming 60-second showcase highlighting multi-circle force graph and nightly delta diff view", "dir": "", "dim": "projects", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-21"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m45", "q": "Let's highlight the multi-circle force graph and nightly delta diff view first.", "role": "supports", "person": "", "t": "2026-12-21T08:43", "who": "本人", "ctx": "Welcome Elena! Let's highlight the multi-circle force graph and nightly delta diff view first."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "D11", "kind": "fact", "s": "P_MAYA", "o": null, "pred": "Delta Pill Polish", "value": "Shipped emerald (+NEW) and amber (UPDATED) delta pill badges plus high-DPI README screenshots", "dir": "", "dim": "projects", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-21"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m46", "q": "Polished emerald (+NEW) and amber (UPDATED) delta pill badges and high-DPI README screenshots.", "role": "supports", "person": "", "t": "2026-12-21T09:10", "who": "Maya Lin", "ctx": "Polished emerald (+NEW) and amber (UPDATED) delta pill badges and high-DPI README screenshots."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "D12", "kind": "fact", "s": "P_ETHAN", "o": null, "pred": "Local Model Benchmark", "value": "Verified low-latency Persona Pack inference with local Ollama models on RTX 5090", "dir": "", "dim": "projects", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-21"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m48", "q": "Benchmarking Mirrorborn Persona Pack with local Ollama models on an RTX 5090 workstation.", "role": "supports", "person": "", "t": "2026-12-21T09:30", "who": "Ethan Cole", "ctx": "Benchmarking Mirrorborn Persona Pack with local Ollama models on an RTX 5090 workstation."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "D13", "kind": "fact", "s": "P_BEN", "o": null, "pred": "Graph Preview Feedback", "value": "Highlighted the 50-node multi-circle graph as a major leap over opaque vector memory", "dir": "", "dim": "interests", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-21"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m49", "q": "Saw the dense 50-node multi-circle graph preview—huge leap over opaque vector stores.", "role": "supports", "person": "", "t": "2026-12-21T09:45", "who": "Ben Foster", "ctx": "Saw the dense 50-node multi-circle graph preview—huge leap over opaque vector stores."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "D14", "kind": "fact", "s": "P_LIAM", "o": null, "pred": "Windows UTF-8 Tests", "value": "Added automated Windows UTF-8 test coverage for compile_persona_pack.py and render_delta_graph_view.py", "dir": "", "dim": "projects", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-21"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m50", "q": "Added Windows UTF-8 test coverage for compile_persona_pack.py and render_delta_graph_view.py.", "role": "supports", "person": "", "t": "2026-12-21T10:00", "who": "Liam Patel", "ctx": "Added Windows UTF-8 test coverage for compile_persona_pack.py and render_delta_graph_view.py."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "D15", "kind": "fact", "s": "P_NADIA", "o": null, "pred": "v1.1 Desktop Prototype", "value": "Prototyping a macOS voice+screen desktop agent wired to Mirrorborn's 4-tier action-policy.md", "dir": "", "dim": "projects", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-21"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m51", "q": "Planning a macOS voice+screen desktop agent prototype for Mirrorborn v1.1.", "role": "supports", "person": "", "t": "2026-12-21T10:15", "who": "Nadia Benali", "ctx": "Planning a macOS voice+screen desktop agent prototype for Mirrorborn v1.1."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "D16", "kind": "fact", "s": "P_OSCAR", "o": null, "pred": "GitHub Pages Action", "value": "Submitted a zero-config GitHub Actions template to publish interactive HTML graphs on GitHub Pages", "dir": "", "dim": "projects", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-21"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m52", "q": "Submitted a GitHub Actions workflow template for publishing interactive graphs on GitHub Pages.", "role": "supports", "person": "", "t": "2026-12-21T10:25", "who": "Oscar Lind", "ctx": "Submitted a GitHub Actions workflow template for publishing interactive graphs on GitHub Pages."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "D17", "kind": "fact", "s": "P_HELENA", "o": null, "pred": "Privacy Pattern Note", "value": "Published a policy review endorsing Mirrorborn's physical per-scope directory isolation", "dir": "", "dim": "projects", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-21"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m53", "q": "Published a review note praising Mirrorborn's physical scope isolation as a practical privacy pattern.", "role": "supports", "person": "", "t": "2026-12-21T10:40", "who": "Dr. Helena Vance", "ctx": "Published a review note praising Mirrorborn's physical scope isolation as a practical privacy pattern."}], "rolled_into": null, "rolled_from": [], "pinned": false}, {"id": "D18", "kind": "fact", "s": "P_SOFIA", "o": null, "pred": "v1.0 Readiness Sign-off", "value": "Confirmed EN/ZH graphs, 3 skills, and zero-failure release_check meet v1.0 launch criteria", "dir": "", "dim": "projects", "basis": "", "src": "", "mod": "", "time": {"at": "2026-12-21"}, "status": "accepted", "q": "", "note": "", "men": [], "topics": [], "ev": [{"id": "m45", "q": "highlight the multi-circle force graph and nightly delta diff view first", "role": "supports", "person": "", "t": "2026-12-21T08:43", "who": "本人", "ctx": "Welcome Elena! Let's highlight the multi-circle force graph and nightly delta diff view first."}], "rolled_into": null, "rolled_from": [], "pinned": false}], "dyads": [{"person": "P_MAYA", "closeness": "close", "registers": ["direct", "creative"], "teasing": null, "private_lexicon": null, "active_periods": null, "address": null, "chat_signals": null, "warmth": {"level": 4, "label": "warm", "reason": "Direct encouragement and zero fluff.", "evidence": [{"message_id": "m04", "quote": "Huge upgrade. Let's grab coffee before you fly out."}], "ev": [{"id": "m04", "q": "Huge upgrade. Let's grab coffee before you fly out.", "role": "supports", "person": "", "t": "2026-12-03T11:21", "who": "本人", "ctx": "Huge upgrade. Let's grab coffee before you fly out."}]}, "ev": [{"id": "m02", "q": "Yep, keep node labels crisp and right-pane rows scannable.", "role": "supports", "person": "", "t": "2026-12-01T09:17", "who": "本人", "ctx": "Yep, keep node labels crisp and right-pane rows scannable. Send the Figma link when ready."}]}, {"person": "P_LIAM", "closeness": "close", "registers": ["concise", "technical"], "teasing": null, "private_lexicon": null, "active_periods": null, "address": null, "chat_signals": null, "warmth": {"level": 4, "label": "warm", "reason": "Short, high-signal mutual respect.", "evidence": [{"message_id": "m06", "quote": "Clean. Keep it zero-dep—no pandas, no pydantic."}], "ev": [{"id": "m06", "q": "Clean. Keep it zero-dep—no pandas, no pydantic.", "role": "supports", "person": "", "t": "2026-12-04T14:02", "who": "本人", "ctx": "Clean. Keep it zero-dep—no pandas, no pydantic, no heavy build chain."}]}, "ev": [{"id": "m06", "q": "Clean. Keep it zero-dep—no pandas, no pydantic.", "role": "supports", "person": "", "t": "2026-12-04T14:02", "who": "本人", "ctx": "Clean. Keep it zero-dep—no pandas, no pydantic, no heavy build chain."}]}, {"person": "P_DAVID", "closeness": "close", "registers": ["strategic", "direct"], "teasing": null, "private_lexicon": null, "active_periods": null, "address": null, "chat_signals": null, "warmth": {"level": 4, "label": "warm", "reason": "Shared product instincts and rapid agreement.", "evidence": [{"message_id": "m20", "quote": "Agreed. Plus a one-paste bootstrap prompt right at the top of README"}], "ev": [{"id": "m20", "q": "Agreed. Plus a one-paste bootstrap prompt right at the top of README", "role": "supports", "person": "", "t": "2026-12-12T09:42", "who": "本人", "ctx": "Agreed. Plus a one-paste bootstrap prompt right at the top of README so any agent self-installs."}]}, "ev": [{"id": "m20", "q": "Agreed. Plus a one-paste bootstrap prompt right at the top of README", "role": "supports", "person": "", "t": "2026-12-12T09:42", "who": "本人", "ctx": "Agreed. Plus a one-paste bootstrap prompt right at the top of README so any agent self-installs."}]}, {"person": "P_SOFIA", "closeness": "close", "registers": ["structured", "milestone-driven"], "teasing": null, "private_lexicon": null, "active_periods": null, "address": null, "chat_signals": null, "warmth": {"level": 3, "label": "steady", "reason": "Crisp decision-making on launch dates.", "evidence": [{"message_id": "m18", "quote": "Only if both EN and ZH synthetic graphs look great and release_check passes"}], "ev": [{"id": "m18", "q": "Only if both EN and ZH synthetic graphs look great and release_check passes", "role": "supports", "person": "", "t": "2026-12-11T16:12", "who": "本人", "ctx": "Only if both EN and ZH synthetic graphs look great and release_check passes with zero warnings."}]}, "ev": [{"id": "m18", "q": "Only if both EN and ZH synthetic graphs look great and release_check passes", "role": "supports", "person": "", "t": "2026-12-11T16:12", "who": "本人", "ctx": "Only if both EN and ZH synthetic graphs look great and release_check passes with zero warnings."}]}, {"person": "P_NOAH", "closeness": "close", "registers": ["rigorous", "privacy-first"], "teasing": null, "private_lexicon": null, "active_periods": null, "address": null, "chat_signals": null, "warmth": {"level": 3, "label": "steady", "reason": "Principled architectural alignment.", "evidence": [{"message_id": "m24", "quote": "100%. Each scope compiles to its own standalone Markdown directory."}], "ev": [{"id": "m24", "q": "100%. Each scope compiles to its own standalone Markdown directory.", "role": "supports", "person": "", "t": "2026-12-13T14:03", "who": "本人", "ctx": "100%. Each scope compiles to its own standalone Markdown directory."}]}, "ev": [{"id": "m24", "q": "100%. Each scope compiles to its own standalone Markdown directory.", "role": "supports", "person": "", "t": "2026-12-13T14:03", "who": "本人", "ctx": "100%. Each scope compiles to its own standalone Markdown directory."}]}, {"person": "P_ARIA", "closeness": "close", "registers": ["collaborative", "ecosystem"], "teasing": null, "private_lexicon": null, "active_periods": null, "address": null, "chat_signals": null, "warmth": {"level": 4, "label": "warm", "reason": "Enthusiastic partner feedback.", "evidence": [{"message_id": "m30", "quote": "Today AI can mount persona-pack/work/ directly as a read-only Markdown folder."}], "ev": [{"id": "m30", "q": "Today AI can mount persona-pack/work/ directly as a read-only Markdown folder.", "role": "supports", "person": "", "t": "2026-12-16T18:10", "who": "Aria Rossi", "ctx": "Today AI can mount persona-pack/work/ directly as a read-only Markdown folder."}]}, "ev": [{"id": "m30", "q": "Today AI can mount persona-pack/work/ directly as a read-only Markdown folder.", "role": "supports", "person": "", "t": "2026-12-16T18:10", "who": "Aria Rossi", "ctx": "Today AI can mount persona-pack/work/ directly as a read-only Markdown folder."}]}], "rules": [{"id": "RL01", "title": "Keep replies to 1–2 direct spoken lines", "principle": "Answer directly with zero assistant fluff; affirm or set a clear constraint in 1–2 short lines.", "claims": null, "subject_person_id": null, "applies_to": "all", "operation": null, "register": null, "form": null, "profile_layer": "common", "relationship_kind": null, "variation_basis": null, "refines_rule_id": null, "replaces_claim_ids": null, "composed_from": null, "relationship_principles": null, "guards": null, "observed_with": null, "group_observed": null, "generalization": null, "dyad": null, "lexicon": null, "note": null, "partition": null, "examples": [], "ex": [], "cx": []}, {"id": "RL02", "title": "Enforce physical scope isolation over prompt rules", "principle": "Never rely on prompt wording alone to hide private contacts; compile separate physical directories per scope.", "claims": null, "subject_person_id": null, "applies_to": "work", "operation": null, "register": null, "form": null, "profile_layer": "common", "relationship_kind": null, "variation_basis": null, "refines_rule_id": null, "replaces_claim_ids": null, "composed_from": null, "relationship_principles": null, "guards": null, "observed_with": null, "group_observed": null, "generalization": null, "dyad": null, "lexicon": null, "note": null, "partition": null, "examples": [], "ex": [], "cx": []}, {"id": "RL03", "title": "Hold all commitments & deadlines at Tier 2", "principle": "Any external promise, launch date commitment, or commercial quote must pause for explicit owner approval.", "claims": null, "subject_person_id": null, "applies_to": "work", "operation": null, "register": null, "form": null, "profile_layer": "common", "relationship_kind": null, "variation_basis": null, "refines_rule_id": null, "replaces_claim_ids": null, "composed_from": null, "relationship_principles": null, "guards": null, "observed_with": null, "group_observed": null, "generalization": null, "dyad": null, "lexicon": null, "note": null, "partition": null, "examples": [], "ex": [], "cx": []}, {"id": "RL04", "title": "Prefer zero-dependency stdlib simplicity", "principle": "Reject heavy runtime dependencies in core scripts so any personal agent can run Mirrorborn anywhere.", "claims": null, "subject_person_id": null, "applies_to": "work", "operation": null, "register": null, "form": null, "profile_layer": "common", "relationship_kind": null, "variation_basis": null, "refines_rule_id": null, "replaces_claim_ids": null, "composed_from": null, "relationship_principles": null, "guards": null, "observed_with": null, "group_observed": null, "generalization": null, "dyad": null, "lexicon": null, "note": null, "partition": null, "examples": [], "ex": [], "cx": []}, {"id": "RL05", "title": "Never fabricate precedent when uncertain", "principle": "If a situation has no clear evidence in the Persona Pack, drop immediately to Tier 2 Hold & Escalate.", "claims": null, "subject_person_id": null, "applies_to": "all", "operation": null, "register": null, "form": null, "profile_layer": "common", "relationship_kind": null, "variation_basis": null, "refines_rule_id": null, "replaces_claim_ids": null, "composed_from": null, "relationship_principles": null, "guards": null, "observed_with": null, "group_observed": null, "generalization": null, "dyad": null, "lexicon": null, "note": null, "partition": null, "examples": [], "ex": [], "cx": []}], "queue": [], "flags": [], "warmth_scale": [], "warmth_min_owner": null};
+const DELTA = /*DELTA_DATA*/null;
+
+const CIRCLE_COLORS = {
+  owner:        '#262b36',
+  colleague:    '#53719e',
+  leadership:   '#676b9e',
+  collaborator: '#4a8580',
+  advisor:      '#b07a52',
+  community:    '#5e8766',
+  friend:       '#96697c',
+  family:       '#b56c64',
+  other:        '#7d8594'
+};
+const DELTA_COLORS = { new: '#2f7d68', upd: '#b87633' };
+
+const I18N = {
+  en: {
+    graphTitle: 'Mirrorborn Graph',
+    thirdParty: '3rd-party links',
+    resetView: 'Fit view',
+    deltaOnly: 'Highlight delta only',
+    allCircles: 'All',
+    backOwner: '← Owner',
+    ownerTag: 'Owner',
+    searchPlaceholder: 'Filter facts, people, rules, routines...',
+    foldAll: 'Fold all',
+    expandAll: 'Expand all',
+    secDelta: 'Delta Changes',
+    secDyad: 'Interaction & Relationship Style',
+    secFacts: 'Key Facts & Evidence',
+    secRelations: 'Connected People',
+    secRules: 'Voice & Decision Rules',
+    secRoutines: 'Routines & Habits',
+    secThreads: 'Active Threads',
+    secCommitments: 'Commitments & Calibrations',
+    secTrajectory: 'Trajectory & Episodes',
+    viewAll: 'View all',
+    showMore: () => 'View all',
+    close: 'Close (Esc)',
+    modalSearch: 'Search in this group...',
+    legendHint: 'Solid: direct · Dashed: 3rd-party · Click node again to deselect',
+    newTag: 'New', updTag: 'Changed',
+    empty: 'No matching items.',
+    closeness: 'Closeness',
+    warmth: 'Warmth',
+    registers: 'Registers',
+    address: 'Address',
+    lexicon: 'Private Lexicon',
+    activePeriods: 'Active Periods',
+    links: 'links',
+    people: 'people',
+    facts: 'facts',
+    circles: {
+      colleague: 'Colleagues', leadership: 'Leadership', collaborator: 'Collaborators',
+      advisor: 'Advisors', community: 'Community', friend: 'Friends', family: 'Family', other: 'Other'
+    },
+    clusters: { work: 'Work & Collaboration', external: 'Advisors & Partners', social: 'Community & Social' },
+    dims: {
+      work_career: 'Work & Career', '工作与职业': 'Work & Career',
+      projects: 'Projects', '项目与活动': 'Projects',
+      habits_preferences: 'Habits', '习惯与偏好': 'Habits', '兴趣与话题偏好': 'Interests',
+      lifestyle: 'Lifestyle', '生活方式': 'Lifestyle', '地点与出行': 'Travel & Location', '家庭与生活': 'Family & Life',
+      values: 'Values', '价值观': 'Values',
+      education: 'Education', '教育背景': 'Education',
+      general: 'General'
+    }
+  },
+  zh: {
+    graphTitle: 'Mirrorborn 人物图谱',
+    thirdParty: '他人连边',
+    resetView: '适配画布',
+    deltaOnly: '仅高亮增量',
+    allCircles: '全部',
+    backOwner: '← 回到本人',
+    ownerTag: '本人',
+    searchPlaceholder: '筛选事实、人物、规律、主线...',
+    foldAll: '全部折叠',
+    expandAll: '全部展开',
+    secDelta: '本次增量变化',
+    secDyad: '相处画像与沟通风格',
+    secFacts: '核心事实与证据',
+    secRelations: '关联人物',
+    secRules: '表达与沟通规律',
+    secRoutines: '日常规律与习惯',
+    secThreads: '进行中的主线',
+    secCommitments: '承诺约定与本人校准',
+    secTrajectory: '阶段轨迹',
+    viewAll: '查看全部',
+    showMore: () => '查看全部',
+    close: '关闭 (Esc)',
+    modalSearch: '在当前分组中搜索...',
+    legendHint: '实线：与本人直接相连 · 虚线：他人之间 · 再次点击节点取消选中',
+    newTag: '本次新增', updTag: '本次变化',
+    empty: '暂无匹配内容。',
+    closeness: '热络度',
+    warmth: '温度',
+    registers: '语域风格',
+    address: '称呼',
+    lexicon: '专属黑话 / 梗',
+    activePeriods: '活跃时段',
+    links: '条连边',
+    people: '人',
+    facts: '条事实',
+    circles: {
+      colleague: '同事 / 研发', leadership: '管理 / 决策', collaborator: '合作伙伴',
+      advisor: '顾问 / 导师', community: '社区', friend: '朋友', family: '家人', other: '其他'
+    },
+    clusters: { work: '工作 / 合作', external: '顾问 / 外部伙伴', social: '朋友 / 社区' },
+    dims: {
+      work_career: '工作与职业', '工作与职业': '工作与职业',
+      projects: '项目与活动', '项目与活动': '项目与活动',
+      habits_preferences: '习惯与偏好', '习惯与偏好': '习惯与偏好', '兴趣与话题偏好': '兴趣与话题偏好',
+      lifestyle: '生活方式', '生活方式': '生活方式', '地点与出行': '地点与出行', '家庭与生活': '家庭与生活',
+      values: '价值观', '价值观': '价值观',
+      education: '教育背景', '教育背景': '教育背景',
+      general: '综合'
+    }
+  }
+};
+
+function detectDefaultLang() {
+  const sample = (DATA?.people || []).slice(0, 8).map(p => (p.name || '') + (p.summary || '')).join('');
+  const cjk = (sample.match(/[\u4e00-\u9fff]/g) || []).length;
+  return cjk > 10 ? 'zh' : 'en';
+}
+
+const state = {
+  lang: detectDefaultLang(),
+  circle: 'all',
+  showThirdParty: true,
+  deltaOnly: false,
+  selectedId: null,
+  hoverId: null,
+  query: '',
+  collapsed: {},
+  modal: null,
+  cam: { x: 0, y: 0, k: 1 },
+  drag: null
+};
+
+const people = (DATA?.people || []).map(p => ({ ...p }));
+const claims = (DATA?.claims || []).map(c => ({ ...c }));
+const rules = (DATA?.rules || []).map(r => ({ ...r }));
+const dyadByPerson = new Map((DATA?.dyads || []).map(d => [d.person, d]));
+const byId = new Map(people.map(p => [p.id, p]));
+const owner = people.find(p => p.owner || p.is_owner) || people[0];
+
+function normCircle(p) {
+  if (p.owner || p.is_owner) return 'owner';
+  const rels = p.rel || p.relation_to_owner || [];
+  const t = String(rels[0]?.type || '').toLowerCase();
+  if (t.includes('colleague') || t.includes('team') || t.includes('engineer') || t.includes('同事') || t.includes('研发') || t.includes('员工') || t.includes('工作')) return 'colleague';
+  if (t.includes('lead') || t.includes('manager') || t.includes('exec') || t.includes('founder') || t.includes('管理') || t.includes('老板') || t.includes('上司') || t.includes('合伙')) return 'leadership';
+  if (t.includes('collab') || t.includes('partner') || t.includes('vendor') || t.includes('合作') || t.includes('伙伴') || t.includes('客户')) return 'collaborator';
+  if (t.includes('advisor') || t.includes('mentor') || t.includes('counsel') || t.includes('investor') || t.includes('顾问') || t.includes('导师') || t.includes('老师') || t.includes('教授')) return 'advisor';
+  if (t.includes('community') || t.includes('oss') || t.includes('maintainer') || t.includes('社区') || t.includes('开源') || t.includes('群')) return 'community';
+  if (t.includes('friend') || t.includes('classmate') || t.includes('朋友') || t.includes('同学') || t.includes('室友') || t.includes('闺蜜')) return 'friend';
+  if (t.includes('family') || t.includes('spouse') || t.includes('parent') || t.includes('家人') || t.includes('亲属') || t.includes('伴侣') || t.includes('妻子') || t.includes('丈夫')) return 'family';
+  return 'other';
+}
+people.forEach(p => { p._circle = normCircle(p); });
+
+/* Build edges */
+const edges = [];
+const edgeKey = new Set();
+function addEdge(a, b, label, thirdParty, claimId) {
+  if (!byId.has(a) || !byId.has(b) || a === b) return;
+  const k = [a, b].sort().join('::');
+  if (edgeKey.has(k)) return;
+  edgeKey.add(k);
+  edges.push({ a, b, label: label || '', thirdParty: !!thirdParty, claimId: claimId || null });
+}
+if (owner) {
+  people.forEach(p => {
+    if (p.id !== owner.id) {
+      const rels = p.rel || p.relation_to_owner || [];
+      addEdge(owner.id, p.id, rels[0]?.label || rels[0]?.type || '', false, null);
+    }
+  });
+}
+claims.filter(c => c.kind === 'relation').forEach(c => {
+  const s = c.s || c.subject;
+  const o = c.o || c.object;
+  if (s && o) {
+    const isThird = owner ? (s !== owner.id && o !== owner.id) : true;
+    addEdge(s, o, c.value || c.pred || c.predicate || '', isThird, c.id);
+  }
+});
+
+/* Delta index */
+const deltaNewPeople = new Set(DELTA?.new_people || []);
+const deltaChangedNodes = new Map(Object.entries(DELTA?.changed_nodes || {}));
+const deltaNewClaims = new Set(DELTA?.new_claims || []);
+const hasDelta = !!(DELTA && (deltaNewPeople.size || deltaChangedNodes.size || deltaNewClaims.size));
+
+function isDeltaNode(id) { return deltaNewPeople.has(id) || deltaChangedNodes.has(id); }
+function isDeltaEdge(e) {
+  if (e.claimId && deltaNewClaims.has(e.claimId)) return true;
+  if (deltaNewPeople.has(e.a) || deltaNewPeople.has(e.b)) return true;
+  return false;
+}
+
+/* Organic force-directed layout with 3 soft cluster gravity wells + golden-angle seed + label-width repulsion */
+const SOFT_AREAS = [
+  { key: 'work',     x:  230, y: -150, color: '#53719e' },
+  { key: 'external', x: -230, y: -100, color: '#b07a52' },
+  { key: 'social',   x:   80, y:  240, color: '#5e8766' }
+];
+const factCountByPerson = new Map();
+claims.filter(c => c.kind !== 'relation').forEach(c => {
+  const s = c.s || c.subject;
+  if (s) factCountByPerson.set(s, (factCountByPerson.get(s) || 0) + 1);
+});
+
+const nodes = [];
+function buildLayout() {
+  nodes.length = 0;
+  const clusterFor = (circle) => {
+    if (circle === 'colleague' || circle === 'leadership' || circle === 'collaborator') return 'work';
+    if (circle === 'advisor' || circle === 'family' || circle === 'other') return 'external';
+    return 'social';
+  };
+  const areaByKey = Object.fromEntries(SOFT_AREAS.map(a => [a.key, a]));
+  const softCounts = {};
+
+  people.forEach(p => {
+    const isOwn = owner && p.id === owner.id;
+    const cl = isOwn ? 'center' : clusterFor(p._circle);
+    const anchor = isOwn ? null : areaByKey[cl];
+    const fc = factCountByPerson.get(p.id) || 0;
+    const hasDyad = dyadByPerson.has(p.id);
+    const r = isOwn ? 13 : 4.5 + Math.min(8.5, Math.sqrt(fc + (hasDyad ? 4 : 0)) * 1.45);
+    let x = 0, y = 0;
+    if (!isOwn) {
+      const k = anchor ? anchor.key : 'free';
+      const j = softCounts[k] || 0;
+      softCounts[k] = j + 1;
+      const theta = j * 2.399963;
+      const rad = anchor ? (38 + Math.sqrt(j) * 28) : (300 + (j % 5) * 24);
+      x = (anchor?.x || 0) + Math.cos(theta) * rad;
+      y = (anchor?.y || 0) + Math.sin(theta) * rad;
+    }
+    const nm = String(p.display || p.display_name || p.name || p.id || '');
+    let lw = 0;
+    for (const ch of nm.slice(0, 16)) lw += /[\u4e00-\u9fff]/.test(ch) ? 11.5 : 6.6;
+    if (deltaNewPeople.has(p.id)) lw += 34;
+    else if ((deltaChangedNodes.get(p.id) || []).length) lw += 24;
+    nodes.push({ id: p.id, p, x, y, vx: 0, vy: 0, r, cluster: cl, anchor, labelWidth: Math.min(140, lw) + r + 10, fc, hasDyad });
+  });
+
+  const nMap = new Map(nodes.map(n => [n.id, n]));
+  const simLinks = edges.map(e => ({
+    a: nMap.get(e.a), b: nMap.get(e.b),
+    isOwner: owner ? (e.a === owner.id || e.b === owner.id) : false
+  })).filter(l => l.a && l.b);
+
+  /* Run deterministic force-directed settling (same organic physics as original graph_view) */
+  const LAYOUT = { softening: 16, maxStep: 12, damping: 0.6 };
+  let alpha = 1.0;
+  const steps = people.length > 120 ? 130 : 180;
+  for (let s = 0; s < steps; s++) {
+    /* 1. Label-width AABB repulsion */
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
+      for (let j = i + 1; j < nodes.length; j++) {
+        const b = nodes[j];
+        const ac = a.x + a.labelWidth * 0.5, bc = b.x + b.labelWidth * 0.5;
+        const dx = bc - ac, dy = b.y - a.y;
+        const ox = (a.labelWidth + b.labelWidth) * 0.5 + 6 - Math.abs(dx);
+        const oy = 22 - Math.abs(dy);
+        if (ox > 0 && oy > 0) {
+          if (oy < ox) {
+            const f = (dy >= 0 ? 1 : -1) * oy * 0.13 * alpha;
+            a.vy -= f; b.vy += f;
+          } else {
+            const f = (dx >= 0 ? 1 : -1) * ox * 0.10 * alpha;
+            a.vx -= f; b.vx += f;
+          }
+        }
+      }
+    }
+    /* 2. Inverse-square node repulsion */
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
+      for (let j = i + 1; j < nodes.length; j++) {
+        const b = nodes[j];
+        let dx = b.x - a.x, dy = b.y - a.y, d2 = dx * dx + dy * dy;
+        if (d2 < 0.0001) {
+          const ang = (i * 131 + j * 71) * 2.399963;
+          dx = Math.cos(ang); dy = Math.sin(ang); d2 = 1;
+        }
+        if (d2 > 95000) continue;
+        const f = (920 / (d2 + LAYOUT.softening * LAYOUT.softening)) * alpha;
+        const d = Math.sqrt(d2);
+        a.vx -= (dx / d) * f; a.vy -= (dy / d) * f;
+        b.vx += (dx / d) * f; b.vy += (dy / d) * f;
+      }
+    }
+    /* 3. Spring attraction along edges (3rd-party links pull connected clusters organically!) */
+    for (let i = 0; i < simLinks.length; i++) {
+      const l = simLinks[i];
+      const L = l.isOwner ? 245 : 78;
+      const dx = l.b.x - l.a.x, dy = l.b.y - l.a.y;
+      const d = Math.hypot(dx, dy) || 1;
+      const f = ((d - L) / d) * (l.isOwner ? 0.004 : 0.045) * alpha;
+      l.a.vx += dx * f; l.a.vy += dy * f;
+      l.b.vx -= dx * f; l.b.vy -= dy * f;
+    }
+    /* 4. Soft cluster gravity + velocity integration */
+    for (let i = 0; i < nodes.length; i++) {
+      const n = nodes[i];
+      if (owner && n.id === owner.id) { n.x = 0; n.y = 0; n.vx = 0; n.vy = 0; continue; }
+      if (n.anchor) {
+        n.vx += (n.anchor.x - n.x) * 0.009 * alpha;
+        n.vy += (n.anchor.y - n.y) * 0.009 * alpha;
+      } else {
+        n.vx -= n.x * 0.0004 * alpha;
+        n.vy -= n.y * 0.0004 * alpha;
+      }
+      n.vx *= LAYOUT.damping; n.vy *= LAYOUT.damping;
+      const sp = Math.hypot(n.vx, n.vy);
+      if (sp > LAYOUT.maxStep) { n.vx *= LAYOUT.maxStep / sp; n.vy *= LAYOUT.maxStep / sp; }
+      n.x += n.vx; n.y += n.vy;
+    }
+    alpha *= 0.985;
+  }
+}
+buildLayout();
+const nodeById = new Map(nodes.map(n => [n.id, n]));
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+function t() { return I18N[state.lang]; }
+function displayName(p) { return p?.display || p?.display_name || p?.name || p?.id || ''; }
+function fmtTime(tm) {
+  if (!tm) return '';
+  if (typeof tm === 'string') return tm;
+  if (typeof tm === 'object') return tm.at || tm.start || tm.date || tm.period || '';
+  return String(tm);
+}
+
+/* Header & Filter Pills */
+function renderChrome() {
+  const L = t();
+  document.getElementById('graphTitle').textContent = L.graphTitle;
+  const totalFacts = claims.filter(c => c.kind !== 'relation').length;
+  document.getElementById('metaCounts').textContent = `${people.length} ${L.people} · ${totalFacts} ${L.facts}` + (DELTA?.version ? ` · Δ ${DELTA.version}` : '');
+  document.getElementById('lblThirdParty').textContent = L.thirdParty;
+  document.getElementById('btnResetView').textContent = L.resetView;
+  document.getElementById('btnLang').textContent = state.lang === 'en' ? '中文' : 'EN';
+
+  const btnDelta = document.getElementById('btnDeltaOnly');
+  if (hasDelta) {
+    btnDelta.style.display = 'inline-block';
+    btnDelta.textContent = L.deltaOnly;
+    btnDelta.classList.toggle('on', state.deltaOnly);
+  } else {
+    btnDelta.style.display = 'none';
+  }
+
+  const counts = {};
+  people.forEach(p => { if (p._circle !== 'owner') counts[p._circle] = (counts[p._circle] || 0) + 1; });
+  const cf = document.getElementById('circleFilters');
+  let html = `<button class="pill ${state.circle === 'all' ? 'active' : ''}" data-c="all">${esc(L.allCircles)} (${people.length})</button>`;
+  Object.entries(counts).sort((a, b) => b[1] - a[1]).forEach(([c, n]) => {
+    const col = CIRCLE_COLORS[c] || CIRCLE_COLORS.other;
+    html += `<button class="pill ${state.circle === c ? 'active' : ''}" data-c="${c}"><span class="sw" style="background:${col}"></span>${esc(L.circles[c] || c)} (${n})</button>`;
+  });
+  cf.innerHTML = html;
+  cf.querySelectorAll('.pill').forEach(b => b.onclick = () => {
+    state.circle = b.dataset.c;
+    renderChrome();
+    drawGraph();
+  });
+
+  const leg = document.getElementById('graphLegend');
+  leg.innerHTML = `<span>${esc(L.legendHint)}</span>` + (hasDelta
+    ? `<span><i style="background:${DELTA_COLORS.new}"></i>${esc(L.newTag)}</span><span><i style="background:${DELTA_COLORS.upd}"></i>${esc(L.updTag)}</span>`
+    : '');
+}
+
+/* Canvas Graph Rendering */
+const canvas = document.getElementById('graphCanvas');
+const ctx = canvas.getContext('2d');
+
+function fitView() {
+  const rect = canvas.parentElement.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  nodes.forEach(n => {
+    minX = Math.min(minX, n.x - 45); maxX = Math.max(maxX, n.x + 45);
+    minY = Math.min(minY, n.y - 40); maxY = Math.max(maxY, n.y + 40);
+  });
+  const w = Math.max(200, maxX - minX), h = Math.max(200, maxY - minY);
+  const k = Math.min((rect.width * 0.90) / w, (rect.height * 0.90) / h, 1.5);
+  state.cam.k = k;
+  state.cam.x = rect.width / 2 - ((minX + maxX) / 2) * k;
+  state.cam.y = rect.height / 2 - ((minY + maxY) / 2) * k;
+}
+
+function toWorld(sx, sy) {
+  return { x: (sx - state.cam.x) / state.cam.k, y: (sy - state.cam.y) / state.cam.k };
+}
+function nodeVisible(n) {
+  if (state.circle === 'all') return true;
+  if (owner && n.id === owner.id) return true;
+  return n.p._circle === state.circle;
+}
+function hexAlpha(hex, a) {
+  const h = hex.replace('#', '');
+  const r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
+  return `rgba(${r},${g},${b},${a})`;
+}
+
+function drawGraph() {
+  const rect = canvas.parentElement.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const cw = Math.max(1, Math.round(rect.width * dpr));
+  const ch = Math.max(1, Math.round(rect.height * dpr));
+  if (canvas.width !== cw || canvas.height !== ch) {
+    canvas.width = cw;
+    canvas.height = ch;
+  }
+  ctx.save();
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, rect.width, rect.height);
+
+  const L = t();
+  ctx.translate(state.cam.x, state.cam.y);
+  ctx.scale(state.cam.k, state.cam.k);
+
+  /* Soft fixed cluster zones (clean, non-overlapping background ambiance) */
+  SOFT_AREAS.forEach(cd => {
+    const pts = nodes.filter(n => n.cluster === cd.key && nodeVisible(n));
+    if (!pts.length) return;
+    ctx.save();
+    ctx.beginPath();
+    ctx.ellipse(cd.x, cd.y, 215, 175, 0, 0, Math.PI * 2);
+    ctx.fillStyle = hexAlpha(cd.color, 0.036);
+    ctx.fill();
+    ctx.font = `600 ${Math.max(10.5, 11.5 / Math.sqrt(state.cam.k))}px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif`;
+    ctx.fillStyle = hexAlpha(cd.color, 0.58);
+    ctx.textAlign = 'center';
+    ctx.fillText(L.clusters[cd.key] || cd.key, cd.x, cd.y - 155);
+    ctx.restore();
+  });
+
+  const focusId = state.hoverId || state.selectedId;
+  const connectedToFocus = new Set();
+  if (focusId) {
+    connectedToFocus.add(focusId);
+    edges.forEach(e => {
+      if (e.a === focusId) connectedToFocus.add(e.b);
+      if (e.b === focusId) connectedToFocus.add(e.a);
+    });
+  }
+
+  /* Hairline Edges */
+  const denseGraph = people.length > 80;
+  edges.forEach(e => {
+    if (e.thirdParty && !state.showThirdParty) return;
+    const na = nodeById.get(e.a), nb = nodeById.get(e.b);
+    if (!na || !nb || !nodeVisible(na) || !nodeVisible(nb)) return;
+    const isD = isDeltaEdge(e);
+    const isFoc = focusId && (e.a === focusId || e.b === focusId);
+    let alpha = denseGraph ? 0.06 : 0.13;
+    let width = 0.85;
+    let stroke = 'rgba(38,43,54,0.18)';
+
+    if (state.deltaOnly) {
+      alpha = isD ? 0.80 : 0.03;
+      width = isD ? 1.65 : 0.65;
+      if (isD) stroke = DELTA_COLORS.new;
+    } else if (isFoc) {
+      alpha = 0.78;
+      width = 1.65;
+      stroke = isD && hasDelta ? DELTA_COLORS.new : (e.thirdParty ? '#586377' : '#4c6291');
+    } else if (focusId) {
+      alpha = 0.035;
+      width = 0.65;
+    } else if (isD && hasDelta) {
+      alpha = 0.45;
+      width = 1.2;
+      stroke = DELTA_COLORS.new;
+    }
+
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = width / state.cam.k;
+    if (e.thirdParty) ctx.setLineDash([3.5 / state.cam.k, 3.5 / state.cam.k]);
+    ctx.beginPath();
+    ctx.moveTo(na.x, na.y);
+    ctx.lineTo(nb.x, nb.y);
+    ctx.stroke();
+    ctx.restore();
+  });
+
+  /* Nodes */
+  nodes.forEach(n => {
+    if (!nodeVisible(n)) return;
+    const col = CIRCLE_COLORS[n.p._circle] || CIRCLE_COLORS.other;
+    const isSel = n.id === state.selectedId;
+    const isHov = n.id === state.hoverId;
+    const isNew = deltaNewPeople.has(n.id);
+    const chgCount = (deltaChangedNodes.get(n.id) || []).length;
+    const isD = isNew || chgCount > 0;
+    const rad = isSel ? n.r * 1.22 : isHov ? n.r * 1.1 : n.r;
+
+    let alpha = 1;
+    if (state.deltaOnly) alpha = isD ? 1 : 0.14;
+    else if (focusId && !connectedToFocus.has(n.id)) alpha = 0.16;
+
+    ctx.save();
+    ctx.globalAlpha = alpha;
+
+    if (isSel) {
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, rad + 9, 0, Math.PI * 2);
+      ctx.fillStyle = hexAlpha(col, 0.18);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, rad + 3.8, 0, Math.PI * 2);
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 2.1 / state.cam.k;
+      ctx.stroke();
+    } else if (hasDelta && isD) {
+      const dc = isNew ? DELTA_COLORS.new : DELTA_COLORS.upd;
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, rad + 4.2, 0, Math.PI * 2);
+      ctx.fillStyle = hexAlpha(dc, 0.13);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, rad + 2.3, 0, Math.PI * 2);
+      ctx.strokeStyle = dc;
+      ctx.lineWidth = 1.4 / state.cam.k;
+      ctx.stroke();
+    }
+
+    ctx.beginPath();
+    ctx.arc(n.x, n.y, rad, 0, Math.PI * 2);
+    ctx.fillStyle = col;
+    ctx.fill();
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = (isSel ? 2.2 : 1.3) / state.cam.k;
+    ctx.stroke();
+
+    const isImportant = n.hasDyad || n.fc > 3;
+    const showLabel = isSel || isHov || (owner && n.id === owner.id) || (hasDelta && isD) ||
+      (focusId && connectedToFocus.has(n.id)) ||
+      (!denseGraph) ||
+      (denseGraph && (state.cam.k >= 1.35 || isImportant));
+    if (showLabel) {
+      const rawName = displayName(n.p);
+      const label = (isSel || isHov || rawName.length <= 16) ? rawName : rawName.slice(0, 15) + '…';
+      const fs = Math.max(10, (isSel ? 12.2 : (owner && n.id === owner.id) ? 12.2 : 11) / Math.sqrt(state.cam.k));
+      ctx.font = `${isSel ? 700 : (isHov || (owner && n.id === owner.id)) ? 600 : 500} ${fs}px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif`;
+      const lx = n.x + rad + 5 / state.cam.k;
+      const ly = n.y + fs * 0.35;
+      const tw = ctx.measureText(label).width;
+      if (isSel || isHov) {
+        const padX = 5 / state.cam.k, padY = 2.5 / state.cam.k;
+        ctx.fillStyle = 'rgba(255,255,255,0.96)';
+        ctx.beginPath();
+        ctx.roundRect(lx - padX, ly - fs + 1.5 - padY, tw + padX * 2, fs + padY * 2, 4 / state.cam.k);
+        ctx.fill();
+        if (isSel) {
+          ctx.strokeStyle = hexAlpha(col, 0.45);
+          ctx.lineWidth = 1 / state.cam.k;
+          ctx.stroke();
+        }
+      }
+      ctx.fillStyle = '#1c1f26';
+      ctx.textAlign = 'left';
+      ctx.fillText(label, lx, ly);
+
+      /* Draw crisp pill badge next to name for Delta NEW / +N instead of raw "+new" text */
+      if (hasDelta && (isNew || chgCount > 0)) {
+        const badgeTxt = isNew ? (state.lang === 'zh' ? '新' : 'NEW') : `+${chgCount}`;
+        const badgeCol = isNew ? DELTA_COLORS.new : DELTA_COLORS.upd;
+        const bfs = Math.max(8.5, 9 / Math.sqrt(state.cam.k));
+        ctx.font = `700 ${bfs}px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif`;
+        const btw = ctx.measureText(badgeTxt).width;
+        const bpx = 4.5 / state.cam.k, bpy = 1.8 / state.cam.k;
+        const bx = lx + tw + 6 / state.cam.k;
+        const bh = bfs + bpy * 2;
+        const by = n.y - bh * 0.5;
+        ctx.fillStyle = hexAlpha(badgeCol, 0.14);
+        ctx.beginPath();
+        ctx.roundRect(bx, by, btw + bpx * 2, bh, bh * 0.5);
+        ctx.fill();
+        ctx.strokeStyle = hexAlpha(badgeCol, 0.45);
+        ctx.lineWidth = 0.85 / state.cam.k;
+        ctx.stroke();
+        ctx.fillStyle = badgeCol;
+        ctx.textAlign = 'left';
+        ctx.fillText(badgeTxt, bx + bpx, by + bh - bpy - 1 / state.cam.k);
+      }
+    }
+    ctx.restore();
+  });
+
+  ctx.restore();
+}
+
+function hitTest(sx, sy) {
+  const w = toWorld(sx, sy);
+  for (let i = nodes.length - 1; i >= 0; i--) {
+    const n = nodes[i];
+    if (!nodeVisible(n)) continue;
+    const dx = w.x - n.x, dy = w.y - n.y;
+    const hitR = n.r + 9;
+    if (dx * dx + dy * dy <= hitR * hitR) return n;
+  }
+  return null;
+}
+
+function showDeltaFloat(id) {
+  const box = document.getElementById('deltaFloat');
+  if (!hasDelta || !id || !isDeltaNode(id)) { box.style.display = 'none'; return; }
+  const p = byId.get(id);
+  const L = t();
+  const isNew = deltaNewPeople.has(id);
+  const items = deltaChangedNodes.get(id) || [];
+  let html = `<h4><span>${esc(displayName(p))}</span><span class="badge ${isNew ? 'new' : 'upd'}">${esc(isNew ? L.newTag : L.updTag)}</span></h4>`;
+  if (isNew && !items.length) html += `<div class="df-item">${esc(p.summary || '')}</div>`;
+  items.forEach(it => {
+    html += `<div class="df-item ${isNew ? '' : 'upd'}"><b>${esc(it.label || it.type || '')}</b>${it.detail ? `<br>${esc(it.detail)}` : ''}</div>`;
+  });
+  box.innerHTML = html;
+  box.style.display = 'block';
+}
+
+/* Canvas Interactions */
+canvas.addEventListener('mousedown', e => {
+  const rect = canvas.getBoundingClientRect();
+  state.drag = { x: e.clientX - rect.left, y: e.clientY - rect.top, camX: state.cam.x, camY: state.cam.y, moved: false };
+  canvas.style.cursor = 'grabbing';
+});
+window.addEventListener('mousemove', e => {
+  const rect = canvas.getBoundingClientRect();
+  const sx = e.clientX - rect.left, sy = e.clientY - rect.top;
+  if (state.drag) {
+    const dx = sx - state.drag.x, dy = sy - state.drag.y;
+    if (Math.abs(dx) + Math.abs(dy) > 8) state.drag.moved = true;
+    if (state.drag.moved) {
+      state.cam.x = state.drag.camX + dx;
+      state.cam.y = state.drag.camY + dy;
+      drawGraph();
+    }
+    return;
+  }
+  if (sx >= 0 && sy >= 0 && sx <= rect.width && sy <= rect.height) {
+    const hit = hitTest(sx, sy);
+    const nid = hit ? hit.id : null;
+    if (nid !== state.hoverId) {
+      state.hoverId = nid;
+      canvas.style.cursor = nid ? 'pointer' : 'grab';
+      showDeltaFloat(nid);
+      drawGraph();
+    }
+  }
+});
+window.addEventListener('mouseup', e => {
+  if (!state.drag) return;
+  const moved = state.drag.moved;
+  state.drag = null;
+  canvas.style.cursor = state.hoverId ? 'pointer' : 'grab';
+  if (!moved) {
+    const rect = canvas.getBoundingClientRect();
+    const hit = hitTest(e.clientX - rect.left, e.clientY - rect.top);
+    if (hit) {
+      state.selectedId = (state.selectedId === hit.id) ? null : hit.id;
+      renderInspector();
+      drawGraph();
+    } else if (state.selectedId !== null) {
+      state.selectedId = null;
+      renderInspector();
+      drawGraph();
+    }
+  }
+});
+canvas.addEventListener('wheel', e => {
+  e.preventDefault();
+  const rect = canvas.getBoundingClientRect();
+  const sx = e.clientX - rect.left, sy = e.clientY - rect.top;
+  const factor = e.deltaY < 0 ? 1.11 : 0.90;
+  const nk = Math.max(0.30, Math.min(4.0, state.cam.k * factor));
+  state.cam.x = sx - (sx - state.cam.x) * (nk / state.cam.k);
+  state.cam.y = sy - (sy - state.cam.y) * (nk / state.cam.k);
+  state.cam.k = nk;
+  drawGraph();
+}, { passive: false });
+
+/* Full Data Accessor — safely handles Object life_sources, dyads, profileRulePool, trajectory */
+function getPersonContext(p) {
+  const pid = p.id;
+  const q = state.query.trim().toLowerCase();
+  const matchQ = (str) => !q || String(str || '').toLowerCase().includes(q);
+
+  const facts = claims.filter(c => c.kind !== 'relation' && ((c.s || c.subject) === pid || (c.o || c.object) === pid))
+    .filter(c => matchQ((c.pred || '') + ' ' + (c.value || '') + ' ' + (c.dim || '') + ' ' + ((c.ev || []).map(e => e.quote || e.text || '').join(' '))));
+
+  const rels = edges.filter(e => e.a === pid || e.b === pid).map(e => {
+    const other = byId.get(e.a === pid ? e.b : e.a);
+    return { other, label: e.label, thirdParty: e.thirdParty, isNew: isDeltaEdge(e) };
+  }).filter(r => r.other && matchQ(displayName(r.other) + ' ' + (r.label || '') + ' ' + (r.other.summary || '')));
+
+  /* Rules: use composed pool if available, else owner gets all DATA.rules */
+  let rawRules = [];
+  if (DATA?.profileRuleRefs?.[pid] && DATA?.profileRulePool) {
+    rawRules = DATA.profileRuleRefs[pid].map(h => DATA.profileRulePool[h]).filter(Boolean);
+  } else if (owner && pid === owner.id) {
+    rawRules = rules;
+  }
+  const personRules = rawRules.filter(r => matchQ((r.title || '') + ' ' + (r.principle || r.body || r.rule || '') + ' ' + ((r.claims || r.subclaims || []).map(x => typeof x === 'string' ? x : (x.text || '')).join(' '))));
+
+  /* life_sources: handle Object {routines, threads, commitments, owner_calibrations} AND legacy Array */
+  const ls = p.life_sources;
+  let routines = [], threads = [], commitments = [];
+  if (Array.isArray(ls)) {
+    routines = ls;
+  } else if (ls && typeof ls === 'object') {
+    routines = Array.isArray(ls.routines) ? ls.routines : [];
+    threads = Array.isArray(ls.threads) ? ls.threads : [];
+    const c1 = Array.isArray(ls.commitments) ? ls.commitments : [];
+    const c2 = Array.isArray(ls.owner_calibrations) ? ls.owner_calibrations : [];
+    commitments = [...c1, ...c2];
+  }
+  routines = routines.filter(x => matchQ((x.summary || x.name || '') + ' ' + (x.frequency || '') + ' ' + (x.validity || '')));
+  threads = threads.filter(x => matchQ((x.title || x.subject || '') + ' ' + (x.summary || '') + ' ' + (x.latest_source_state || '')));
+  commitments = commitments.filter(x => matchQ((x.summary || x.text || '') + ' ' + (x.kind || '') + ' ' + fmtTime(x.time)));
+
+  const dyad = dyadByPerson.get(pid) || null;
+  const traj = p.trajectory && Array.isArray(p.trajectory.episodes) ? p.trajectory : null;
+
+  return { facts, rels, personRules, routines, threads, commitments, dyad, traj };
+}
+
+/* Row Renderers — Compact Title-Only by default (click row to expand inline); Modal opens as spacious reading cards */
+function fmtScalar(v) {
+  if (v === null || v === undefined) return '';
+  if (typeof v === 'string' || typeof v === 'number') return String(v).trim();
+  if (typeof v === 'object') return fmtTime(v);
+  return '';
+}
+
+function smartTitle(primary, fallback) {
+  let p = String(primary || '').trim();
+  const isRawId = !p || /^(rt|th|cm|cal|r|f|c|id)[_-]?\d+$/i.test(p) || /^life\.[a-z_]+\./i.test(p);
+  if (!isRawId) return p;
+  const f = String(fallback || '').trim().replace(/\s+/g, ' ');
+  if (f) {
+    const cut = f.split(/[。！？.!?\n；;]/)[0].trim();
+    return cut.length > 36 ? cut.slice(0, 36) + '…' : cut;
+  }
+  return p.replace(/^life\.[a-z_]+\./i, '').replace(/_/g, ' ') || 'Record';
+}
+
+function renderQuote(evList) {
+  const ev = (evList || [])[0];
+  if (!ev) return '';
+  const qt = ev.quote || ev.text || '';
+  if (!qt) return '';
+  return `<div class="quote">${ev.who ? `<b>${esc(ev.who)}</b>: ` : ''}${esc(qt)}</div>`;
+}
+
+function renderFactRow(c, expanded) {
+  const L = t();
+  const isNew = deltaNewClaims.has(c.id);
+  const dimLabel = L.dims[c.dim] || (typeof c.dim === 'string' ? c.dim : '');
+  const meta = [dimLabel, fmtTime(c.time)].filter(Boolean).join(' · ');
+  const title = smartTitle(c.pred || c.predicate, c.value);
+  return `<div class="rec-row ${isNew ? 'is-new' : ''} ${expanded ? 'expanded' : ''}" data-rec-toggle="1">
+    <div class="rec-head">
+      <span class="rec-title-wrap"><span class="rec-chev">▸</span><span class="rec-key">${esc(title)}</span></span>
+      ${meta ? `<span class="rec-meta">${esc(meta)}</span>` : ''}
+    </div>
+    <div class="rec-detail">
+      <div class="rec-val">${esc(c.value || '')}</div>
+      ${renderQuote(c.ev || c.evidence)}
+    </div>
+  </div>`;
+}
+
+function renderRelChip(r) {
+  const col = CIRCLE_COLORS[r.other._circle] || CIRCLE_COLORS.other;
+  return `<button class="rel-chip ${r.isNew ? 'is-new' : ''}" data-jump="${esc(r.other.id)}" title="${esc(displayName(r.other))}${r.label ? ' — ' + esc(r.label) : ''}">
+    <span class="rel-dot" style="background:${col}"></span>
+    <span class="rel-name">${esc(displayName(r.other))}</span>
+    <span class="rel-role">${esc(r.label || '')}</span>
+  </button>`;
+}
+
+function renderRuleRow(r, expanded) {
+  const subs = (r.claims || r.subclaims || []).slice(0, expanded ? 12 : 4);
+  const bodyTxt = r.principle || r.body || r.rule || '';
+  const title = smartTitle(r.title || r.id, bodyTxt);
+  return `<div class="rec-row ${expanded ? 'expanded' : ''}" data-rec-toggle="1">
+    <div class="rec-head">
+      <span class="rec-title-wrap"><span class="rec-chev">▸</span><span class="rec-key">${esc(title)}</span></span>
+    </div>
+    <div class="rec-detail">
+      <div class="rec-val">${esc(bodyTxt)}</div>
+      ${subs.length ? `<ul class="rec-sublist">${subs.map(s => `<li>${esc(typeof s === 'string' ? s : (s.text || s.value || ''))}</li>`).join('')}</ul>` : ''}
+    </div>
+  </div>`;
+}
+
+function renderRoutineRow(it, expanded) {
+  const meta = fmtScalar(it.frequency);
+  const bodyTxt = it.summary || it.text || '';
+  const title = smartTitle(it.name || it.id, bodyTxt);
+  return `<div class="rec-row ${expanded ? 'expanded' : ''}" data-rec-toggle="1">
+    <div class="rec-head">
+      <span class="rec-title-wrap"><span class="rec-chev">▸</span><span class="rec-key">${esc(title)}</span></span>
+      ${meta ? `<span class="rec-meta">${esc(meta)}</span>` : ''}
+    </div>
+    <div class="rec-detail">
+      <div class="rec-val">${esc(bodyTxt)}</div>
+      ${renderQuote(it.ev || it.evidence)}
+    </div>
+  </div>`;
+}
+
+function renderThreadRow(it, expanded) {
+  const bodyTxt = it.summary || '';
+  const title = smartTitle(it.title || it.subject || it.id, bodyTxt);
+  return `<div class="rec-row ${expanded ? 'expanded' : ''}" data-rec-toggle="1">
+    <div class="rec-head">
+      <span class="rec-title-wrap"><span class="rec-chev">▸</span><span class="rec-key">${esc(title)}</span></span>
+    </div>
+    <div class="rec-detail">
+      <div class="rec-val">${esc(bodyTxt)}</div>
+      ${renderQuote(it.ev || it.evidence)}
+    </div>
+  </div>`;
+}
+
+function renderCommitmentRow(it, expanded) {
+  const meta = fmtTime(it.time || it.source_time);
+  const bodyTxt = it.summary || it.text || '';
+  const title = smartTitle(it.kind || it.id, bodyTxt);
+  return `<div class="rec-row ${expanded ? 'expanded' : ''}" data-rec-toggle="1">
+    <div class="rec-head">
+      <span class="rec-title-wrap"><span class="rec-chev">▸</span><span class="rec-key">${esc(title)}</span></span>
+      ${meta ? `<span class="rec-meta">${esc(meta)}</span>` : ''}
+    </div>
+    <div class="rec-detail">
+      <div class="rec-val">${esc(bodyTxt)}</div>
+      ${renderQuote(it.ev || it.evidence)}
+    </div>
+  </div>`;
+}
+
+function renderDyadBlock(d) {
+  const L = t();
+  const rows = [];
+  if (d.warmth) {
+    const wLabel = [d.warmth.label, d.warmth.level ? `${d.warmth.level}/5` : ''].filter(Boolean).join(' · ');
+    rows.push(`<div class="rec-row" style="cursor:default">
+      <div class="rec-head"><span class="rec-key">${esc(L.warmth)}</span><span class="rec-meta">${esc(wLabel)}</span></div>
+      ${d.warmth.reason ? `<div class="rec-val">${esc(d.warmth.reason)}</div>` : ''}
+      ${renderQuote(d.warmth.ev)}
+    </div>`);
+  }
+  if (Array.isArray(d.registers) && d.registers.length) {
+    rows.push(`<div class="rec-row" style="cursor:default">
+      <div class="rec-head"><span class="rec-key">${esc(L.registers)}</span></div>
+      <div class="tag-row">${d.registers.map(x => `<span class="tag-chip">${esc(x)}</span>`).join('')}</div>
+    </div>`);
+  }
+  if (d.address && (typeof d.address === 'string' || Object.keys(d.address).length)) {
+    const txt = typeof d.address === 'string' ? d.address : Object.entries(d.address).map(([k, v]) => `${k}: ${Array.isArray(v) ? v.join(' / ') : v}`).join(' · ');
+    rows.push(`<div class="rec-row" style="cursor:default">
+      <div class="rec-head"><span class="rec-key">${esc(L.address)}</span></div>
+      <div class="rec-val">${esc(txt)}</div>
+    </div>`);
+  }
+  if (Array.isArray(d.private_lexicon) && d.private_lexicon.length) {
+    rows.push(`<div class="rec-row" style="cursor:default">
+      <div class="rec-head"><span class="rec-key">${esc(L.lexicon)}</span></div>
+      <div class="tag-row">${d.private_lexicon.map(x => `<span class="tag-chip">${esc(typeof x === 'string' ? x : (x.term || x.meaning || JSON.stringify(x)))}</span>`).join('')}</div>
+    </div>`);
+  }
+  return rows.length ? `<div class="rec-list">${rows.join('')}</div>` : '';
+}
+
+function bindJumpButtons(root, closeModalFirst) {
+  root.querySelectorAll('[data-jump]').forEach(el => {
+    el.onclick = (e) => {
+      e.stopPropagation();
+      state.selectedId = el.dataset.jump;
+      if (closeModalFirst) closeModal();
+      renderInspector();
+      drawGraph();
+    };
+  });
+}
+
+/* Right Inspector */
+function renderInspector() {
+  const L = t();
+  const p = byId.get(state.selectedId) || owner;
+  if (!p) return;
+
+  const { facts, rels } = getPersonContext(p);
+  const col = CIRCLE_COLORS[p._circle] || CIRCLE_COLORS.other;
+  const isOwn = owner && p.id === owner.id;
+  const isNew = deltaNewPeople.has(p.id);
+  const chg = deltaChangedNodes.get(p.id) || [];
+  const close = p.close || p.closeness || '';
+  const stars = close === 'intimate' ? '★★★★★' : close === 'close' ? '★★★★☆' : close === 'regular' ? '★★★☆☆' : close === 'acquaintance' ? '★★☆☆☆' : '';
+  const secKeys = ['facts', 'rels', 'rules', 'routines', 'threads', 'commitments', 'dyad'];
+  const allFolded = secKeys.every(k => state.collapsed[k]);
+
+  document.getElementById('heroPane').innerHTML = `
+    <div class="hero-top">
+      <div class="hero-name">
+        <span style="width:10px;height:10px;border-radius:50%;background:${col};display:inline-block;flex-shrink:0"></span>
+        <span>${esc(displayName(p))}</span>
+        ${isNew ? `<span class="badge new">${esc(L.newTag)}</span>` : ''}
+        ${!isNew && chg.length ? `<span class="badge upd">+${chg.length} ${esc(L.updTag)}</span>` : ''}
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+        <span class="pill" style="cursor:default">${esc(isOwn ? L.ownerTag : (L.circles[p._circle] || p._circle))}</span>
+        ${!isOwn && owner ? `<button class="ctrl" id="btnBackOwner">${esc(L.backOwner)}</button>` : ''}
+      </div>
+    </div>
+    ${p.summary ? `<p class="hero-summary">${esc(p.summary)}</p>` : ''}
+    <div class="hero-meta">
+      ${close ? `<span>${esc(L.closeness)} ${stars || close}</span><span>·</span>` : ''}
+      <span>${facts.length} ${esc(L.facts)}</span><span>·</span>
+      <span>${rels.length} ${esc(L.links)}</span>
+    </div>
+    <div class="hero-tools">
+      <input class="search-box" id="inpSearch" value="${esc(state.query)}" placeholder="${esc(L.searchPlaceholder)}" />
+      <button class="ctrl" id="btnFoldToggle">${esc(allFolded ? L.expandAll : L.foldAll)}</button>
+    </div>
+  `;
+
+  const backBtn = document.getElementById('btnBackOwner');
+  if (backBtn) backBtn.onclick = () => { state.selectedId = owner.id; renderInspector(); drawGraph(); };
+  const inp = document.getElementById('inpSearch');
+  inp.oninput = () => { state.query = inp.value; renderSections(p); };
+  document.getElementById('btnFoldToggle').onclick = () => {
+    const next = !allFolded;
+    ['delta', ...secKeys].forEach(k => state.collapsed[k] = next);
+    renderInspector();
+  };
+
+  renderSections(p);
+}
+
+function makeSectionHtml(key, title, count, bodyHtml, extraClass, showPopBtn) {
+  const L = t();
+  const isCollapsed = !!state.collapsed[key];
+  return `<section class="acc-sec ${extraClass || ''} ${isCollapsed ? 'collapsed' : ''}" data-sec="${key}">
+    <div class="acc-hd" data-toggle="${key}">
+      <span class="acc-left">
+        <span class="acc-bar"></span>
+        <span class="acc-title">${esc(title)}</span>
+        ${count !== null ? `<span class="acc-cnt">${count}</span>` : ''}
+      </span>
+      ${showPopBtn ? `<button class="pop-link" data-pop="${key}">${esc(L.viewAll)}</button>` : ''}
+    </div>
+    <div class="acc-body">${bodyHtml}</div>
+  </section>`;
+}
+
+function renderSections(p) {
+  const L = t();
+  const { facts, rels, personRules, routines, threads, commitments, dyad } = getPersonContext(p);
+  const chg = deltaChangedNodes.get(p.id) || [];
+  const body = document.getElementById('inspectorBody');
+  const parts = [];
+
+  if (chg.length) {
+    const dHtml = chg.map(it => `<div class="delta-row"><b>${esc(it.label || it.type || '')}</b>${it.detail ? ` · ${esc(it.detail)}` : ''}</div>`).join('');
+    parts.push(makeSectionHtml('delta', `${L.secDelta} · ${DELTA?.version || ''}`, chg.length, dHtml, 'delta-sec', false));
+  }
+
+  if (dyad) {
+    const dyHtml = renderDyadBlock(dyad);
+    if (dyHtml) parts.push(makeSectionHtml('dyad', L.secDyad, null, dyHtml, '', false));
+  }
+
+  const FACT_INLINE = 8;
+  const factsHtml = facts.length
+    ? `<div class="rec-list">${facts.slice(0, FACT_INLINE).map(c => renderFactRow(c, false)).join('')}</div>`
+    : `<div class="empty">${esc(L.empty)}</div>`;
+  parts.push(makeSectionHtml('facts', L.secFacts, facts.length, factsHtml, '', facts.length > 0));
+
+  const REL_INLINE = 10;
+  const relsHtml = rels.length
+    ? `<div class="rel-grid">${rels.slice(0, REL_INLINE).map(renderRelChip).join('')}</div>`
+    : `<div class="empty">${esc(L.empty)}</div>`;
+  parts.push(makeSectionHtml('rels', L.secRelations, rels.length, relsHtml, '', rels.length > 0));
+
+  if (personRules.length) {
+    const INLINE = 6;
+    const html = `<div class="rec-list">${personRules.slice(0, INLINE).map(r => renderRuleRow(r, false)).join('')}</div>`;
+    parts.push(makeSectionHtml('rules', L.secRules, personRules.length, html, '', true));
+  }
+
+  if (routines.length) {
+    const INLINE = 6;
+    const html = `<div class="rec-list">${routines.slice(0, INLINE).map(it => renderRoutineRow(it, false)).join('')}</div>`;
+    parts.push(makeSectionHtml('routines', L.secRoutines, routines.length, html, '', true));
+  }
+
+  if (threads.length) {
+    const INLINE = 6;
+    const html = `<div class="rec-list">${threads.slice(0, INLINE).map(it => renderThreadRow(it, false)).join('')}</div>`;
+    parts.push(makeSectionHtml('threads', L.secThreads, threads.length, html, '', true));
+  }
+
+  if (commitments.length) {
+    const INLINE = 6;
+    const html = `<div class="rec-list">${commitments.slice(0, INLINE).map(it => renderCommitmentRow(it, false)).join('')}</div>`;
+    parts.push(makeSectionHtml('commitments', L.secCommitments, commitments.length, html, '', true));
+  }
+
+  body.innerHTML = parts.join('');
+
+  body.querySelectorAll('[data-toggle]').forEach(hd => {
+    hd.onclick = (e) => {
+      if (e.target.closest('[data-pop]')) return;
+      const k = hd.dataset.toggle;
+      state.collapsed[k] = !state.collapsed[k];
+      hd.closest('.acc-sec').classList.toggle('collapsed', state.collapsed[k]);
+    };
+  });
+  body.querySelectorAll('[data-pop]').forEach(el => {
+    el.onclick = (e) => {
+      e.stopPropagation();
+      openModal(el.dataset.pop, p);
+    };
+  });
+  body.querySelectorAll('[data-rec-toggle]').forEach(row => {
+    row.onclick = (e) => {
+      if (e.target.closest('a,button')) return;
+      row.classList.toggle('expanded');
+    };
+  });
+  bindJumpButtons(body, false);
+}
+
+/* Pop-up Modal */
+function openModal(kind, p) {
+  state.modal = { kind, personId: p.id, q: '', subFilter: 'all' };
+  document.getElementById('groupModal').classList.add('open');
+  renderModal();
+}
+function closeModal() {
+  state.modal = null;
+  document.getElementById('groupModal').classList.remove('open');
+}
+
+function renderModal() {
+  if (!state.modal) return;
+  const L = t();
+  const p = byId.get(state.modal.personId) || owner;
+  const { facts, rels, personRules, routines, threads, commitments } = getPersonContext(p);
+  const { kind, q, subFilter } = state.modal;
+  const mq = q.trim().toLowerCase();
+  const matchM = (s) => !mq || String(s || '').toLowerCase().includes(mq);
+
+  const titles = {
+    facts: L.secFacts, rels: L.secRelations, rules: L.secRules,
+    routines: L.secRoutines, threads: L.secThreads, commitments: L.secCommitments
+  };
+  document.getElementById('btnCloseModal').textContent = L.close;
+
+  let pillsHtml = '';
+  let bodyHtml = '';
+  let count = 0;
+
+  if (kind === 'facts') {
+    const dims = [...new Set(facts.map(f => f.dim || 'general'))];
+    pillsHtml = `<button class="pill ${subFilter === 'all' ? 'active' : ''}" data-sf="all">${esc(L.allCircles)} (${facts.length})</button>` +
+      dims.map(d => `<button class="pill ${subFilter === d ? 'active' : ''}" data-sf="${esc(d)}">${esc(L.dims[d] || d)}</button>`).join('');
+    const filtered = facts.filter(f => (subFilter === 'all' || (f.dim || 'general') === subFilter) &&
+      matchM((f.pred || '') + ' ' + (f.value || '') + ' ' + ((f.ev || []).map(e => e.quote || e.text || '').join(' '))));
+    count = filtered.length;
+    bodyHtml = filtered.length ? `<div class="rec-list">${filtered.map(c => renderFactRow(c, true)).join('')}</div>` : `<div class="empty">${esc(L.empty)}</div>`;
+  } else if (kind === 'rels') {
+    const circles = [...new Set(rels.map(r => r.other._circle))];
+    pillsHtml = `<button class="pill ${subFilter === 'all' ? 'active' : ''}" data-sf="all">${esc(L.allCircles)} (${rels.length})</button>` +
+      circles.map(c => `<button class="pill ${subFilter === c ? 'active' : ''}" data-sf="${esc(c)}"><span class="sw" style="background:${CIRCLE_COLORS[c] || CIRCLE_COLORS.other}"></span>${esc(L.circles[c] || c)}</button>`).join('');
+    const filtered = rels.filter(r => (subFilter === 'all' || r.other._circle === subFilter) &&
+      matchM(displayName(r.other) + ' ' + (r.label || '') + ' ' + (r.other.summary || '')));
+    count = filtered.length;
+    bodyHtml = filtered.length ? `<div class="rel-grid">${filtered.map(renderRelChip).join('')}</div>` : `<div class="empty">${esc(L.empty)}</div>`;
+  } else if (kind === 'rules') {
+    const filtered = personRules.filter(r => matchM((r.title || '') + ' ' + (r.principle || r.body || r.rule || '')));
+    count = filtered.length;
+    bodyHtml = filtered.length ? `<div class="rec-list">${filtered.map(r => renderRuleRow(r, true)).join('')}</div>` : `<div class="empty">${esc(L.empty)}</div>`;
+  } else if (kind === 'routines') {
+    const filtered = routines.filter(it => matchM((it.summary || it.name || '') + ' ' + (it.frequency || '')));
+    count = filtered.length;
+    bodyHtml = filtered.length ? `<div class="rec-list">${filtered.map(it => renderRoutineRow(it, true)).join('')}</div>` : `<div class="empty">${esc(L.empty)}</div>`;
+  } else if (kind === 'threads') {
+    const filtered = threads.filter(it => matchM((it.title || it.subject || '') + ' ' + (it.summary || '')));
+    count = filtered.length;
+    bodyHtml = filtered.length ? `<div class="rec-list">${filtered.map(it => renderThreadRow(it, true)).join('')}</div>` : `<div class="empty">${esc(L.empty)}</div>`;
+  } else if (kind === 'commitments') {
+    const filtered = commitments.filter(it => matchM((it.summary || it.text || '') + ' ' + (it.kind || '')));
+    count = filtered.length;
+    bodyHtml = filtered.length ? `<div class="rec-list">${filtered.map(it => renderCommitmentRow(it, true)).join('')}</div>` : `<div class="empty">${esc(L.empty)}</div>`;
+  }
+
+  document.getElementById('modalTitle').innerHTML = `${esc(displayName(p))} · ${esc(titles[kind] || '')} <span class="acc-cnt">${count}</span>`;
+
+  const tools = document.getElementById('modalTools');
+  tools.innerHTML = `<input class="search-box" id="modalSearch" value="${esc(q)}" placeholder="${esc(L.modalSearch)}" style="max-width:280px" />` + pillsHtml;
+  const ms = document.getElementById('modalSearch');
+  ms.oninput = () => { state.modal.q = ms.value; renderModal(); };
+  tools.querySelectorAll('[data-sf]').forEach(b => b.onclick = () => { state.modal.subFilter = b.dataset.sf; renderModal(); });
+
+  const mb = document.getElementById('modalBody');
+  mb.innerHTML = bodyHtml;
+  mb.querySelectorAll('[data-rec-toggle]').forEach(row => {
+    row.onclick = (e) => {
+      if (e.target.closest('a,button')) return;
+      row.classList.toggle('expanded');
+    };
+  });
+  bindJumpButtons(mb, true);
+}
+
+/* Global Controls */
+document.getElementById('btnCloseModal').onclick = closeModal;
+document.getElementById('groupModal').onclick = (e) => { if (e.target.id === 'groupModal') closeModal(); };
+window.addEventListener('keydown', e => { if (e.key === 'Escape' && state.modal) closeModal(); });
+
+document.getElementById('btnLang').onclick = () => {
+  state.lang = state.lang === 'en' ? 'zh' : 'en';
+  renderChrome();
+  renderInspector();
+  drawGraph();
+  requestAnimationFrame(drawGraph);
+  if (state.modal) renderModal();
+};
+document.getElementById('btnDeltaOnly').onclick = () => {
+  state.deltaOnly = !state.deltaOnly;
+  renderChrome(); drawGraph();
+};
+document.getElementById('chkThirdParty').onchange = (e) => {
+  state.showThirdParty = e.target.checked;
+  drawGraph();
+};
+document.getElementById('btnResetView').onclick = () => { fitView(); drawGraph(); };
+/* Adaptive Graph/Inspector Split: larger graphs automatically receive more canvas width */
+function applyAdaptiveSplit() {
+  const ws = document.querySelector('main.workspace');
+  if (!ws || window.innerWidth <= 960) return;
+  if (people.length > 80) ws.style.gridTemplateColumns = 'minmax(0, 1.48fr) minmax(0, 0.85fr)';
+  else if (people.length > 35) ws.style.gridTemplateColumns = 'minmax(0, 1.18fr) minmax(0, 0.92fr)';
+  else ws.style.gridTemplateColumns = 'minmax(0, 0.95fr) minmax(0, 1.05fr)';
+}
+
+window.addEventListener('resize', () => { applyAdaptiveSplit(); fitView(); drawGraph(); });
+
+applyAdaptiveSplit();
+renderChrome();
+renderInspector();
+requestAnimationFrame(() => { fitView(); drawGraph(); });
+</script>
+</body>
+</html>

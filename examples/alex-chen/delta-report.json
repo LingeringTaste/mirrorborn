@@ -1,0 +1,49 @@
+{
+  "version": "D20261221",
+  "new_people": [
+    {
+      "id": "P_ELENA",
+      "name": "Elena Park"
+    },
+    {
+      "id": "P_ETHAN",
+      "name": "Ethan Cole"
+    },
+    {
+      "id": "P_BEN",
+      "name": "Ben Foster"
+    },
+    {
+      "id": "P_NADIA",
+      "name": "Nadia Benali"
+    },
+    {
+      "id": "P_OSCAR",
+      "name": "Oscar Lind"
+    },
+    {
+      "id": "P_HELENA",
+      "name": "Dr. Helena Vance"
+    }
+  ],
+  "new_claims": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07",
+    "D08",
+    "D09",
+    "D10",
+    "D11",
+    "D12",
+    "D13",
+    "D14",
+    "D15",
+    "D16",
+    "D17",
+    "D18"
+  ]
+}

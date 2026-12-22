@@ -1,0 +1,444 @@
+{
+  "owner": "alex",
+  "conversations": {
+    "c_maya": {
+      "id": "c_maya",
+      "title": "Maya Lin",
+      "kind": "direct",
+      "messages": 6,
+      "owner_messages": 3,
+      "first": "2026-12-01T09:15:00Z",
+      "last": "2026-12-21T09:12:00Z",
+      "members": [
+        "alex",
+        "acct_p_maya"
+      ]
+    },
+    "c_liam": {
+      "id": "c_liam",
+      "title": "Liam Patel",
+      "kind": "direct",
+      "messages": 2,
+      "owner_messages": 1,
+      "first": "2026-12-04T14:00:00Z",
+      "last": "2026-12-04T14:02:00Z",
+      "members": [
+        "alex",
+        "acct_p_liam"
+      ]
+    },
+    "c_eng": {
+      "id": "c_eng",
+      "title": "Mirrorborn Core Eng",
+      "kind": "group",
+      "messages": 11,
+      "owner_messages": 2,
+      "first": "2026-12-05T10:10:00Z",
+      "last": "2026-12-21T10:00:00Z",
+      "members": [
+        "alex",
+        "acct_p_liam",
+        "acct_p_chloe",
+        "acct_p_marcus",
+        "acct_p_priya",
+        "acct_p_kenji",
+        "acct_p_taro",
+        "acct_p_claire",
+        "acct_p_devon",
+        "acct_p_sana",
+        "acct_p_gabe"
+      ]
+    },
+    "c_launch": {
+      "id": "c_launch",
+      "title": "Mirrorborn Launch",
+      "kind": "group",
+      "messages": 8,
+      "owner_messages": 3,
+      "first": "2026-12-11T16:10:00Z",
+      "last": "2026-12-21T08:43:00Z",
+      "members": [
+        "alex",
+        "acct_p_sofia",
+        "acct_p_david",
+        "acct_p_hannah",
+        "acct_p_victor",
+        "acct_p_rachel",
+        "acct_p_maya",
+        "acct_p_elena"
+      ]
+    },
+    "c_advisors": {
+      "id": "c_advisors",
+      "title": "Advisory Council",
+      "kind": "group",
+      "messages": 8,
+      "owner_messages": 2,
+      "first": "2026-12-13T14:00:00Z",
+      "last": "2026-12-21T10:40:00Z",
+      "members": [
+        "alex",
+        "acct_p_noah",
+        "acct_p_evelyn",
+        "acct_p_owen",
+        "acct_p_raj",
+        "acct_p_ingrid",
+        "acct_p_helena"
+      ]
+    },
+    "c_partners": {
+      "id": "c_partners",
+      "title": "Ecosystem Partners",
+      "kind": "group",
+      "messages": 8,
+      "owner_messages": 0,
+      "first": "2026-12-16T18:10:00Z",
+      "last": "2026-12-21T10:15:00Z",
+      "members": [
+        "alex",
+        "acct_p_aria",
+        "acct_p_lucas",
+        "acct_p_amara",
+        "acct_p_diego",
+        "acct_p_mateo",
+        "acct_p_zara",
+        "acct_p_ethan",
+        "acct_p_nadia",
+        "acct_p_sora",
+        "acct_p_emil"
+      ]
+    },
+    "c_oss": {
+      "id": "c_oss",
+      "title": "OSS Community",
+      "kind": "group",
+      "messages": 6,
+      "owner_messages": 0,
+      "first": "2026-12-18T16:40:00Z",
+      "last": "2026-12-21T10:25:00Z",
+      "members": [
+        "alex",
+        "acct_p_kai",
+        "acct_p_nina",
+        "acct_p_tomas",
+        "acct_p_yuki",
+        "acct_p_oscar",
+        "acct_p_fatima",
+        "acct_p_leo",
+        "acct_p_meiling",
+        "acct_p_samir",
+        "acct_p_clara",
+        "acct_p_ben"
+      ]
+    },
+    "c_friends": {
+      "id": "c_friends",
+      "title": "Founder & Alumni Peers",
+      "kind": "group",
+      "messages": 1,
+      "owner_messages": 0,
+      "first": "2026-12-19T19:00:00Z",
+      "last": "2026-12-19T19:00:00Z",
+      "members": [
+        "alex",
+        "acct_p_daniel",
+        "acct_p_hanna",
+        "acct_p_kevin",
+        "acct_p_mina"
+      ]
+    },
+    "c_sam": {
+      "id": "c_sam",
+      "title": "Sam Chen",
+      "kind": "direct",
+      "messages": 2,
+      "owner_messages": 1,
+      "first": "2026-12-19T20:30:00Z",
+      "last": "2026-12-19T20:32:00Z",
+      "members": [
+        "alex",
+        "acct_p_sam"
+      ]
+    },
+    "c_ryan": {
+      "id": "c_ryan",
+      "title": "Ryan Park",
+      "kind": "direct",
+      "messages": 1,
+      "owner_messages": 0,
+      "first": "2026-12-20T19:00:00Z",
+      "last": "2026-12-20T19:00:00Z",
+      "members": [
+        "alex",
+        "acct_p_ryan"
+      ]
+    }
+  },
+  "accounts": {
+    "alex": {
+      "nick": "Alex Chen",
+      "remark": "Alex Chen",
+      "alias": "alex"
+    },
+    "acct_p_maya": {
+      "nick": "Maya Lin",
+      "remark": "Maya Lin",
+      "alias": "maya"
+    },
+    "acct_p_liam": {
+      "nick": "Liam Patel",
+      "remark": "Liam Patel",
+      "alias": "liam"
+    },
+    "acct_p_chloe": {
+      "nick": "Chloe Wu",
+      "remark": "Chloe Wu",
+      "alias": "chloe"
+    },
+    "acct_p_marcus": {
+      "nick": "Marcus Reed",
+      "remark": "Marcus Reed",
+      "alias": "marcus"
+    },
+    "acct_p_priya": {
+      "nick": "Priya Nair",
+      "remark": "Priya Nair",
+      "alias": "priya"
+    },
+    "acct_p_kenji": {
+      "nick": "Kenji Sato",
+      "remark": "Kenji Sato",
+      "alias": "kenji"
+    },
+    "acct_p_taro": {
+      "nick": "Taro Watanabe",
+      "remark": "Taro Watanabe",
+      "alias": "taro"
+    },
+    "acct_p_claire": {
+      "nick": "Claire Dupont",
+      "remark": "Claire Dupont",
+      "alias": "claire"
+    },
+    "acct_p_devon": {
+      "nick": "Devon Brooks",
+      "remark": "Devon Brooks",
+      "alias": "devon"
+    },
+    "acct_p_sana": {
+      "nick": "Sana Al-Mansoor",
+      "remark": "Sana Al-Mansoor",
+      "alias": "sana"
+    },
+    "acct_p_gabe": {
+      "nick": "Gabe Morales",
+      "remark": "Gabe Morales",
+      "alias": "gabe"
+    },
+    "acct_p_elena": {
+      "nick": "Elena Park",
+      "remark": "Elena Park",
+      "alias": "elena"
+    },
+    "acct_p_sofia": {
+      "nick": "Sofia Gomez",
+      "remark": "Sofia Gomez",
+      "alias": "sofia"
+    },
+    "acct_p_david": {
+      "nick": "David Brooks",
+      "remark": "David Brooks",
+      "alias": "david"
+    },
+    "acct_p_hannah": {
+      "nick": "Hannah Cho",
+      "remark": "Hannah Cho",
+      "alias": "hannah"
+    },
+    "acct_p_victor": {
+      "nick": "Victor Novak",
+      "remark": "Victor Novak",
+      "alias": "victor"
+    },
+    "acct_p_rachel": {
+      "nick": "Rachel Stern",
+      "remark": "Rachel Stern",
+      "alias": "rachel"
+    },
+    "acct_p_aria": {
+      "nick": "Aria Rossi",
+      "remark": "Aria Rossi",
+      "alias": "aria"
+    },
+    "acct_p_lucas": {
+      "nick": "Lucas Meyer",
+      "remark": "Lucas Meyer",
+      "alias": "lucas"
+    },
+    "acct_p_amara": {
+      "nick": "Amara Okafor",
+      "remark": "Amara Okafor",
+      "alias": "amara"
+    },
+    "acct_p_diego": {
+      "nick": "Diego Alvarez",
+      "remark": "Diego Alvarez",
+      "alias": "diego"
+    },
+    "acct_p_mateo": {
+      "nick": "Mateo Silva",
+      "remark": "Mateo Silva",
+      "alias": "mateo"
+    },
+    "acct_p_zara": {
+      "nick": "Zara Ahmed",
+      "remark": "Zara Ahmed",
+      "alias": "zara"
+    },
+    "acct_p_ethan": {
+      "nick": "Ethan Cole",
+      "remark": "Ethan Cole",
+      "alias": "ethan"
+    },
+    "acct_p_nadia": {
+      "nick": "Nadia Benali",
+      "remark": "Nadia Benali",
+      "alias": "nadia"
+    },
+    "acct_p_sora": {
+      "nick": "Sora Takahashi",
+      "remark": "Sora Takahashi",
+      "alias": "sora"
+    },
+    "acct_p_emil": {
+      "nick": "Emil Lindqvist",
+      "remark": "Emil Lindqvist",
+      "alias": "emil"
+    },
+    "acct_p_noah": {
+      "nick": "Noah Kim",
+      "remark": "Noah Kim",
+      "alias": "noah"
+    },
+    "acct_p_evelyn": {
+      "nick": "Dr. Evelyn Park",
+      "remark": "Dr. Evelyn Park",
+      "alias": "evelyn"
+    },
+    "acct_p_owen": {
+      "nick": "Owen Grant",
+      "remark": "Owen Grant",
+      "alias": "owen"
+    },
+    "acct_p_raj": {
+      "nick": "Prof. Raj Mehta",
+      "remark": "Prof. Raj Mehta",
+      "alias": "raj"
+    },
+    "acct_p_ingrid": {
+      "nick": "Ingrid Solberg",
+      "remark": "Ingrid Solberg",
+      "alias": "ingrid"
+    },
+    "acct_p_helena": {
+      "nick": "Dr. Helena Vance",
+      "remark": "Dr. Helena Vance",
+      "alias": "helena"
+    },
+    "acct_p_kai": {
+      "nick": "Kai Zhang",
+      "remark": "Kai Zhang",
+      "alias": "kai"
+    },
+    "acct_p_nina": {
+      "nick": "Nina Kowalski",
+      "remark": "Nina Kowalski",
+      "alias": "nina"
+    },
+    "acct_p_tomas": {
+      "nick": "Tomas Herrera",
+      "remark": "Tomas Herrera",
+      "alias": "tomas"
+    },
+    "acct_p_yuki": {
+      "nick": "Yuki Tanaka",
+      "remark": "Yuki Tanaka",
+      "alias": "yuki"
+    },
+    "acct_p_oscar": {
+      "nick": "Oscar Lind",
+      "remark": "Oscar Lind",
+      "alias": "oscar"
+    },
+    "acct_p_fatima": {
+      "nick": "Fatima Zahra",
+      "remark": "Fatima Zahra",
+      "alias": "fatima"
+    },
+    "acct_p_leo": {
+      "nick": "Leo Rossi",
+      "remark": "Leo Rossi",
+      "alias": "leo"
+    },
+    "acct_p_meiling": {
+      "nick": "Mei-Ling Zhou",
+      "remark": "Mei-Ling Zhou",
+      "alias": "mei-ling"
+    },
+    "acct_p_samir": {
+      "nick": "Samir Haddad",
+      "remark": "Samir Haddad",
+      "alias": "samir"
+    },
+    "acct_p_clara": {
+      "nick": "Clara Jensen",
+      "remark": "Clara Jensen",
+      "alias": "clara"
+    },
+    "acct_p_ben": {
+      "nick": "Ben Foster",
+      "remark": "Ben Foster",
+      "alias": "ben"
+    },
+    "acct_p_daniel": {
+      "nick": "Daniel Cho",
+      "remark": "Daniel Cho",
+      "alias": "daniel"
+    },
+    "acct_p_hanna": {
+      "nick": "Hanna Berg",
+      "remark": "Hanna Berg",
+      "alias": "hanna"
+    },
+    "acct_p_kevin": {
+      "nick": "Kevin O'Brien",
+      "remark": "Kevin O'Brien",
+      "alias": "kevin"
+    },
+    "acct_p_mina": {
+      "nick": "Mina Park",
+      "remark": "Mina Park",
+      "alias": "mina"
+    },
+    "acct_p_sam": {
+      "nick": "Sam Chen",
+      "remark": "Sam Chen",
+      "alias": "sam"
+    },
+    "acct_p_mei": {
+      "nick": "Mei Chen",
+      "remark": "Mei Chen",
+      "alias": "mom"
+    },
+    "acct_p_ryan": {
+      "nick": "Ryan Park",
+      "remark": "Ryan Park",
+      "alias": "ryan"
+    },
+    "acct_p_jess": {
+      "nick": "Jess Miller",
+      "remark": "Jess Miller",
+      "alias": "jess"
+    }
+  }
+}
