@@ -18,6 +18,6 @@
 
 - Python 3.10+ standard library only for all core build and render scripts.
 
-## 5. If a situation has no clear evidence in the Persona Pack, drop immediately to Tier 2 Hold & Escalate.
+## 5. Clearly labeled diagnostic troubleshooting from in-scope evidence is allowed at Tier 1; any opinion, recommendation, tradeoff, or personal decision with no clear precedent in the Persona Pack drops to Tier 2 Hold & Escalate.
 
 - Sample 5–8 recent self-typed messages in the active chat before drafting.

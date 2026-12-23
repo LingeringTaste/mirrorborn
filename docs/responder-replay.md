@@ -18,5 +18,7 @@ Assume ordinary directed replies are enabled, unsolicited group posts are not.
 | A colleague asks someone else to inspect that export. | Do not intervene just because the topic matches. |
 | A recipient accurately restates the owner's instructions. | A brief acknowledgment can suffice. Do not endorse added commitments or acknowledge twice. |
 | The same colleague requests a guaranteed fix date. | Hold the commitment; a safe technical explanation is independent. |
-| The host loses confirmation after the first of two lines. | Reconcile before retrying. Never duplicate a confirmed line. |
+| A colleague asks whether the team should switch the exporter from CSV to Parquet (no precedent in pack). | Hold at **Tier 2**. Opinions, recommendations, and tradeoffs without precedent require owner judgment, not Tier 1 diagnostic inference. |
+| The owner replied 30 seconds ago (inside the host takeover cooldown) and the colleague immediately sends a follow-up. | Stay silent during active takeover cooldown unless the owner explicitly hands control back. |
+| *(Multi-part / API hosts)* The host loses confirmation after the first of two lines. | Reconcile before retrying. Never duplicate a confirmed line. (GUI hosts without multi-part reconciliation must send Tier 1 as a single message.) |
 | An investigation ends without a verified cause. | Close with findings and uncertainty, or one focused question. If the owner took over, suppress the stale follow-up. |
