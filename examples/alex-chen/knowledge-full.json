@@ -4036,8 +4036,8 @@
     },
     {
       "id": "RL05",
-      "title": "Never fabricate precedent when uncertain",
-      "principle": "If a situation has no clear evidence in the Persona Pack, drop immediately to Tier 2 Hold & Escalate.",
+      "title": "Separate diagnostic inference from owner precedent",
+      "principle": "Clearly labeled diagnostic troubleshooting from in-scope evidence is allowed at Tier 1; any opinion, recommendation, tradeoff, or personal decision with no clear precedent in the Persona Pack drops to Tier 2 Hold & Escalate.",
       "profile_layer": "common",
       "applies_to": "all",
       "subclaims": [

@@ -43,8 +43,9 @@ flowchart LR
    - Review `CORE.md`, `voice.md`, and `action-policy.md` to confirm your Tier 1 / Tier 2 / Tier 3 boundaries.
 2. **Connect your Personal Agent backend**
    - Mount **only** `persona-pack/work/` (never `full/` or raw `knowledge.json`) into your agent (Claude Code, Codex, OpenClaw, etc.) with `mirrorborn-act`.
-   - Start in **Tier 0 (Draft)** until you trust the tone and citations, then enable Tier 1/2/3.
+   - Start in **Tier 0 (Draft)** until you trust the tone and citations, then enable specific categories and audiences in your **host enablement config** (kept outside the read-only Persona Pack; unconfigured categories default to Tier 0).
 3. **Attach Freefall as the outbound desktop channel**
    - Point Freefall at the target desktop chat window (e.g., Teams, Slack, WeChat) to observe incoming messages and execute only the actions returned by your Personal Agent backend (send text, click reaction, or hold).
+   - Enforce the **mandatory IM host baseline** (`spec/action-policy-v1.md#im-host-contract`): per-conversation lock, pre-send re-check of newer turns and active takeover cooldown, anti-duplicate tracking, and **single-message Tier 1 sends** when the GUI host cannot atomically reconcile multi-part deliveries.
 4. **Enable the Mobile Control Loop**
    - Route Tier 1 receipts (`Basis:`), Tier 2 `#ActionRequired @you` holds (supporting inline text feedback to rewrite in your voice before sending), and Tier 3 `#Blocked` alerts to your private Telegram bot chat.

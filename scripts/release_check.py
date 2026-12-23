@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 ALLOWED_TOP = {
     ".gitignore",
+    "GLOSSARY.md",
     "LICENSE",
     "README.md",
     "README.zh-CN.md",

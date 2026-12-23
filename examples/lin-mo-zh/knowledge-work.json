@@ -3568,8 +3568,8 @@
   },
   {
    "id": "ZRL04",
-   "title": "无先例则宁可挂起确认，绝不臆测",
-   "principle": "当 Persona Pack 中缺少明确习惯先例时，立即降级至 Tier 2 等待本人决策。",
+   "title": "区分诊断性推断与本人先例拍板",
+   "principle": "域内事实排查类推断在明确标注不确定性后可走 Tier 1；任何缺少 Persona Pack 明确先例的观点、方案推荐、取舍或个人决策均降级至 Tier 2 等待本人拍板。",
    "profile_layer": "common",
    "applies_to": "all",
    "subclaims": [
